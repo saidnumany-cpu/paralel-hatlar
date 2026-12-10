@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paralel Hatlar · Pasaport</title>
-<meta name="description" content="Paralel Hatlar — İMÜ Görsel İletişim Tasarımı, Yazı ve Tipografi dersi öğrencilerinin evrenleri. Her evren bir ülke; okuttuğun her QR pasaportuna damga basar.">
+<meta name="description" content="Paralel Hatlar — İMÜ Görsel İletişim Tasarımı, Yazı ve Tipografi dersi öğrencilerinin evrenleri. Okuttuğun her QR pasaportuna damga basar.">
 <meta name="theme-color" content="#2A0C12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Paralel Hatlar · Pasaport">
-<meta property="og:description" content="Her evren bir ülke. Okuttuğun her QR pasaportuna damga basar.">
+<meta property="og:description" content="Her evrenin kendi sınırı var. Okuttuğun her QR pasaportuna damga basar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -438,7 +438,7 @@ function stampSVG(p, o = {}) {
 }
 const stampRot = (p) => ((hashCode(p.code) % 17) - 8);
 
-/* PASAPORT — her evren bir ülke. Ziyaretçi anonim bir pasaport taşır;
+/* PASAPORT — her evrenin kendi sınırı var. Ziyaretçi anonim bir pasaport taşır;
    okutulan her QR, o evrenin damgasını vize sayfasına basar. */
 const PP_KEY = 'ph-pasaport-v2';
 const ppToday = () => { const d = new Date(); return `${NUM(d.getDate())}.${NUM(d.getMonth() + 1)}.${d.getFullYear()}`; };
@@ -791,7 +791,7 @@ function ppListHTML(s) {
       <span class="pl-go" aria-hidden="true">→</span></a></li>`;
   }).join('');
   return `<section class="pl" aria-label="Bütün evrenler">
-    <div class="pl-head"><div><span class="mono">ÜLKELER DİZİNİ</span><b>${total} evren</b></div><span class="mono pl-cnt">${n} DAMGALI · ${total - n} BEKLİYOR</span></div>
+    <div class="pl-head"><div><span class="mono">EVRENLER DİZİNİ</span><b>${total} evren</b></div><span class="mono pl-cnt">${n} DAMGALI · ${total - n} BEKLİYOR</span></div>
     <label class="pl-search"><span class="mono">ARA</span><input id="plq" type="search" placeholder="Evren, öğrenci ya da kod" autocomplete="off"></label>
     <ol class="pl-list">${rows}</ol><p class="pl-none mono" id="plnone" hidden>Eşleşen evren yok.</p>
     <p class="pl-note mono">Listeden açtığın evrenler damga basmaz. Damga için sergide çalışmanın altındaki QR’ı okut.</p></section>`;
@@ -799,7 +799,7 @@ function ppListHTML(s) {
 
 const CONCEPT = {
   id: 'pasaport', title: 'Paralel Hatlar · Pasaport',
-  labels: { story: 'Ülke bilgisi', fonts: 'Resmî yazılar', objects: 'Gümrükte beyan edilenler', process: 'Vize başvurusu · süreç', lost: 'Gizli ek · yalnızca burada' },
+  labels: { story: 'Evren bilgisi', fonts: 'Resmî yazılar', objects: 'Gümrükte beyan edilenler', process: 'Vize başvurusu · süreç', lost: 'Gizli ek · yalnızca burada' },
   lostMark: ['§', 'EK'],
   hide: ['process', 'lost'],
   init() { document.documentElement.style.setProperty('--guil', GUILLOCHE); PROJECTS.forEach((p, i) => { if (!p.stamp) p.stamp = { shape: STAMP_DEFAULTS[p.code] || STAMP_SHAPES[i % STAMP_SHAPES.length], color: p.color }; }); ppState(); this._first = true; },
@@ -810,7 +810,7 @@ const CONCEPT = {
               display: `'${p.face.family}'`, body: "'Archivo'", mono: "'JetBrains Mono'", alt: "'JetBrains Mono'",
               dw: p.face.weight, ds: p.face.style, dst: p.face.stretch, tt: 'none', qf: "'Playfair Display'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Archivo'" },
       kicker: [`VİZE ${NUM(i + 1)} · GİRİŞ ${s.stamps[p.code] || ppToday()}`, p.era],
-      facts: [['ÜLKE', p.name], ['DÖNEM', p.era], ['SINIR KAPISI', p.place], ['VİZE NO', LABEL(p)]]
+      facts: [['EVREN', p.name], ['DÖNEM', p.era], ['SINIR KAPISI', p.place], ['VİZE NO', LABEL(p)]]
     };
   },
   beforeStation(p) {

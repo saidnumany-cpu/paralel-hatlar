@@ -3,7 +3,7 @@
 İstanbul Medeniyet Üniversitesi · Sanat, Tasarım ve Mimarlık Fakültesi · Görsel İletişim Tasarımı Bölümü
 Yazı ve Tipografi Dersi Öğrencileri · 2026–2027 Eğitim Dönemi
 
-Sergi sitesi. Her öğrencinin evreni bir ülke; çalışmaların altındaki QR kodları ziyaretçinin dijital pasaportuna damga basar ve evrenin sayfasını açar.
+Sergi sitesi. Her öğrencinin kendi evreni var; çalışmaların altındaki QR kodları ziyaretçinin dijital pasaportuna damga basar ve evrenin sayfasını açar.
 
 - `index.html` — tek sayfalık site (derleme adımı yok)
 - `evrenler/` — evren görselleri
