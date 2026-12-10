@@ -159,6 +159,34 @@ button{font:inherit;color:inherit}
   .tw-out{padding:28px 48px 32px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
 }
 
+/* ürün kartı: mockup → düz dosya */
+.tw-pages{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:inherit}
+.tw-pages::-webkit-scrollbar{display:none}
+.tw-pages:focus-visible{outline:2px solid var(--t-acc,#C9A45C);outline-offset:2px}
+.pgx{scroll-snap-align:start;min-width:0}
+.pgx .tw-pic{width:100%}
+.tw-flat{display:grid;gap:8px;aspect-ratio:3/4;padding:10px;background:repeating-linear-gradient(45deg,rgba(128,128,128,.06) 0 1px,transparent 1px 10px),var(--t-panel,#f4efe4);border:1px solid var(--t-line,#d8cbb4)}
+.tw-obj.wide .tw-flat{aspect-ratio:4/3}
+@media (min-width:900px){.tw-obj.wide .tw-flat{aspect-ratio:16/9}}
+.tw-flat.n1{grid-template-columns:1fr}
+.tw-flat.n2{grid-template-columns:1fr 1fr}
+.tw-flat.n3{grid-template-columns:1fr 1fr 1fr}
+.tw-flat-i{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:0;border:0;background:none;cursor:zoom-in;color:inherit}
+.tw-flat-i img{display:block;max-width:100%;max-height:calc(100% - 20px);object-fit:contain;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tw-flat-i small{font:600 9px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.tw-flat.none{display:flex;align-items:center;justify-content:center}
+.tw-flat.none span{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.18em;opacity:.6;padding:6px 10px;border:1px dashed currentColor}
+.tw-ptabs{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tw-ptabs button{min-height:30px;padding:0 10px;border:1px solid var(--t-line,#d8cbb4);border-radius:999px;background:none;color:inherit;font:600 9.5px 'JetBrains Mono',monospace;letter-spacing:.14em;cursor:pointer;opacity:.7}
+.tw-ptabs button[aria-pressed=true]{opacity:1;border-color:var(--oc,var(--t-acc,#C9A45C));background:color-mix(in srgb,var(--oc,var(--t-acc,#C9A45C)) 18%,transparent)}
+.tw-pnote{margin-left:auto;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.12em;opacity:.5}
+.tw-obj{min-width:0}
+.tw-pages{width:100%;max-width:100%}
+.tw-ptabs{flex-wrap:nowrap}
+.tw-ptabs button{white-space:nowrap;padding:0 8px;font-size:9px;letter-spacing:.1em}
+.tw-pnote{display:none}
+.tw-obj.wide .tw-pnote{display:inline}
+
 body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .pp-home{background:#2A0C12;color:#F3ECDD;background-image:repeating-linear-gradient(45deg,#2E0E15 0 2px,#2A0C12 2px 7px)}
 .pp-bar{display:flex;justify-content:space-between;padding:16px 16px 10px;font-size:11px;letter-spacing:.12em;color:#C9A45C}
@@ -1456,7 +1484,7 @@ function LP(p) {
   if (LANG !== 'en' || !p.en) return p;
   const o = Object.assign({}, p);
   Object.entries(p.en).forEach(([k, v]) => {
-    if (Array.isArray(v) && Array.isArray(p[k]) && v.length && typeof v[0] === 'object') o[k] = p[k].map((x, i) => Object.assign({}, x, v[i] || {}));
+    if (Array.isArray(v) && Array.isArray(p[k]) && v.length && typeof v[0] === 'object') o[k] = p[k].map((x, i) => { const y = Object.assign({}, x, v[i] || {}); if (v[i] && Array.isArray(v[i].flat) && Array.isArray(x.flat)) y.flat = x.flat.map((f, j) => Object.assign({}, f, v[i].flat[j] || {})); return y; });
     else if (k === 'theme' && p.theme) o.theme = Object.assign({}, p.theme, v);
     else o[k] = v;
   });
@@ -1479,7 +1507,7 @@ const placeholder = (code, color, era, face) => ({
     { name: '[Gövde fontu]', role: 'Menü, takvim, kimlik kartı', sample: 'Aa Ğğ Şş 103', style: "font-family:'Archivo'" }
   ],
   fontWhy: '[Neden bu fontlar? Dönem referansı, özgün çizilen harfler, tipografik kararlar.]',
-  objects: ['Gazete', 'Menü', 'Takvim', 'Kimlik kartı', 'Ambalaj'].map((label) => ({ label, image: '', sub: '[Ölçü · malzeme]' })),
+  objects: ['Gazete', 'Menü', 'Takvim', 'Kimlik kartı', 'Ambalaj'].map((label) => ({ label, image: '', sub: '[Ölçü · malzeme]', flat: [] })),
   process: [{ label: 'Eskiz', image: '' }, { label: 'Deneme', image: '' }, { label: 'Moodboard', image: '' }],
   hero: '', lost: '[Sergide olmayan, yalnızca burada görülen bir parça: bir mektup, bir replik, bir ses kaydı.]',
   inspiration: '[Yapım] — [Yönetmen], [Yıl]', audio: '', audioNote: '',
@@ -1519,14 +1547,13 @@ const PROJECTS = [
     ],
     fontWhy: 'Sistemin sesi sıkıştırılmış, köşeli bir başlık yazısı ile terminal ekranından fırlamış mono satırlar arasında kurulur. Japonca katman, düğümün çok dilli ve soğuk bürokrasisini taşır; insan eli yalnızca kimlik kartındaki imzada görünür.',
     objects: [
-      { label: 'Nexus-X', sub: 'Nöro stabilizatör · kutu 5,1 × 5,1 × 9,8 cm + şişe Ø4,9 cm · 3D mockup', image: HMZ + 'nexus-3d-genis.webp', back: HMZ + 'nexus-etiket-genis.webp', backLabel: 'ŞİŞE ETİKETİ', color: '#BF529F', wide: true, line: 'İyileştirmez; standart ayarlara döndürür.', link: 'https://www.voidbysaid.studio/3d/nexus-x/', linkLabel: '3D İNCELE' },
-      { label: 'Nexus-X Kutusu', sub: 'Ters kilitli karton kutu · baskı dosyası', image: HMZ + 'nexus-kutu-3d.webp', back: HMZ + 'nexus-kutu-arka.webp', color: '#BF529F', line: 'Hâlâ hissediyorsan, test daha bitmedi.' },
-      { label: 'Transit Geçiş Belgesi', sub: 'Seyahat bileti · 80 × 150 mm · çift yüz', image: HMZ + 'bilet-on.webp', back: HMZ + 'bilet-arka.webp', color: '#5CCFE0', line: 'Lütfen belgeyi katlamayınız.' },
-      { label: 'Personel Erişim Kartı', sub: 'Kimlik kartı · 54 × 85 mm · çift yüz', image: HMZ + 'kimlik-on.webp', back: HMZ + 'kimlik-arka.webp', color: '#FF4552', line: 'Birey yok, yalnızca sistem var.' },
-      { label: 'SYNTEX-81', sub: 'Sentetik protein rasyonu · vakum ambalaj', image: HMZ + 'syntex-ambalaj.webp', color: '#F4703F', line: 'Payınızı tüketiniz ve sisteme itaat ediniz.' },
-      { label: 'SYNTEX-81 Afişi', sub: 'Reklam afişi', image: HMZ + 'syntex-afis.webp', color: '#F4703F', line: 'Standart beslenmeye uymamak temel çizgi sapmasına yol açar.' }
+      { label: 'Nexus-X', sub: 'Nöro stabilizatör · kutu 5,1 × 5,1 × 9,8 cm + şişe Ø4,9 cm', image: HMZ + 'nexus-3d-genis.webp', flat: [{ src: HMZ + 'nexus-acilim.webp', label: 'Kutu açılımı' }, { src: HMZ + 'nexus-etiket-duz.webp', label: 'Şişe etiketi' }], color: '#BF529F', wide: true, line: 'İyileştirmez; standart ayarlara döndürür.', link: 'https://www.voidbysaid.studio/3d/nexus-x/', linkLabel: '3D İNCELE' },
+      { label: 'Transit Geçiş Belgesi', sub: 'Seyahat bileti · 80 × 150 mm · çift yüz', image: HMZ + 'mockup-bilet.webp', flat: [{ src: HMZ + 'bilet-on.webp', label: 'Ön yüz' }, { src: HMZ + 'bilet-arka.webp', label: 'Arka yüz' }], color: '#5CCFE0', line: 'Lütfen belgeyi katlamayınız.' },
+      { label: 'Personel Erişim Kartı', sub: 'Kimlik kartı · 54 × 85 mm · çift yüz', image: HMZ + 'mockup-kimlik.webp', flat: [{ src: HMZ + 'kimlik-on.webp', label: 'Ön yüz' }, { src: HMZ + 'kimlik-arka.webp', label: 'Arka yüz' }], color: '#FF4552', line: 'Birey yok, yalnızca sistem var.' },
+      { label: 'SYNTEX-81', sub: 'Sentetik protein rasyonu · vakum ambalaj', image: HMZ + 'syntex-ambalaj.webp', flat: [], color: '#F4703F', line: 'Payınızı tüketiniz ve sisteme itaat ediniz.' },
+      { label: 'SYNTEX-81 Afişi', sub: 'Reklam afişi', image: HMZ + 'mockup-afis.webp', flat: [{ src: HMZ + 'syntex-afis.webp', label: 'Afiş' }], color: '#F4703F', line: 'Standart beslenmeye uymamak temel çizgi sapmasına yol açar.' }
     ],
-    objectsNote: 'Kartlardaki çevirme düğmesiyle sergide göremediğiniz arka yüzlere bakın; görsele dokunarak büyütün. Nexus-X’i 3D olarak da inceleyebilirsiniz.',
+    objectsNote: 'Her üründe önce mockup, sonra yana kaydırınca düz baskı dosyası var; görsele dokunarak büyütün. Nexus-X’i 3D olarak da inceleyebilirsiniz.',
     lost: 'KAYIT #0447 · ŞERİT B · 17:48\nYOLCU: DZC-0416-MAA\nTEMEL ÇİZGİ SAPMASI: 0.0362 / EŞİK 0.0400\nUYGULANAN: NEXUS-X DZ-99\nÜZERİNDEN ÇIKAN: el yazısı not, 1 adet\nİÇERİK: «Bugün pencereden deniz göründü.»\nDURUM: İMHA EDİLDİ',
     inspiration: '[Yapım] — [Yönetmen / Yazar], [Yıl]',
     audioNote: 'DZC-81 kontrol düğümü anonsu · 0:30 — [ses kaydı eklenecek]',
@@ -1564,14 +1591,13 @@ Object.assign(PROJECTS[1].en, { name: 'Homeostaz', designer: 'Said Numan Yücel'
   fontList: [{ role: 'Headlines, product names, poster' }, { role: 'Body text, interface labels' }, { role: 'Data lines, codes, MRZ' }, { role: 'Japanese layer' }],
   fontWhy: 'The voice of the system is built between a condensed, angular display face and mono lines spilling out of the terminal screen. The Japanese layer carries the node’s multilingual, cold bureaucracy; the human hand appears only in the signature on the ID card.',
   objects: [
-    { sub: 'Neuro-stabiliser · box 5.1 × 5.1 × 9.8 cm + bottle Ø4.9 cm · 3D mockup', backLabel: 'BOTTLE LABEL', line: 'It does not heal; it resets you to standard settings.', linkLabel: 'VIEW IN 3D' },
-    { label: 'Nexus-X Box', sub: 'Reverse tuck-end carton · print file', line: 'If you still feel, the test isn’t over.' },
-    { label: 'Transit Pass', sub: 'Travel ticket · 80 × 150 mm · double-sided', line: 'Please do not fold this document.' },
-    { label: 'Staff Access Card', sub: 'ID card · 54 × 85 mm · double-sided', line: 'There is no individual, only the system.' },
+    { sub: 'Neuro-stabiliser · box 5.1 × 5.1 × 9.8 cm + bottle Ø4.9 cm', flat: [{ label: 'Box dieline' }, { label: 'Bottle label' }], line: 'It does not heal; it resets you to standard settings.', linkLabel: 'VIEW IN 3D' },
+    { label: 'Transit Pass', sub: 'Travel ticket · 80 × 150 mm · double-sided', flat: [{ label: 'Front' }, { label: 'Back' }], line: 'Please do not fold this document.' },
+    { label: 'Staff Access Card', sub: 'ID card · 54 × 85 mm · double-sided', flat: [{ label: 'Front' }, { label: 'Back' }], line: 'There is no individual, only the system.' },
     { sub: 'Synthetic protein ration · vacuum pack', line: 'Consume your share and obey the system.' },
-    { label: 'SYNTEX-81 Poster', sub: 'Advertising poster', line: 'Failing the standard diet leads to baseline deviation.' }
+    { label: 'SYNTEX-81 Poster', sub: 'Advertising poster', flat: [{ label: 'Poster' }], line: 'Failing the standard diet leads to baseline deviation.' }
   ],
-  objectsNote: 'Use the flip button on each card to see the backs you can’t see in the exhibition; tap an image to enlarge it. You can also view Nexus-X in 3D.',
+  objectsNote: 'Each product shows the mockup first; swipe to see the flat print file. Tap an image to enlarge it. You can also view Nexus-X in 3D.',
   inspiration: '[Film / book] — [Director / author], [Year]',
   theme: {
     ticker: '■ INTERLINKED CELLS PROTOCOL ACTIVE · TRANS-METRO ORBITAL NETWORKS · IST-34 / DZC-81 / ANK-06 · NEXUS-X DZ-99 · SYNTEX-81 DZ-21 · 88.4% · DATA_BLOCK [448-93-11-0] · SYS-CHK-99.8 · THERE IS NO INDIVIDUAL, ONLY THE SYSTEM ·',
@@ -1601,14 +1627,23 @@ function stationPage(p, i) {
   const story = (Array.isArray(p.story) ? p.story : [p.story]).map((t) => `<p>${esc(t)}</p>`).join('');
   const fonts = (p.fontList || []).map((f) => `<div class="tw-font"><div class="smp" style="${esc(f.style || faceCSS(p.face))}">${esc(f.sample)}</div>
       <div class="meta"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div></div>`).join('');
+  const objPages = (o) => {
+    const one = (src, lab) => `<button type="button" class="tw-flat-i" data-zoom="${esc(src)}" aria-label="${esc(o.label)} · ${esc(lab)} ${tt('— büyüt', '— enlarge')}"><img src="${esc(src)}" alt="${esc(o.label)} · ${esc(lab)}" loading="lazy"><small>${esc(lab)}</small></button>`;
+    const mock = o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('mockup görselini büyüt', '— enlarge mockup')}"><span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)} · mockup" loading="lazy"></span></button>`
+      : `<div class="tw-pic empty"><span class="face">${tt('[Mockup]', '[Mockup]')}</span></div>`;
+    const flat = o.flat.length ? `<div class="tw-flat n${Math.min(o.flat.length, 3)}">${o.flat.map((f) => one(f.src, f.label)).join('')}</div>`
+      : `<div class="tw-flat none"><span>${tt('BASKI DOSYASI BEKLENİYOR', 'PRINT FILE PENDING')}</span></div>`;
+    return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Mockup ve düz baskı dosyası', 'Mockup and flat print file')}"><div class="pgx">${mock}</div><div class="pgx">${flat}</div></div>
+      <div class="tw-ptabs" role="group"><button type="button" data-pg="0" aria-pressed="true">MOCKUP</button><button type="button" data-pg="1" aria-pressed="false">${tt('DÜZ DOSYA', 'FLAT FILE')}</button><span class="tw-pnote">${tt('kaydır', 'swipe')} ⇆</span></div>`;
+  };
   const objs = p.objects.map((o, k) => `<div class="tw-obj${o.wide ? ' wide' : ''}" style="--oc:${esc(o.color || '')}">
       <div class="bar"></div><div class="nm"><span>${esc(o.label)}</span><small>${NUM(k + 1)}</small></div>
-      ${o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
+      ${o.flat ? objPages(o) : o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
         <span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)}${o.back ? tt(', ön yüz', ', front') : ''}" loading="lazy"></span>
         ${o.back ? `<span class="face back"><img src="${esc(o.back)}" alt="${esc(o.label)}${tt(', arka yüz', ', back')}" loading="lazy"></span>` : ''}</button>`
       : `<div class="tw-pic empty"><span class="face">${tt('[Fotoğraf]', '[Photo]')}</span></div>`}
       <div class="sub">${esc(o.sub || '')}</div>${o.line ? `<div class="ln">${esc(o.line)}</div>` : ''}
-      ${o.back ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || tt('ARKA YÜZ', 'BACK'))} ⟲</button>` : ''}
+      ${o.back && !o.flat ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || tt('ARKA YÜZ', 'BACK'))} ⟲</button>` : ''}
       ${o.link ? `<a class="tw-live" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel || tt('CANLI ARAYÜZ', 'LIVE INTERFACE'))} ↗</a>` : ''}</div>`).join('');
   const procs = p.process.map((o) => o.image ? `<img src="${esc(o.image)}" alt="${esc(o.label)}" loading="lazy">` : `<div class="ph">[${esc(o.label)}]</div>`).join('');
   const cta = T.cta ? `<a class="tw-cta" href="${esc(T.cta.url)}" target="_blank" rel="noopener"><span>${esc(T.cta.label)}</span><small>${esc(T.cta.small || '')} ↗</small></a>` : '';
@@ -1666,7 +1701,14 @@ function arrival(p, i) {
 }
 
 /* ---------- etkileşim: çevirme, büyütme, ses ---------- */
+document.addEventListener('scroll', (e) => {
+  const box = e.target; if (!box.matches || !box.matches('[data-pages]')) return;
+  const k = Math.round(box.scrollLeft / Math.max(1, box.clientWidth));
+  box.closest('.tw-obj').querySelectorAll('[data-pg]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pg) === k)));
+}, true);
 document.addEventListener('click', (e) => {
+  const pgb = e.target.closest('[data-pg]');
+  if (pgb) { const box = pgb.closest('.tw-obj').querySelector('[data-pages]'); box.scrollTo({ left: box.clientWidth * Number(pgb.dataset.pg), behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
   const flip = e.target.closest('[data-flip]');
   if (flip) {
     const card = flip.closest('.tw-obj'); const on = card.classList.toggle('flipped');
