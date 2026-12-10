@@ -1055,7 +1055,12 @@ function ppBoarding(src, onDone) {
       { offset: .62, clipPath: 'inset(0px 0px 0px 0px)' },
       { transform: 'none', clipPath: 'inset(0px 0px 0px 0px)' }
     ], { duration: 1150, easing: 'cubic-bezier(.42,0,.2,1)', fill: 'forwards' });
-    anim.onfinish = () => { card.style.transform = ''; card.style.clipPath = ''; anim.cancel(); card.style.transition = ''; };
+    anim.onfinish = () => {
+      // son kareyi kalıcı yap, sonra animasyonu bırak: geri sıçrama olmasın
+      card.style.transition = 'none'; card.style.transform = 'none'; card.style.clipPath = 'none';
+      void card.offsetWidth; anim.cancel(); void card.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => { card.style.transition = ''; }));
+    };
   });
   setTimeout(() => stub.focus({ preventScroll: true }), 700);
   let y0 = null, dy = 0, torn = false, jag = false;
