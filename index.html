@@ -821,7 +821,7 @@ function ppBuildPages() {
     <div class="idsig"><span class="mono">HAMİLİN İMZASI · SIGNATURE</span><i></i></div>
     <div class="mrz mono"><span>${esc(m1)}</span><span>${esc(m2)}</span></div>`, 0, 'id'));
   pages.push(pg(`<p class="req">Paralel Hatlar Sergisi, bu pasaport hamilinin tipografinin kurduğu dünyalar arasında hiçbir engelle karşılaşmadan serbestçe dolaşmasına izin verilmesini ve gerektiğinde her türlü yardımın gösterilmesini rica eder.</p>
-    <div class="sig"><span class="mono">KÜRATÖR</span><i></i><b>${esc(EXHIBITION.curator)}</b></div>
+    <div class="sig"><span class="mono">KÜRATÖR</span><b>${esc(EXHIBITION.curator)}</b></div>
     <ol class="how"><li><b>Bul.</b> Her çalışmanın altında bir vize etiketi ve QR kodu var.</li><li><b>Okut.</b> Kodu okuttuğunda o evrenin damgası bu pasaporta basılır.</li><li><b>Gez.</b> Bütün evrenleri gezersen son sayfa açılır.</li></ol>
     <p class="priv mono">Bu pasaport yalnızca bu telefonda saklanır. Adın sorulmaz, hiçbir veri toplanmaz.</p>`, 1, 'req-pg'));
   for (let v = 0; v < Math.ceil(total / 2); v++) {
