@@ -330,6 +330,11 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .done .seal.wax{display:block;width:66%;filter:drop-shadow(0 1.2cqi 1.2cqi rgba(58,5,8,.35))}
 .done .seal.wax svg{display:block;width:100%;height:auto}
 
+.pp-mid{position:relative}
+.pp-mid #pgnum::after{content:" ▾";color:#8E7A70}
+.pgsel{position:absolute;inset:-8px -14px;opacity:0;cursor:pointer;font-size:16px;width:calc(100% + 28px)}
+.dots[hidden]{display:none}
+
 </style>
 </head>
 <body class="c-pasaport">
@@ -525,7 +530,13 @@ function ppNav(idx, total, D) {
   const n = document.getElementById('pgnum'); if (n) n.textContent = `SAYFA ${shown} / ${total}`;
   const pv = document.getElementById('prev'), nx = document.getElementById('next');
   if (pv) pv.disabled = idx === 0; if (nx) nx.disabled = idx + (D ? 2 : 1) >= total;
-  const dots = document.getElementById('pgdots');
+  const sel = document.getElementById('pgsel');
+  if (sel) {
+    const P = PROJECTS, lab = (k) => k === 0 ? 'Kimlik sayfası' : k === 1 ? 'Rica sayfası' : k === total - 2 ? 'Tamamlama sayfası' : k === total - 1 ? 'Arka kapak' :
+      `Vize ${NUM((k - 2) * 2 + 1)}–${NUM((k - 2) * 2 + 2)} · ${[P[(k - 2) * 2], P[(k - 2) * 2 + 1]].filter(Boolean).map((p) => p.name).join(' / ')}`;
+    sel.innerHTML = Array.from({ length: total }, (_, k) => `<option value="${k}" ${k === idx || (D && k === idx + 1 && false) ? 'selected' : ''}>${k + 1} · ${esc(lab(k))}</option>`).join('');
+  }
+  const dots = document.getElementById('pgdots'); if (dots) dots.hidden = total > 14;
   if (dots) dots.innerHTML = Array.from({ length: total }, (_, k) => `<i class="${k === idx || (D && k === idx + 1) ? 'on' : ''}"></i>`).join('');
 }
 function ppDraw() {
@@ -636,11 +647,15 @@ function ppCardSVG(name, fmt, fontCSS) {
   const mrz2 = (s.no + '<<PHL' + ppToday().split('.').reverse().join('').slice(2) + '<<' + total + 'X' + total + '<<PARALEL<HATLAR' + '<'.repeat(44)).slice(0, 44);
   const X = (t) => xmlEsc(t);
   // damgalar ızgarası
-  const cols = story ? 2 : 4, rows = Math.ceil(total / cols);
-  const gx = px + 40, gw = pw - 80, gy = story ? py + 470 : py + 330, gh = story ? ph - 470 - 200 : 560;
-  const cw = gw / cols, chh = gh / rows, sw = Math.min(cw * .86, chh * (story ? 1.02 : 1.25));
+  const gx = px + 40, gw = pw - 80, gy = story ? py + 470 : py + 390, gh = story ? ph - 470 - 200 : ph - 390 - 150;
+  // evren sayısına göre en büyük damgayı veren sütun sayısı
+  let cols = 2, best = 0;
+  for (let c = 1; c <= 10; c++) { const r = Math.ceil(total / c), sz = Math.min(gw / c, gh / r * 1.25); if (sz > best + .5) { best = sz; cols = c; } }
+  const rows = Math.ceil(total / cols);
+  const cw = gw / cols, chh = gh / rows, sw = Math.min(cw * .9, chh * 1.08, story ? 380 : 260);
+  const jit = Math.min(1, sw / 160);
   const stamps = P.map((p, i) => {
-    const c = i % cols, r = Math.floor(i / cols), jx = ((hashCode(p.code + 'x') % 21) - 10), jy = ((hashCode(p.code + 'y') % 17) - 8);
+    const c = i % cols, r = Math.floor(i / cols), jx = ((hashCode(p.code + 'x') % 21) - 10) * jit, jy = ((hashCode(p.code + 'y') % 17) - 8) * jit;
     const cx = gx + cw * (c + .5) + jx, cy = gy + chh * (r + .5) + jy, rot = stampRot(p) * 1.4;
     const wide = ['dikdortgen', 'oval'].includes(p.stamp && p.stamp.shape); const w = sw * (wide ? 1.08 : .92), h = wide ? w * 180 / 280 : w;
     const svg = stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'card' + i })
@@ -755,7 +770,7 @@ const CONCEPT = {
         <div class="book-wrap ${open ? '' : 'is-closed'}">
           <div class="book" id="book" aria-live="polite"></div>
           <div class="pp-nav"><button type="button" id="prev" aria-label="Önceki sayfa">◂</button>
-            <span class="pp-mid"><span class="mono" id="pgnum"></span><span class="dots" id="pgdots" aria-hidden="true"></span></span>
+            <span class="pp-mid"><span class="mono" id="pgnum"></span><span class="dots" id="pgdots" aria-hidden="true"></span><select id="pgsel" class="pgsel" aria-label="Sayfaya git"></select></span>
             <button type="button" id="next" aria-label="Sonraki sayfa">▸</button></div>
           <div class="pp-sub mono"><span>SAYFAYI SÜRÜKLEYEREK ÇEVİR</span><button type="button" class="pp-close" id="close">KAPAĞI KAPAT</button></div>
         </div>
@@ -772,6 +787,7 @@ const CONCEPT = {
     ppBindDrag(book);
     document.getElementById('prev').addEventListener('click', () => ppGo(-1));
     document.getElementById('next').addEventListener('click', () => ppGo(1));
+    document.getElementById('pgsel').addEventListener('change', (e) => { if (PP.busy) return; ppSess('ph-pp-page', e.target.value); ppDraw(); });
     document.getElementById('close').addEventListener('click', () => { try { sessionStorage.removeItem('ph-pp-open'); } catch (e) {} render(true); });
     if (!this._keys) {
       this._keys = true;
