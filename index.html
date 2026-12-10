@@ -623,6 +623,19 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .bp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pulling .bp-pull{opacity:0;animation:none;transition:opacity .15s}
 
+/* dil düğmesi */
+.pp-bar-r,.pf-r{display:inline-flex;align-items:center;gap:12px}
+.lang{display:inline-flex;border:1px solid rgba(201,164,92,.5);border-radius:999px;padding:2px;gap:2px}
+.lang button{min-width:34px;min-height:28px;border:0;border-radius:999px;background:none;color:#C9B29A;font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;cursor:pointer;padding:0 8px}
+.lang button[aria-pressed=true]{background:linear-gradient(160deg,#F1DDA4,#C9A35E);color:#2A0C12}
+.p-frame .lang{border-color:currentColor}
+.p-frame .lang button{color:inherit;min-height:24px;font-size:9.5px}
+.p-frame .lang button[aria-pressed=true]{color:#2A0C12}
+.pp-bar{align-items:center}
+html:lang(en) .tw.pp-visa .tw-hero .ph::after,html:lang(en) .tw.pp-visa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
+html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA · PARALEL HATLAR · VISA · PARALEL HATLAR · VISA · PARALEL HATLAR · VISA · PARALEL HATLAR"}
+@media (max-width:899px){.pb-x{display:none}.pf-st{display:none}.pp-bar{white-space:nowrap}}
+
 </style>
 </head>
 <body class="c-pasaport">
@@ -637,6 +650,7 @@ const STAMP_SHAPES = ['daire', 'dikdortgen', 'altigen', 'oval', 'sekizgen'];
 const hashCode = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 const xmlEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 function stampSVG(p, o = {}) {
+  if (typeof LP === 'function') p = LP(p);
   const shape = (p.stamp && p.stamp.shape) || 'daire';
   const color = o.mono ? '#000' : ((p.stamp && p.stamp.color) || p.color || '#4E1521');
   const no = o.no || '00', date = o.date || '', ink = o.ink !== false, seed = hashCode(p.code) % 97 + 1;
@@ -652,28 +666,28 @@ function stampSVG(p, o = {}) {
   let body = '';
   const sw = 'fill="none" stroke="' + color + '"';
   if (shape === 'daire') {
-    let ring = ''; const parts = ['PARALEL HATLAR', 'GİRİŞ · ENTRY', `VİZE ${no}`, 'GİT 347'];
+    let ring = ''; const parts = ['PARALEL HATLAR', tt('GİRİŞ · ENTRY', 'ENTRY'), `${tt("VİZE", "VISA")} ${no}`, "GİT 347"];
     for (let k = 0; ring.length < 52; k++) ring += parts[k % parts.length] + ' · ';
     body = `<circle cx="${cx}" cy="${cy}" r="100" ${sw} stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="72" ${sw} stroke-width="2"/>
       <path id="rp-${fid}" d="M ${cx - 86} ${cy} a 86 86 0 1 1 172 0 a 86 86 0 1 1 -172 0" fill="none"/>
       <text font-family="JetBrains Mono, monospace" font-weight="600" font-size="11.5" letter-spacing="2" fill="${color}"><textPath href="#rp-${fid}" startOffset="0" textLength="532" lengthAdjust="spacing">${xmlEsc(ring)}</textPath></text>
-      ${nameT}${small(cy - 30, xmlEsc(p.place || '').toLocaleUpperCase('tr'), 9)}${small(cy + 38, date, 10)}
+      ${nameT}${small(cy - 30, xmlEsc(p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 38, date, 10)}
       <path d="M ${cx - 46} ${cy - 18} H ${cx + 46} M ${cx - 46} ${cy + 22} H ${cx + 46}" ${sw} stroke-width="1.5"/>`;
   } else if (shape === 'altigen') {
     const hex = (r) => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${hex(104)}" ${sw} stroke-width="6"/><polygon points="${hex(90)}" ${sw} stroke-width="2"/>
-      ${small(cy - 52, 'GİRİŞ · ENTRY')}${small(cy - 34, 'VİZE ' + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase('tr'), 9)}${small(cy + 52, date)}`;
+      ${small(cy - 52, tt('GİRİŞ · ENTRY', 'ENTRY'))}${small(cy - 34, tt('VİZE ', 'VISA ') + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 52, date)}`;
   } else if (shape === 'sekizgen') {
     const oct = (r) => [0, 1, 2, 3, 4, 5, 6, 7].map((k) => { const a = Math.PI / 4 * k + Math.PI / 8; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${oct(104)}" ${sw} stroke-width="6"/><polygon points="${oct(92)}" ${sw} stroke-width="2" stroke-dasharray="6 4"/>
-      ${small(cy - 48, 'GİRİŞ · ENTRY')}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase('tr'), 9)}${small(cy + 50, 'VİZE ' + no + ' · ' + date, 9)}`;
+      ${small(cy - 48, tt('GİRİŞ · ENTRY', 'ENTRY'))}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 50, tt('VİZE ', 'VISA ') + no + ' · ' + date, 9)}`;
   } else if (shape === 'oval') {
     body = `<ellipse cx="${cx}" cy="${cy}" rx="134" ry="84" ${sw} stroke-width="6"/><ellipse cx="${cx}" cy="${cy}" rx="120" ry="70" ${sw} stroke-width="2"/>
-      ${small(cy - 40, 'GİRİŞ · ENTRY · VİZE ' + no)}${nameT}${small(cy + 36, (p.place || '').toLocaleUpperCase('tr') + ' · ' + date, 10)}`;
+      ${small(cy - 40, tt('GİRİŞ · ENTRY · VİZE ', 'ENTRY · VISA ') + no)}${nameT}${small(cy + 36, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' · ' + date, 10)}`;
   } else {
     body = `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" ${sw} stroke-width="6"/><rect x="16" y="16" width="${W - 32}" height="${H - 32}" ${sw} stroke-width="2"/>
       <path d="M16 46 H ${W - 16} M16 ${H - 46} H ${W - 16}" ${sw} stroke-width="2"/>
-      ${small(37, 'GİRİŞ · ENTRY · VİZE ' + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase('tr') + ' · ' + date, 10)}`;
+      ${small(37, tt('GİRİŞ · ENTRY · VİZE ', 'ENTRY · VISA ') + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' · ' + date, 10)}`;
   }
   const filt = ink ? `<defs><filter id="${fid}" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${seed}" result="n"/>
@@ -718,8 +732,8 @@ function ppIntro() {
   if (seen || reduceMotion() || /^#\/?ph-/.test(location.hash)) return;
   const el = document.createElement('div'); el.className = 'intro'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="in-half top"><i class="in-line"></i></div><div class="in-half bot"><i class="in-line"></i></div>
-    <div class="in-mid"><span class="in-cap mono">SINIR KAPISI · GİT 347</span><b class="in-title" id="intitle">PARALEL HATLAR</b><span class="in-cap mono in-cap2">KİMLİK DOĞRULANIYOR</span></div>
-    <button type="button" class="in-skip mono" aria-label="Girişi geç">GEÇ ›</button>`;
+    <div class="in-mid"><span class="in-cap mono">${tt('SINIR KAPISI', 'BORDER GATE')} · GİT 347</span><b class="in-title" id="intitle">PARALEL HATLAR</b><span class="in-cap mono in-cap2">${tt('KİMLİK DOĞRULANIYOR', 'VERIFYING IDENTITY')}</span></div>
+    <button type="button" class="in-skip mono" aria-label="${tt('Girişi geç', 'Skip intro')}">${tt('GEÇ', 'SKIP')} ›</button>`;
   document.body.appendChild(el); document.documentElement.classList.add('intro-on');
   const t = el.querySelector('#intitle'), final = 'PARALEL HATLAR', glyph = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789<>/·';
   let raf, t0;
@@ -729,7 +743,7 @@ function ppIntro() {
     if (k < 1) raf = requestAnimationFrame(scramble);
   };
   const start = setTimeout(() => { raf = requestAnimationFrame(scramble); }, 650);
-  const cap2 = setTimeout(() => { const c = el.querySelector('.in-cap2'); if (c) c.textContent = 'GEÇİŞ ONAYLANDI'; el.classList.add('ok'); }, 1750);
+  const cap2 = setTimeout(() => { const c = el.querySelector('.in-cap2'); if (c) c.textContent = tt('GEÇİŞ ONAYLANDI', 'ACCESS GRANTED'); el.classList.add('ok'); }, 1750);
   const finish = () => { clearTimeout(start); clearTimeout(cap2); clearTimeout(done); cancelAnimationFrame(raf); t.textContent = final; el.classList.add('open'); document.documentElement.classList.remove('intro-on'); setTimeout(() => el.remove(), 750); };
   const done = setTimeout(finish, 2250);
   el.querySelector('.in-skip').addEventListener('click', finish);
@@ -743,7 +757,7 @@ function waxSeal(uid, total) {
   const up = (r) => `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`, dn = (r) => `M ${cx - r} ${cy} A ${r} ${r} 0 0 0 ${cx + r} ${cy}`;
   const s = 150 / 948, mk = `<g transform="translate(${cx - 75} ${cy - 663 * s / 2 - 4}) scale(${s.toFixed(4)}) translate(-805 0)"><path d="${IMU_MARK}"/></g>`;
   const t1 = `<text font-family="'Cinzel', serif" font-weight="700" font-size="27" letter-spacing="5" text-anchor="middle"><textPath href="#t1-${uid}" startOffset="50%">PARALEL HATLAR</textPath></text>`;
-  const t2 = `<text font-family="'Cinzel', serif" font-weight="700" font-size="19" letter-spacing="4" text-anchor="middle"><textPath href="#t2-${uid}" startOffset="50%">TAMAMLANDI · ${total} / ${total}</textPath></text>`;
+  const t2 = `<text font-family="'Cinzel', serif" font-weight="700" font-size="19" letter-spacing="4" text-anchor="middle"><textPath href="#t2-${uid}" startOffset="50%">${tt('TAMAMLANDI', 'COMPLETED')} · ${total} / ${total}</textPath></text>`;
   const dots = `<circle cx="${cx - 146}" cy="${cy + 2}" r="4.5"/><circle cx="${cx + 146}" cy="${cy + 2}" r="4.5"/>`;
   const art = `${mk}${t1}${t2}${dots}<circle cx="${cx}" cy="${cy}" r="117" fill="none" stroke-width="2.2"/>`;
   return `<svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -815,7 +829,7 @@ const PP_GHOST = (p) => {
 
 let PP_PAGES_KEY = '', PP_PAGES = null;
 function ppPages() {
-  const key = localStorage.getItem(PP_KEY) + '|' + PROJECTS.length;
+  const key = localStorage.getItem(PP_KEY) + '|' + PROJECTS.length + '|' + LANG;
   if (key === PP_PAGES_KEY && PP_PAGES) return PP_PAGES;
   PP_PAGES_KEY = key; return (PP_PAGES = ppBuildPages());
 }
@@ -825,42 +839,42 @@ function ppBuildPages() {
   const pg = (inner, k, cls = '') => `<div class="pg ${cls}" data-page="${k}" style="${ppPaperStyle(k, nPages)}">${ppPerf(s.no)}${inner}<span class="pno mono">${k + 1}</span></div>`;
   const [m1, m2] = mrz(s);
   const pages = [];
-  pages.push(pg(`<div class="idhead"><span class="mono">PARALEL HATLAR</span><b>PASAPORT · PASSPORT</b></div>
+  pages.push(pg(`<div class="idhead"><span class="mono">PARALEL HATLAR</span><b>${tt('PASAPORT · PASSPORT', 'PASSPORT')}</b></div>
     <div class="idgrid">
-      <div class="photo">${EMBLEM('#4E1521', 2.4)}<small class="mono">FOTOĞRAF YOK · NO PHOTO</small><i class="holo" aria-hidden="true"></i></div>
+      <div class="photo">${EMBLEM('#4E1521', 2.4)}<small class="mono">${tt('FOTOĞRAF YOK · NO PHOTO', 'NO PHOTO')}</small><i class="holo" aria-hidden="true"></i></div>
       <dl>
-        <div><dt>TİP / TYPE</dt><dd>P</dd></div><div><dt>KOD / CODE</dt><dd>PHL</dd></div>
-        <div class="w"><dt>PASAPORT NO</dt><dd class="mono">${s.no}</dd></div>
-        <div class="w"><dt>SOYADI / SURNAME</dt><dd>ZİYARETÇİ</dd></div>
-        <div class="w"><dt>ADI / GIVEN NAMES</dt><dd>VISITOR</dd></div>
-        <div><dt>UYRUĞU</dt><dd>PARALEL HATLAR</dd></div><div><dt>DÜZENLENME</dt><dd>${s.issued}</dd></div>
-        <div><dt>GEÇERLİLİK</dt><dd>SERGİ SÜRESİNCE</dd></div><div><dt>MAKAM</dt><dd>GİT 347 · İMÜ</dd></div>
+        <div><dt>${tt('TİP / TYPE', 'TYPE')}</dt><dd>P</dd></div><div><dt>${tt('KOD / CODE', 'CODE')}</dt><dd>PHL</dd></div>
+        <div class="w"><dt>${tt('PASAPORT NO', 'PASSPORT NO')}</dt><dd class="mono">${s.no}</dd></div>
+        <div class="w"><dt>${tt('SOYADI / SURNAME', 'SURNAME')}</dt><dd>${tt('ZİYARETÇİ', 'VISITOR')}</dd></div>
+        <div class="w"><dt>${tt('ADI / GIVEN NAMES', 'GIVEN NAMES')}</dt><dd>${tt('VISITOR', 'GUEST')}</dd></div>
+        <div><dt>${tt('UYRUĞU', 'NATIONALITY')}</dt><dd>PARALEL HATLAR</dd></div><div><dt>${tt('DÜZENLENME', 'DATE OF ISSUE')}</dt><dd>${s.issued}</dd></div>
+        <div><dt>${tt('GEÇERLİLİK', 'VALID')}</dt><dd>${tt('SERGİ SÜRESİNCE', 'DURING THE EXHIBITION')}</dd></div><div><dt>${tt('MAKAM', 'AUTHORITY')}</dt><dd>GİT 347 · ${tt('İMÜ', 'IMU')}</dd></div>
       </dl></div>
     <div class="wm" aria-hidden="true">${EMBLEM('#E6D7BC', 1.2)}</div>
-    <div class="idsig"><span class="mono">HAMİLİN İMZASI · SIGNATURE</span><i></i></div>
+    <div class="idsig"><span class="mono">${tt('HAMİLİN İMZASI · SIGNATURE', 'SIGNATURE OF BEARER')}</span><i></i></div>
     <div class="mrz mono"><span>${esc(m1)}</span><span>${esc(m2)}</span></div>`, 0, 'id'));
-  pages.push(pg(`<p class="req">Paralel Hatlar Sergisi, bu pasaport hamilinin tipografinin kurduğu dünyalar arasında hiçbir engelle karşılaşmadan serbestçe dolaşmasına izin verilmesini ve gerektiğinde her türlü yardımın gösterilmesini rica eder.</p>
-    <div class="sig"><span class="mono">KÜRATÖR</span><b>${esc(EXHIBITION.curator)}</b></div>
-    <ol class="how"><li><b>Bul.</b> Her çalışmanın altında bir vize etiketi ve QR kodu var.</li><li><b>Okut.</b> Kodu okuttuğunda o evrenin damgası bu pasaporta basılır.</li><li><b>Gez.</b> Bütün evrenleri gezersen son sayfa açılır.</li></ol>
-    <p class="priv mono">Bu pasaport yalnızca bu telefonda saklanır. Adın sorulmaz, hiçbir veri toplanmaz.</p>`, 1, 'req-pg'));
+  pages.push(pg(`<p class="req">${tt('Paralel Hatlar Sergisi, bu pasaport hamilinin tipografinin kurduğu dünyalar arasında hiçbir engelle karşılaşmadan serbestçe dolaşmasına izin verilmesini ve gerektiğinde her türlü yardımın gösterilmesini rica eder.', 'The Paralel Hatlar Exhibition requests all whom it may concern to allow the bearer of this passport to pass freely between the worlds built by typography, without let or hindrance, and to afford the bearer such assistance as may be necessary.')}</p>
+    <div class="sig"><span class="mono">${tt('KÜRATÖR', 'CURATOR')}</span><b>${esc(EX('curator'))}</b></div>
+    <ol class="how">${tt('<li><b>Bul.</b> Her çalışmanın altında bir vize etiketi ve QR kodu var.</li><li><b>Okut.</b> Kodu okuttuğunda o evrenin damgası bu pasaporta basılır.</li><li><b>Gez.</b> Bütün evrenleri gezersen son sayfa açılır.</li>', '<li><b>Find.</b> Every work has a visa label and a QR code beneath it.</li><li><b>Scan.</b> Scan the code and that universe’s stamp is printed in this passport.</li><li><b>Travel.</b> Visit every universe to unlock the last page.</li>')}</ol>
+    <p class="priv mono">${tt('Bu pasaport yalnızca bu telefonda saklanır. Adın sorulmaz, hiçbir veri toplanmaz.', 'This passport is stored only on this phone. Your name is never asked and no data is collected.')}</p>`, 1, 'req-pg'));
   for (let v = 0; v < Math.ceil(total / 2); v++) {
     const slots = [0, 1].map((k) => {
       const i = v * 2 + k, p = PROJECTS[i]; if (!p) return '<div class="visa blank"></div>';
       const d = s.stamps[p.code];
       return `<a class="visa ${d ? 'got' : ''}" href="#/${p.code}" data-code="${p.code}">
-        <span class="vh mono"><span>VİZE · VISA ${NUM(i + 1)}</span><span>${LABEL(p)}</span></span>
-        <span class="vn" style="${faceCSS(p.face)}">${esc(p.name)}</span>
+        <span class="vh mono"><span>${tt('VİZE · VISA', 'VISA')} ${NUM(i + 1)}</span><span>${LABEL(p)}</span></span>
+        <span class="vn" style="${faceCSS(p.face)}">${esc(LP(p).name)}</span>
         <span class="vbox">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'h' })}</span>`
-          : `${PP_GHOST(p)}<span class="hint mono">DAMGA ALANI<br><b>QR’I OKUT</b></span>`}</span></a>`;
+          : `${PP_GHOST(p)}<span class="hint mono">${tt('DAMGA ALANI', 'STAMP AREA')}<br><b>${tt('QR’I OKUT', 'SCAN THE QR')}</b></span>`}</span></a>`;
     }).join('');
-    pages.push(pg(`<span class="pt mono">VİZELER · VISAS</span>${slots}`, pages.length, 'visas'));
+    pages.push(pg(`<span class="pt mono">${tt('VİZELER · VISAS', 'VISAS')}</span>${slots}`, pages.length, 'visas'));
   }
   const missing = PROJECTS.filter((p) => !s.stamps[p.code]);
-  pages.push(pg(n === total ? `<div class="done"><span class="mono">TAMAMLANDI · COMPLETED</span>
+  pages.push(pg(n === total ? `<div class="done"><span class="mono">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</span>
       <span class="seal wax">${waxSeal('done', total)}</span>
-      <b>Bütün hatları gezdin.</b><p>${total} evrenin tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.</p><button type="button" class="sv-open" data-souvenir>HATIRA KARTINI OLUŞTUR</button><span class="mono">${s.no} · ${ppToday()}</span></div>`
-    : `<div class="done locked"><span class="mono">TAMAMLAMA SAYFASI</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
-      <b>${total - n} evren daha.</b><p>Bu sayfa bütün damgalar toplanınca açılır.</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(p.name)).join(' · ')}</span></div>`, pages.length, 'fin'));
+      <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} evrenin tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} universes are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} · ${ppToday()}</span></div>`
+    : `<div class="done locked"><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
+      <b>${tt(`${total - n} evren daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' · ')}</span></div>`, pages.length, 'fin'));
   pages.push(pg(`<div class="endp">${EMBLEM('#B9A88E', 1.6)}<p class="inst">${INST()}</p><span class="mono">PARALEL HATLAR · ${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
   return pages;
 }
@@ -885,11 +899,11 @@ const PP_KAGIT = 'data:image/webp;base64,UklGRv4QAABXRUJQVlA4IPIQAAAwYQCdASoAAQA
 const PP_DERI = 'data:image/webp;base64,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';
 const PP_CHIP = `<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="37" rx="3" fill="url(#ppfoil)"/><g fill="#3E0F19"><rect x="1.5" y="17.6" width="18" height="4.8"/><rect x="44.5" y="17.6" width="18" height="4.8"/><circle cx="32" cy="20" r="11.5"/></g><circle cx="32" cy="20" r="6.8" fill="url(#ppfoil)"/></svg>`;
 const ppCoverHTML = () => `<div class="pg cover-pg">
-  <span class="ct foil">PARALEL<br>HATLAR</span><span class="csg foil">SERGİ</span>
+  <span class="ct foil">PARALEL<br>HATLAR</span><span class="csg foil">${tt('SERGİ', 'EXHIBITION')}</span>
   <span class="emb">${EMBLEM('url(#ppfoil)', 2.2)}</span>
   <span class="cp"><b class="foil">PASAPORT</b><small class="foil">PASSPORT</small></span>
   <span class="chip">${PP_CHIP}</span>
-  <span class="cf foil"><span>YAZI VE TİPOGRAFİ</span><i></i><span>${esc(EXHIBITION.term.replace(' Eğitim Dönemi', '').replace('-', '–'))}</span></span></div>`;
+  <span class="cf foil"><span>${tt('YAZI VE TİPOGRAFİ', 'TYPOGRAPHY')}</span><i></i><span>2026–2027</span></span></div>`;
 const ppTicketHTML = () => `<div class="ticket" aria-hidden="true" inert>${ppBoardCardHTML()}</div>`;
 const ease = { io: (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), out: (k) => 1 - Math.pow(1 - k, 3) };
 function ppIdx(total, D) { let i = Number(ppSess('ph-pp-page') || 0); i = Math.max(0, Math.min(total - 1, i)); if (D) i -= i % 2; return i; }
@@ -922,13 +936,13 @@ function ppAnim(book, leaf, from, to, ms, fn, D, done) {
 }
 function ppNav(idx, total, D) {
   const shown = D ? `${idx + 1}–${Math.min(idx + 2, total)}` : `${idx + 1}`;
-  const n = document.getElementById('pgnum'); if (n) n.textContent = `SAYFA ${shown} / ${total}`;
+  const n = document.getElementById('pgnum'); if (n) n.textContent = `${tt('SAYFA', 'PAGE')} ${shown} / ${total}`;
   const pv = document.getElementById('prev'), nx = document.getElementById('next');
   if (pv) pv.disabled = idx === 0; if (nx) nx.disabled = idx + (D ? 2 : 1) >= total;
   const sel = document.getElementById('pgsel');
   if (sel) {
-    const P = PROJECTS, lab = (k) => k === 0 ? 'Kimlik sayfası' : k === 1 ? 'Rica sayfası' : k === total - 2 ? 'Tamamlama sayfası' : k === total - 1 ? 'Arka kapak' :
-      `Vize ${NUM((k - 2) * 2 + 1)}–${NUM((k - 2) * 2 + 2)} · ${[P[(k - 2) * 2], P[(k - 2) * 2 + 1]].filter(Boolean).map((p) => p.name).join(' / ')}`;
+    const P = PROJECTS, lab = (k) => k === 0 ? tt('Kimlik sayfası', 'Identity page') : k === 1 ? tt('Rica sayfası', 'Request page') : k === total - 2 ? tt('Tamamlama sayfası', 'Completion page') : k === total - 1 ? tt('Arka kapak', 'Back cover') :
+      `${tt('Vize', 'Visa')} ${NUM((k - 2) * 2 + 1)}–${NUM((k - 2) * 2 + 2)} · ${[P[(k - 2) * 2], P[(k - 2) * 2 + 1]].filter(Boolean).map((p) => LP(p).name).join(' / ')}`;
     sel.innerHTML = Array.from({ length: total }, (_, k) => `<option value="${k}" ${k === idx || (D && k === idx + 1 && false) ? 'selected' : ''}>${k + 1} · ${esc(lab(k))}</option>`).join('');
   }
   const dots = document.getElementById('pgdots'); if (dots) dots.hidden = total > 14;
@@ -1004,7 +1018,7 @@ function ppShowCover(book) {
   book.classList.add('closed');
   ppPlaceTicket();
   const leaf = ppLeaf(book, ppCoverHTML(), D ? pages[0] : PP_ENDPAPER); leaf.classList.add('cover');
-  leaf.setAttribute('role', 'button'); leaf.setAttribute('tabindex', '0'); leaf.setAttribute('aria-label', 'Pasaportu aç');
+  leaf.setAttribute('role', 'button'); leaf.setAttribute('tabindex', '0'); leaf.setAttribute('aria-label', tt('Pasaportu aç', 'Open passport'));
   ppAngle(book, leaf, 0, D);
   const open = (after) => {
     if (PP.busy) return; PP.busy = true; ppSess('ph-pp-open', '1');
@@ -1027,25 +1041,25 @@ function ppBoardCardHTML() {
   const bars = (n, seed) => Array.from({ length: n }, (_, k) => `<i style="width:${1 + (hashCode(seed + k) % 3)}px;margin-right:${1 + (hashCode(seed + 'm' + k) % 3)}px"></i>`).join('');
   return `<div class="bp-card">
     <div class="bp-main">
-      <div class="bp-band"><b>PARALEL HATLAR</b><span class="mono">BİNİŞ KARTI · BOARDING PASS</span></div>
-      <div class="bp-route"><div><small class="mono">NEREDEN · FROM</small><b>GRÇ</b><span>Gerçek Dünya</span></div>
+      <div class="bp-band"><b>PARALEL HATLAR</b><span class="mono">${tt('BİNİŞ KARTI · BOARDING PASS', 'BOARDING PASS')}</span></div>
+      <div class="bp-route"><div><small class="mono">${tt('NEREDEN · FROM', 'FROM')}</small><b>${tt('GRÇ', 'RLW')}</b><span>${tt('Gerçek Dünya', 'Real World')}</span></div>
         <svg class="bp-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-1.8l-8-5V3.2c0-.8-.7-1.5-1.5-1.5S10 2.4 10 3.2v5.5l-8 5v1.8l8-2.5v5.4l-2 1.5v1.3l3.5-1 3.5 1v-1.3l-2-1.5V13z" transform="rotate(90 12 12)"/></svg>
-        <div class="r"><small class="mono">NEREYE · TO</small><b>PHL</b><span>Paralel Hatlar</span></div></div>
+        <div class="r"><small class="mono">${tt('NEREYE · TO', 'TO')}</small><b>PHL</b><span>Paralel Hatlar</span></div></div>
       <dl class="bp-grid">
-        <div><dt>YOLCU · PASSENGER</dt><dd>ZİYARETÇİ / VISITOR</dd></div>
-        <div><dt>TARİH · DATE</dt><dd>${today}</dd></div>
-        <div><dt>KAPI · GATE</dt><dd>GİT 347</dd></div>
-        <div><dt>DURAK · STOPS</dt><dd>${total} EVREN</dd></div>
-        <div><dt>SINIF · CLASS</dt><dd>SERGİ</dd></div>
+        <div><dt>${tt('YOLCU · PASSENGER', 'PASSENGER')}</dt><dd>${tt('ZİYARETÇİ / VISITOR', 'VISITOR')}</dd></div>
+        <div><dt>${tt('TARİH · DATE', 'DATE')}</dt><dd>${today}</dd></div>
+        <div><dt>${tt('KAPI · GATE', 'GATE')}</dt><dd>GİT 347</dd></div>
+        <div><dt>${tt('DURAK · STOPS', 'STOPS')}</dt><dd>${total} ${tt('EVREN', 'UNIVERSES')}</dd></div>
+        <div><dt>${tt('SINIF · CLASS', 'CLASS')}</dt><dd>${tt('SERGİ', 'EXHIBITION')}</dd></div>
         <div><dt>PASAPORT</dt><dd>${s.no}</dd></div>
       </dl>
       <div class="bp-bar" aria-hidden="true">${bars(46, s.no)}</div>
-      <span class="bp-ok mono" aria-hidden="true">GEÇİŞ ONAYLANDI</span>
+      <span class="bp-ok mono" aria-hidden="true">${tt('GEÇİŞ ONAYLANDI', 'BOARDED')}</span>
     </div>
-    <div class="bp-perf" aria-hidden="true"><span class="mono">✂ BURADAN YIRT · TEAR HERE</span></div>
-    <div class="bp-stub" tabindex="0" role="button" aria-label="Kuponu yırt ve yolculuğa başla">
-      <div class="bp-stub-in"><div><small class="mono">KONTROL KUPONU · STUB</small><b>GRÇ → PHL</b><span class="mono">${s.no} · GİT 347</span></div><div class="bp-bar s">${bars(22, s.no + 'x')}</div></div>
-      <span class="bp-pull mono" aria-hidden="true">AŞAĞI ÇEKİP YIRT ↓</span>
+    <div class="bp-perf" aria-hidden="true"><span class="mono">✂ ${tt('BURADAN YIRT · TEAR HERE', 'TEAR HERE')}</span></div>
+    <div class="bp-stub" tabindex="0" role="button" aria-label="${tt('Kuponu yırt ve yolculuğa başla', 'Tear off the stub and start the journey')}">
+      <div class="bp-stub-in"><div><small class="mono">${tt('KONTROL KUPONU · STUB', 'STUB')}</small><b>${tt('GRÇ', 'RLW')} → PHL</b><span class="mono">${s.no} · GİT 347</span></div><div class="bp-bar s">${bars(22, s.no + 'x')}</div></div>
+      <span class="bp-pull mono" aria-hidden="true">${tt('AŞAĞI ÇEKİP YIRT ↓', 'PULL DOWN TO TEAR ↓')}</span>
     </div>
   </div>`;
 }
@@ -1053,7 +1067,7 @@ function ppBoardCardHTML() {
 function ppBoarding(src, onDone) {
   if (document.querySelector('.bp')) return;
   PP.busy = true;
-  const el = document.createElement('div'); el.className = 'bp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Biniş kartı');
+  const el = document.createElement('div'); el.className = 'bp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tt('Biniş kartı', 'Boarding pass'));
   el.innerHTML = ppBoardCardHTML();
   document.body.appendChild(el);
   const card = el.querySelector('.bp-card'), stub = el.querySelector('.bp-stub'), main = el.querySelector('.bp-main');
@@ -1195,7 +1209,7 @@ function ppCardSVG(name, fmt, fontCSS) {
   const s = ppState(), P = PROJECTS, total = P.length;
   const story = fmt === 'story', W = 1080, H = story ? 1920 : 1350;
   const M = story ? 64 : 48, px = M, py = story ? 150 : 104, pw = W - 2 * M, ph = H - py - (story ? 150 : 70);
-  const nm = (name || '').trim() || 'Ziyaretçi';
+  const nm = (name || '').trim() || tt('Ziyaretçi', 'Visitor');
   const nfs = Math.min(story ? 104 : 84, (pw - 100) / (Math.max(6, nm.length) * .68));
   const parts = nm.toLocaleUpperCase('tr').split(/\s+/); const sur = parts.length > 1 ? parts.pop() : parts[0], given = parts.length ? parts.join(' ') : '';
   const mrz1 = ('P<PHL<' + ppAscii(sur) + '<<' + ppAscii(given) + '<'.repeat(44)).slice(0, 44);
@@ -1232,20 +1246,20 @@ function ppCardSVG(name, fmt, fontCSS) {
   <text x="${W / 2}" y="${py - (story ? 50 : 34)}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="700" font-size="${story ? 40 : 32}" letter-spacing="8" fill="#C9A45C">PARALEL HATLAR</text>
   <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F3ECDD"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#gw)" opacity=".9"/>
   ${emb('#4E1521', px + 40, py + 40, story ? 110 : 86)}
-  <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 86 : 74)}" ${mono} font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">TAMAMLANDI · COMPLETED</text>
-  <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 124 : 104)}" font-family="'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EXHIBITION.course)}</text>
+  <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 86 : 74)}" ${mono} font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</text>
+  <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 124 : 104)}" font-family="'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EX('course'))}</text>
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${py + (story ? 190 : 156)}" y2="${py + (story ? 190 : 156)}" stroke="#4E1521" stroke-width="3"/>
-  <text x="${px + 40}" y="${py + (story ? 262 : 214)}" font-family="'Archivo', sans-serif" font-style="italic" font-size="${story ? 40 : 32}" fill="#3E2E2C">Bütün hatları gezdi:</text>
+  <text x="${px + 40}" y="${py + (story ? 262 : 214)}" font-family="'Archivo', sans-serif" font-style="italic" font-size="${story ? 40 : 32}" fill="#3E2E2C">${tt('Bütün hatları gezdi:', 'Travelled every line:')}</text>
   <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08}" font-family="'Cinzel', serif" font-weight="700" font-size="${nfs.toFixed(1)}" fill="#2B1B1E">${X(nm)}</text>
-  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${total} evrenin tamamından vize aldı · ${X(ppToday())}</text>
+  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${tt(`${total} evrenin tamamından vize aldı`, `Visas from all ${total} universes`)} · ${X(ppToday())}</text>
   ${stamps}
   ${seal}
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${by - (story ? 168 : 128)}" y2="${by - (story ? 168 : 128)}" stroke="#D8CBB4" stroke-width="2"/>
   <text x="${px + 40}" y="${by - (story ? 120 : 92)}" ${mono} font-size="${story ? 26.5 : 25}" letter-spacing="1" fill="#2B1B1E">${X(mrz1)}</text>
   <text x="${px + 40}" y="${by - (story ? 80 : 56)}" ${mono} font-size="${story ? 26.5 : 25}" letter-spacing="1" fill="#2B1B1E">${X(mrz2)}</text>
-  ${story ? `<text x="${px + 40}" y="${by - 34}" ${mono} font-size="19" letter-spacing="2" fill="#8C7B6E">${X(s.no)} · ${X(EXHIBITION.university.toLocaleUpperCase('tr'))}</text>` : ''}
-  ${story ? `<text x="${W / 2}" y="${H - 92}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="600" letter-spacing="3" font-size="34" fill="#E3CC96">Paralel Hatlar Sergisi</text>
-  <text x="${W / 2}" y="${H - 52}" text-anchor="middle" ${mono} font-size="20" letter-spacing="5" fill="#C9A45C">${X(EXHIBITION.department.toLocaleUpperCase('tr'))}</text>` : ''}
+  ${story ? `<text x="${px + 40}" y="${by - 34}" ${mono} font-size="19" letter-spacing="2" fill="#8C7B6E">${X(s.no)} · ${X(EX('university').toLocaleUpperCase(tt('tr', 'en')))}</text>` : ''}
+  ${story ? `<text x="${W / 2}" y="${H - 92}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="600" letter-spacing="3" font-size="34" fill="#E3CC96">${tt('Paralel Hatlar Sergisi', 'Paralel Hatlar Exhibition')}</text>
+  <text x="${W / 2}" y="${H - 52}" text-anchor="middle" ${mono} font-size="20" letter-spacing="5" fill="#C9A45C">${X(EX('department').toLocaleUpperCase(tt('tr', 'en')))}</text>` : ''}
 </svg>`;
 }
 async function ppCardPNG(name, fmt) {
@@ -1260,15 +1274,15 @@ async function ppCardPNG(name, fmt) {
 }
 function ppSouvenir() {
   if (document.getElementById('souv')) return;
-  const el = document.createElement('div'); el.id = 'souv'; el.className = 'souv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Hatıra kartı');
+  const el = document.createElement('div'); el.id = 'souv'; el.className = 'souv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tt('Hatıra kartı', 'Souvenir card'));
   el.innerHTML = `<div class="sv-in">
-    <div class="sv-top mono"><span>HATIRA KARTI · ${PROJECTS.length} / ${PROJECTS.length}</span><button type="button" class="sv-x" aria-label="Kapat">✕</button></div>
-    <label class="sv-lab mono" for="svname">Adını yaz, kart sana özel üretilsin</label>
-    <input id="svname" class="sv-name" type="text" maxlength="28" autocomplete="off" autocapitalize="words" placeholder="Ad Soyad">
-    <div class="sv-fmt" role="group" aria-label="Biçim"><button type="button" data-fmt="story" aria-pressed="true">HİKÂYE 9:16</button><button type="button" data-fmt="post" aria-pressed="false">GÖNDERİ 4:5</button></div>
-    <div class="sv-prev"><img alt="Kişiye özel hatıra kartı önizlemesi"><span class="sv-wait mono">KART HAZIRLANIYOR…</span></div>
-    <div class="sv-act"><button type="button" class="sv-share">PAYLAŞ</button><button type="button" class="sv-dl">İNDİR</button></div>
-    <p class="sv-priv mono">Adın yalnızca bu görselde kullanılır; kaydedilmez, hiçbir yere gönderilmez.</p></div>`;
+    <div class="sv-top mono"><span>${tt('HATIRA KARTI', 'SOUVENIR CARD')} · ${PROJECTS.length} / ${PROJECTS.length}</span><button type="button" class="sv-x" aria-label="${tt('Kapat', 'Close')}">✕</button></div>
+    <label class="sv-lab mono" for="svname">${tt('Adını yaz, kart sana özel üretilsin', 'Write your name to make the card yours')}</label>
+    <input id="svname" class="sv-name" type="text" maxlength="28" autocomplete="off" autocapitalize="words" placeholder="${tt('Ad Soyad', 'Your name')}">
+    <div class="sv-fmt" role="group" aria-label="${tt('Biçim', 'Format')}"><button type="button" data-fmt="story" aria-pressed="true">${tt('HİKÂYE', 'STORY')} 9:16</button><button type="button" data-fmt="post" aria-pressed="false">${tt('GÖNDERİ', 'POST')} 4:5</button></div>
+    <div class="sv-prev"><img alt="${tt('Kişiye özel hatıra kartı önizlemesi', 'Preview of your personal souvenir card')}"><span class="sv-wait mono">${tt('KART HAZIRLANIYOR…', 'PREPARING CARD…')}</span></div>
+    <div class="sv-act"><button type="button" class="sv-share">${tt('PAYLAŞ', 'SHARE')}</button><button type="button" class="sv-dl">${tt('İNDİR', 'DOWNLOAD')}</button></div>
+    <p class="sv-priv mono">${tt('Adın yalnızca bu görselde kullanılır; kaydedilmez, hiçbir yere gönderilmez.', 'Your name is used only in this image; it is not stored or sent anywhere.')}</p></div>`;
   document.body.appendChild(el); document.body.style.overflow = 'hidden';
   const img = el.querySelector('img'), wait = el.querySelector('.sv-wait'), input = el.querySelector('#svname');
   let fmt = 'story', blob = null, tok = 0, timer = null;
@@ -1276,7 +1290,7 @@ function ppSouvenir() {
   const draw = async () => {
     const my = ++tok; wait.hidden = false; el.classList.add('busy');
     try { const b = await ppCardPNG(input.value, fmt); if (my !== tok) return; blob = b; if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(b); }
-    catch (e) { wait.textContent = 'KART ÜRETİLEMEDİ'; return; }
+    catch (e) { wait.textContent = tt('KART ÜRETİLEMEDİ', 'COULD NOT CREATE CARD'); return; }
     wait.hidden = true; el.classList.remove('busy');
   };
   const close = () => { el.remove(); document.body.style.overflow = ''; };
@@ -1288,32 +1302,37 @@ function ppSouvenir() {
   const share = el.querySelector('.sv-share');
   const canShare = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob()], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; } };
   if (!canShare()) share.hidden = true;
-  share.addEventListener('click', async () => { if (!blob) return; try { await navigator.share({ files: [new File([blob], fileName(), { type: 'image/png' })], title: 'Paralel Hatlar', text: 'Paralel Hatlar sergisinde bütün hatları gezdim.' }); } catch (e) {} });
+  share.addEventListener('click', async () => { if (!blob) return; try { await navigator.share({ files: [new File([blob], fileName(), { type: 'image/png' })], title: 'Paralel Hatlar', text: tt('Paralel Hatlar sergisinde bütün hatları gezdim.', 'I travelled every line at the Paralel Hatlar exhibition.') }); } catch (e) {} });
   el.querySelector('.sv-dl').addEventListener('click', () => { if (!blob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
   draw(); setTimeout(() => input.focus(), 50);
 }
+
+/* ---------- dil düğmesi ---------- */
+const ppLangSwitch = () => `<span class="lang" role="group" aria-label="${tt('Dil', 'Language')}"><button type="button" data-lang="tr" aria-pressed="${LANG === 'tr'}" lang="tr">TR</button><button type="button" data-lang="en" aria-pressed="${LANG === 'en'}" lang="en">EN</button></span>`;
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b && b.dataset.lang !== LANG) { e.preventDefault(); setLang(b.dataset.lang); } });
 
 /* ---------- liste görünümü: bütün evrenler ---------- */
 function ppListHTML(s) {
   const total = PROJECTS.length, n = PROJECTS.filter((p) => s.stamps[p.code]).length;
   const rows = PROJECTS.map((p, i) => {
-    const d = s.stamps[p.code], q = `${p.name} ${p.designer} ${p.place} ${p.era} ${LABEL(p)}`.toLocaleLowerCase('tr');
+    const d = s.stamps[p.code], lp = LP(p), q = `${p.name} ${p.designer} ${p.place} ${p.era} ${lp.name} ${lp.place} ${LABEL(p)}`.toLocaleLowerCase('tr');
     return `<li class="pl-row ${d ? 'got' : ''}" data-q="${esc(q)}"><a href="#/${p.code}">
       <span class="pl-no mono">${NUM(i + 1)}</span>
       <span class="pl-st">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'l' + i })}</span>` : `<span class="pl-empty mono">QR</span>`}</span>
-      <span class="pl-tx"><b style="${faceCSS(p.face)}">${esc(p.name)}</b><span>${esc(p.designer)} · ${esc(p.era)}</span><small class="mono">${esc(LABEL(p))} · ${d ? 'DAMGALANDI ' + esc(d) : 'DAMGA ALINMADI'}</small></span>
+      <span class="pl-tx"><b style="${faceCSS(p.face)}">${esc(lp.name)}</b><span>${esc(lp.designer)} · ${esc(lp.era)}</span><small class="mono">${esc(LABEL(p))} · ${d ? tt('DAMGALANDI ', 'STAMPED ') + esc(d) : tt('DAMGA ALINMADI', 'NOT STAMPED')}</small></span>
       <span class="pl-go" aria-hidden="true">→</span></a></li>`;
   }).join('');
-  return `<section class="pl" aria-label="Bütün evrenler">
-    <div class="pl-head"><div><span class="mono">EVRENLER DİZİNİ</span><b>${total} evren</b></div><span class="mono pl-cnt">${n} DAMGALI · ${total - n} BEKLİYOR</span></div>
-    <label class="pl-search"><span class="mono">ARA</span><input id="plq" type="search" placeholder="Evren, öğrenci ya da kod" autocomplete="off"></label>
-    <ol class="pl-list">${rows}</ol><p class="pl-none mono" id="plnone" hidden>Eşleşen evren yok.</p>
-    <p class="pl-note mono">Listeden açtığın evrenler damga basmaz. Damga için sergide çalışmanın altındaki QR’ı okut.</p></section>`;
+  return `<section class="pl" aria-label="${tt('Bütün evrenler', 'All universes')}">
+    <div class="pl-head"><div><span class="mono">${tt('EVRENLER DİZİNİ', 'INDEX OF UNIVERSES')}</span><b>${total} ${tt('evren', 'universes')}</b></div><span class="mono pl-cnt">${n} ${tt('DAMGALI', 'STAMPED')} · ${total - n} ${tt('BEKLİYOR', 'TO GO')}</span></div>
+    <label class="pl-search"><span class="mono">${tt('ARA', 'SEARCH')}</span><input id="plq" type="search" placeholder="${tt('Evren, öğrenci ya da kod', 'Universe, student or code')}" autocomplete="off"></label>
+    <ol class="pl-list">${rows}</ol><p class="pl-none mono" id="plnone" hidden>${tt('Eşleşen evren yok.', 'No matching universe.')}</p>
+    <p class="pl-note mono">${tt('Listeden açtığın evrenler damga basmaz. Damga için sergide çalışmanın altındaki QR’ı okut.', 'Universes opened from this list don’t stamp your passport. To get a stamp, scan the QR under the work in the exhibition.')}</p></section>`;
 }
 
 const CONCEPT = {
   id: 'pasaport', title: 'Paralel Hatlar · Pasaport',
-  labels: { story: 'Evren bilgisi', fonts: 'Resmî yazılar', objects: 'Gümrükte beyan edilenler', process: 'Vize başvurusu · süreç', lost: 'Gizli ek · yalnızca burada' },
+  get labels() { return { story: tt('Evren bilgisi', 'About the universe'), fonts: tt('Resmî yazılar', 'Official typefaces'), objects: tt('Gümrükte beyan edilenler', 'Declared at customs'), process: tt('Vize başvurusu · süreç', 'Visa application · process'), lost: tt('Gizli ek · yalnızca burada', 'Secret annex · only here') }; },
+  onLang() { PP_PAGES_KEY = ''; },
   lostMark: ['§', 'EK'],
   hide: ['process', 'lost'],
   init() { document.documentElement.style.setProperty('--guil', GUILLOCHE); document.documentElement.style.setProperty('--deri', `url(${PP_DERI})`); document.documentElement.style.setProperty('--ahsap', `url(${PP_AHSAP})`); document.documentElement.style.setProperty('--kagit', `url(${PP_KAGIT})`);
@@ -1326,8 +1345,8 @@ const CONCEPT = {
               display: `'${p.face.family}'`, body: "'Archivo'", mono: "'JetBrains Mono'", alt: "'JetBrains Mono'",
               dw: p.face.weight, ds: p.face.style, dst: p.face.stretch, tt: 'none', qf: "'Archivo'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Cinzel'" },
       cls: 'pp-visa',
-      kicker: [`VİZE ${NUM(i + 1)} · ${s.stamps[p.code] ? 'GİRİŞ ' + s.stamps[p.code] : 'DAMGASIZ'}`, p.era],
-      facts: [['EVREN', p.name], ['DÖNEM', p.era], ['SINIR KAPISI', p.place], ['VİZE NO', LABEL(p)]]
+      kicker: [`${tt('VİZE', 'VISA')} ${NUM(i + 1)} · ${s.stamps[p.code] ? tt('GİRİŞ ', 'ENTRY ') + s.stamps[p.code] : tt('DAMGASIZ', 'NOT STAMPED')}`, LP(p).era],
+      facts: [[tt('EVREN', 'UNIVERSE'), LP(p).name], [tt('DÖNEM', 'PERIOD'), LP(p).era], [tt('SINIR KAPISI', 'BORDER GATE'), LP(p).place], [tt('VİZE NO', 'VISA NO'), LABEL(p)]]
     };
   },
   beforeStation(p) {
@@ -1343,23 +1362,23 @@ const CONCEPT = {
     const s = ppState(), total = PROJECTS.length, n = PROJECTS.filter((p) => s.stamps[p.code]).length;
     const open = ppSess('ph-pp-open') === '1', list = ppSess('ph-view') === 'liste';
     return `<div class="screen pp-home ${list ? 'is-list' : ''}">
-      <div class="pp-bar mono"><span>PARALEL HATLAR · PASAPORT</span><span><b>${n}</b> / ${total} EVREN</span></div>
+      <div class="pp-bar mono"><span>PARALEL HATLAR<span class="pb-x"> · ${tt('PASAPORT', 'PASSPORT')}</span></span><span class="pp-bar-r"><span><b>${n}</b> / ${total}<span class="pb-x"> ${tt('EVREN', 'UNIVERSES')}</span></span>${ppLangSwitch()}</span></div>
       <div class="pp-meter"><i style="width:${n / total * 100}%"></i></div>
-      <div class="pp-tabs" role="tablist" aria-label="Görünüm"><button type="button" role="tab" data-view="pasaport" aria-selected="${!list}">PASAPORT</button><button type="button" role="tab" data-view="liste" aria-selected="${list}">TÜM EVRENLER · ${total}</button></div>
+      <div class="pp-tabs" role="tablist" aria-label="${tt('Görünüm', 'View')}"><button type="button" role="tab" data-view="pasaport" aria-selected="${!list}">${tt('PASAPORT', 'PASSPORT')}</button><button type="button" role="tab" data-view="liste" aria-selected="${list}">${tt('TÜM EVRENLER', 'ALL UNIVERSES')} · ${total}</button></div>
       ${list ? ppListHTML(s) : ''}
       <div class="pp-stage" ${list ? 'hidden' : ''}>
         <div class="book-wrap ${open ? '' : 'is-closed'}">
           ${open || ppSess('ph-torn') === '1' ? '' : ppTicketHTML()}
           <div class="book" id="book" aria-live="polite"></div>
-          <p class="pp-hint mono">PASAPORTU AÇMAK İÇİN DOKUN</p>
-          <div class="pp-nav"><button type="button" id="prev" aria-label="Önceki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <span class="pp-mid"><span class="mono" id="pgnum"></span><span class="dots" id="pgdots" aria-hidden="true"></span><select id="pgsel" class="pgsel" aria-label="Sayfaya git"></select></span>
-            <button type="button" id="next" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-          <div class="pp-sub mono"><span>SAYFAYI SÜRÜKLEYEREK ÇEVİR</span><button type="button" class="pp-close" id="close">KAPAĞI KAPAT</button></div>
+          <p class="pp-hint mono">${tt('PASAPORTU AÇMAK İÇİN DOKUN', 'TAP TO OPEN THE PASSPORT')}</p>
+          <div class="pp-nav"><button type="button" id="prev" aria-label="${tt('Önceki sayfa', 'Previous page')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="pp-mid"><span class="mono" id="pgnum"></span><span class="dots" id="pgdots" aria-hidden="true"></span><select id="pgsel" class="pgsel" aria-label="${tt('Sayfaya git', 'Go to page')}"></select></span>
+            <button type="button" id="next" aria-label="${tt('Sonraki sayfa', 'Next page')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="pp-sub mono"><span>${tt('SAYFAYI SÜRÜKLEYEREK ÇEVİR', 'DRAG TO TURN THE PAGE')}</span><button type="button" class="pp-close" id="close">${tt('KAPAĞI KAPAT', 'CLOSE COVER')}</button></div>
         </div>
       </div>
-      ${n === total ? `<div class="pp-done"><span class="mono">TAMAMLANDI · ${n} / ${total}</span><b>Bütün hatları gezdin.</b><button type="button" class="sv-open" data-souvenir>HATIRA KARTINI OLUŞTUR</button></div>` : ''}
-      <p class="pp-note">Sergideki her çalışmanın altında bir vize var. Okuttuğun her evren pasaportuna damga basar.</p>
+      ${n === total ? `<div class="pp-done"><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')} · ${n} / ${total}</span><b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button></div>` : ''}
+      <p class="pp-note">${tt('Sergideki her çalışmanın altında bir vize var. Okuttuğun her evren pasaportuna damga basar.', 'Every work in the exhibition has a visa beneath it. Each universe you scan stamps your passport.')}</p>
       <footer class="pp-foot"><span class="pf-emb">${EMBLEM('#8E6B3A', 2)}</span><p class="inst">${INST()}</p></footer></div>`;
   },
   afterHome() {
@@ -1395,19 +1414,19 @@ const CONCEPT = {
     const d = s.stamps[p.code], own = !p.theme;
     const mark = own ? `<div class="pp-vmark ${d ? 'got' : ''}" aria-hidden="true">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'v' })}</span>` : PP_GHOST(p)}</div>
       <div class="pp-vholo" aria-hidden="true"></div>` : '';
-    return `<div class="tw-frame p-frame"><a href="#/">◂ PASAPORT · ${n} / ${PROJECTS.length}</a><span>VİZE ${NUM(i + 1)} · ${d ? 'DAMGALANDI ' + d : 'DAMGA İÇİN QR’I OKUT'}</span></div>${mark}`;
+    return `<div class="tw-frame p-frame"><a href="#/">◂ ${tt('PASAPORT', 'PASSPORT')} · ${n} / ${PROJECTS.length}</a><span class="pf-r"><span class="pf-st">${tt('VİZE', 'VISA')} ${NUM(i + 1)} · ${d ? tt('DAMGALANDI ', 'STAMPED ') + d : tt('DAMGA İÇİN QR’I OKUT', 'SCAN THE QR FOR A STAMP')}</span>${ppLangSwitch()}</span></div>${mark}`;
   },
-  out() { return `<div class="tw-out p-out"><a href="#/">← Pasaportuna dön · damganı gör</a><p class="inst">${INST()}<br>Küratör: ${esc(EXHIBITION.curator)}</p></div>`; },
+  out() { return `<div class="tw-out p-out"><a href="#/">← ${tt('Pasaportuna dön · damganı gör', 'Back to your passport · see your stamp')}</a><p class="inst">${INST()}<br>${tt('Küratör', 'Curator')}: ${esc(EX('curator'))}</p></div>`; },
   arrivalClass: 'a-pasaport', arrivalOut: '1.45s',
   arrival(p, i) {
     if (CONCEPT._fresh === null) return '';
     const s = ppState(), n = Object.keys(s.stamps).length;
-    return `<div class="apg"><span class="mono k">VİZE · VISA ${NUM(i + 1)} · ${LABEL(p)}</span>
+    return `<div class="apg"><span class="mono k">${tt('VİZE · VISA', 'VISA')} ${NUM(i + 1)} · ${LABEL(p)}</span>
       <span class="vn" style="${faceCSS(p.face)}">${esc(p.name)}</span>
       <span class="slot"><i class="ashadow" aria-hidden="true"></i>
         <span class="ink drop" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'a' })}</span>
         <span class="bleed" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'b' })}</span></span>
-      <span class="mono k">${n === PROJECTS.length && CONCEPT._fresh ? 'SON DAMGA · HATIRA KARTIN HAZIR' : `${CONCEPT._fresh === false ? 'BU VİZE DAHA ÖNCE DAMGALANDI' : 'YENİ DAMGA'} · ${n} / ${PROJECTS.length} EVREN`}</span></div>`;
+      <span class="mono k">${n === PROJECTS.length && CONCEPT._fresh ? tt('SON DAMGA · HATIRA KARTIN HAZIR', 'FINAL STAMP · YOUR SOUVENIR CARD IS READY') : `${CONCEPT._fresh === false ? tt('BU VİZE DAHA ÖNCE DAMGALANDI', 'THIS VISA WAS ALREADY STAMPED') : tt('YENİ DAMGA', 'NEW STAMP')} · ${n} / ${PROJECTS.length} ${tt('EVREN', 'UNIVERSES')}`}</span></div>`;
   }
 };
 
@@ -1424,7 +1443,26 @@ const EXHIBITION = {
   curator: 'Öğr. Gör. Dr. Serra Kızıltaş'
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const INST = () => [EXHIBITION.university, EXHIBITION.faculty, EXHIBITION.department, EXHIBITION.course, EXHIBITION.term].map(esc).join('<br>');
+/* ---------- dil: Türkçe / English ---------- */
+let LANG = (() => { try { const v = localStorage.getItem('ph-lang'); if (v === 'tr' || v === 'en') return v; } catch (e) {} return /^tr/i.test(navigator.language || 'tr') ? 'tr' : 'en'; })();
+document.documentElement.lang = LANG;
+const tt = (tr, en) => (LANG === 'en' && en != null ? en : tr);
+const EXHIBITION_EN = { university: 'Istanbul Medeniyet University', faculty: 'Faculty of Art, Design and Architecture', department: 'Department of Visual Communication Design',
+  course: 'Typography and Lettering Course Students', term: '2026–2027 Academic Year', curator: 'Lect. Dr. Serra Kızıltaş' };
+const EX = (k) => tt(EXHIBITION[k], EXHIBITION_EN[k]);
+function setLang(l) { LANG = l; try { localStorage.setItem('ph-lang', l); } catch (e) {} document.documentElement.lang = l; if (typeof CONCEPT !== 'undefined' && CONCEPT.onLang) CONCEPT.onLang(); render(true); }
+// projenin İngilizce katmanı: p.en alanları (diziler eleman eleman) Türkçenin üstüne yazılır
+function LP(p) {
+  if (LANG !== 'en' || !p.en) return p;
+  const o = Object.assign({}, p);
+  Object.entries(p.en).forEach(([k, v]) => {
+    if (Array.isArray(v) && Array.isArray(p[k]) && v.length && typeof v[0] === 'object') o[k] = p[k].map((x, i) => Object.assign({}, x, v[i] || {}));
+    else if (k === 'theme' && p.theme) o.theme = Object.assign({}, p.theme, v);
+    else o[k] = v;
+  });
+  return o;
+}
+const INST = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join('<br>');
 
 /* =====================================================================
    SERGİ VERİSİ — her öğrenci için bir kayıt (Google Form'dan gelecek).
@@ -1444,7 +1482,14 @@ const placeholder = (code, color, era, face) => ({
   objects: ['Gazete', 'Menü', 'Takvim', 'Kimlik kartı', 'Ambalaj'].map((label) => ({ label, image: '', sub: '[Ölçü · malzeme]' })),
   process: [{ label: 'Eskiz', image: '' }, { label: 'Deneme', image: '' }, { label: 'Moodboard', image: '' }],
   hero: '', lost: '[Sergide olmayan, yalnızca burada görülen bir parça: bir mektup, bir replik, bir ses kaydı.]',
-  inspiration: '[Yapım] — [Yönetmen], [Yıl]', audio: '', audioNote: ''
+  inspiration: '[Yapım] — [Yönetmen], [Yıl]', audio: '', audioNote: '',
+  en: { name: '[Project name]', designer: '[Designer]', place: '[Fictional place]', era: ({ '[DÖNEM]': '[PERIOD]', '[YIL]': '[YEAR]', ZAMANSIZ: 'TIMELESS' })[era] || era,
+    quote: '[Tagline: one sentence that describes the universe.]',
+    story: '[The long version of the story, 1–2 paragraphs: characters, setting, how the plot unfolds.]',
+    fontList: [{ name: '[Period typeface]', role: 'Headlines, newspaper masthead' }, { name: '[Text typeface]', role: 'Menu, calendar, ID card' }],
+    fontWhy: '[Why these typefaces? Period references, custom-drawn letters, typographic decisions.]',
+    objects: [{ label: 'Newspaper', sub: '[Size · material]' }, { label: 'Menu', sub: '[Size · material]' }, { label: 'Calendar', sub: '[Size · material]' }, { label: 'ID card', sub: '[Size · material]' }, { label: 'Packaging', sub: '[Size · material]' }],
+    inspiration: '[Film] — [Director], [Year]' }
 });
 /* Yer tutucu projelerin başlık fontları yalnızca örnektir: her öğrenci kendi fontunu verecek. */
 const F_ = (family, w, s, st) => ({ family, weight: w || 700, style: s || 'normal', stretch: st || '100%' });
@@ -1455,6 +1500,7 @@ const PROJECTS = [
     name: 'Numara 103', designer: 'Ezgi Baytar', place: '[Kurgu yeri]',
     quote: '“Bir akşam yemeği, düşen tek bir kol düğmesi ve içeriden kilitli bir kapı.”'
   }),
+
   Object.assign(placeholder('ph-347-hmz', '#1FA7BC', '2099', F_('Tektur', 900, 'normal', '75%')), {
     name: 'Homeostaz', designer: 'Said Numan Yücel', place: 'DZC-81',
     quote: '“Birey yok, yalnızca sistem var.”',
@@ -1504,6 +1550,36 @@ const PROJECTS = [
   placeholder('ph-347-kod7', '#E46C1F', '[DÖNEM]', F_('IBM Plex Mono', 500)),
   placeholder('ph-347-kod8', '#0F9DAA', '[YIL]', F_('Chakra Petch', 700))
 ];
+/* İngilizce içerik (öğrenci verisi gelince formdan doldurulacak) */
+Object.assign(PROJECTS[0].en, { name: 'Numara 103', designer: 'Ezgi Baytar', era: '1934', quote: '“A dinner, a single fallen cufflink and a door locked from the inside.”' });
+Object.assign(PROJECTS[1].en, { name: 'Homeostaz', designer: 'Said Numan Yücel', place: 'DZC-81', era: '2099',
+  quote: '“There is no individual, only the system.”',
+  story: [
+    '2099. On the orbital line between Neo-Istanbul (IST-34) and the Ankara Administrative Centre Complex (ANK-06), every passenger and every piece of cargo must pass through the DZC-81 Transit and Control Node. Here the ticket, the ID and the body are read at once; permission to pass depends on the result of the Baseline Test.',
+    'The balance of the system is kept at the cost of the individual’s. Emotional deviations above the threshold are suppressed with Nexus-X; diet is standardised with SYNTEX-81 blocks, the industrialised form of Düzce’s farming identity. Homeostaz builds the objects this order makes people carry — and the terminal that inspects them — with a single type system.'
+  ],
+  intro: { kicker: 'DZC-81 INSPECTION TERMINAL · T-07 / LANE B', title: 'Terminal online.',
+    text: 'The final piece of Homeostaz: the inspection terminal at the DZC-81 Transit and Control Node, a working single-screen web interface. Take the officer’s seat, scan passengers’ tickets and IDs, run the Baseline Test and administer Nexus-X if the deviation threshold is exceeded. There is no individual, only the system.',
+    button: 'Open terminal' },
+  fontList: [{ role: 'Headlines, product names, poster' }, { role: 'Body text, interface labels' }, { role: 'Data lines, codes, MRZ' }, { role: 'Japanese layer' }],
+  fontWhy: 'The voice of the system is built between a condensed, angular display face and mono lines spilling out of the terminal screen. The Japanese layer carries the node’s multilingual, cold bureaucracy; the human hand appears only in the signature on the ID card.',
+  objects: [
+    { sub: 'Neuro-stabiliser · box 5.1 × 5.1 × 9.8 cm + bottle Ø4.9 cm · 3D mockup', backLabel: 'BOTTLE LABEL', line: 'It does not heal; it resets you to standard settings.', linkLabel: 'VIEW IN 3D' },
+    { label: 'Nexus-X Box', sub: 'Reverse tuck-end carton · print file', line: 'If you still feel, the test isn’t over.' },
+    { label: 'Transit Pass', sub: 'Travel ticket · 80 × 150 mm · double-sided', line: 'Please do not fold this document.' },
+    { label: 'Staff Access Card', sub: 'ID card · 54 × 85 mm · double-sided', line: 'There is no individual, only the system.' },
+    { sub: 'Synthetic protein ration · vacuum pack', line: 'Consume your share and obey the system.' },
+    { label: 'SYNTEX-81 Poster', sub: 'Advertising poster', line: 'Failing the standard diet leads to baseline deviation.' }
+  ],
+  objectsNote: 'Use the flip button on each card to see the backs you can’t see in the exhibition; tap an image to enlarge it. You can also view Nexus-X in 3D.',
+  inspiration: '[Film / book] — [Director / author], [Year]',
+  theme: {
+    ticker: '■ INTERLINKED CELLS PROTOCOL ACTIVE · TRANS-METRO ORBITAL NETWORKS · IST-34 / DZC-81 / ANK-06 · NEXUS-X DZ-99 · SYNTEX-81 DZ-21 · 88.4% · DATA_BLOCK [448-93-11-0] · SYS-CHK-99.8 · THERE IS NO INDIVIDUAL, ONLY THE SYSTEM ·',
+    kicker: ['CENTRAL INSPECTION AND CONTROL DIRECTORATE', 'DZC-81 · 2099'],
+    facts: [['NODE', 'DZC-81'], ['YEAR', '2099'], ['LINE', 'IST-34 / DZC-81 / ANK-06'], ['STATUS', 'STABLE · 0.0034']],
+    arrival: ['DZC-81 TRANSIT AND CONTROL NODE', 'DZC-81', '> Keep your ID ready. Baseline test starting_'],
+    labels: { story: 'RECORD · WORLD', fonts: 'TYPEFACES IN THE SYSTEM', objects: 'SYSTEM OBJECTS', process: 'ARCHIVE · PROCESS', lost: 'CONFISCATED ITEM' }
+  } });
 
 /* ---------- yardımcılar ---------- */
 const NUM = (n) => String(n).padStart(2, '0');
@@ -1515,6 +1591,7 @@ const themeOf = (p, i) => p.theme || CONCEPT.defaultTheme(p, i);
 
 /* ---------- istasyon sayfası (evrenin içi) ---------- */
 function stationPage(p, i) {
+  p = LP(p);
   const T = themeOf(p, i), L = Object.assign({}, CONCEPT.labels || {}, T.labels || {}), V = T.vars || {};
   const vmap = { bg: V.bg, fg: V.fg, mu: V.mu, line: V.line, panel: V.panel, acc: V.acc, acc2: V.acc2, warn: V.warn, display: V.display, body: V.body, mono: V.mono, alt: V.alt,
     dw: V.dw, ds: V.ds, dst: V.dst, tt: V.tt, qf: V.qf, qw: V.qw, qs: V.qs, qtt: V.qtt, hfont: V.hfont };
@@ -1526,19 +1603,19 @@ function stationPage(p, i) {
       <div class="meta"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div></div>`).join('');
   const objs = p.objects.map((o, k) => `<div class="tw-obj${o.wide ? ' wide' : ''}" style="--oc:${esc(o.color || '')}">
       <div class="bar"></div><div class="nm"><span>${esc(o.label)}</span><small>${NUM(k + 1)}</small></div>
-      ${o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} görselini büyüt">
-        <span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)}${o.back ? ', ön yüz' : ''}" loading="lazy"></span>
-        ${o.back ? `<span class="face back"><img src="${esc(o.back)}" alt="${esc(o.label)}, arka yüz" loading="lazy"></span>` : ''}</button>`
-      : `<div class="tw-pic empty"><span class="face">[Fotoğraf]</span></div>`}
+      ${o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
+        <span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)}${o.back ? tt(', ön yüz', ', front') : ''}" loading="lazy"></span>
+        ${o.back ? `<span class="face back"><img src="${esc(o.back)}" alt="${esc(o.label)}${tt(', arka yüz', ', back')}" loading="lazy"></span>` : ''}</button>`
+      : `<div class="tw-pic empty"><span class="face">${tt('[Fotoğraf]', '[Photo]')}</span></div>`}
       <div class="sub">${esc(o.sub || '')}</div>${o.line ? `<div class="ln">${esc(o.line)}</div>` : ''}
-      ${o.back ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || 'ARKA YÜZ')} ⟲</button>` : ''}
-      ${o.link ? `<a class="tw-live" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel || 'CANLI ARAYÜZ')} ↗</a>` : ''}</div>`).join('');
+      ${o.back ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || tt('ARKA YÜZ', 'BACK'))} ⟲</button>` : ''}
+      ${o.link ? `<a class="tw-live" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel || tt('CANLI ARAYÜZ', 'LIVE INTERFACE'))} ↗</a>` : ''}</div>`).join('');
   const procs = p.process.map((o) => o.image ? `<img src="${esc(o.image)}" alt="${esc(o.label)}" loading="lazy">` : `<div class="ph">[${esc(o.label)}]</div>`).join('');
   const cta = T.cta ? `<a class="tw-cta" href="${esc(T.cta.url)}" target="_blank" rel="noopener"><span>${esc(T.cta.label)}</span><small>${esc(T.cta.small || '')} ↗</small></a>` : '';
   const facts = (T.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
   const audio = CONCEPT.audio ? `<div class="tw-audio-wrap"><section class="tw-sec"><div class="tw-audio">
-      <button type="button" ${p.audio ? 'data-play' : 'disabled'} aria-label="${p.audio ? 'Evrenin sesini çal' : 'Ses kaydı henüz eklenmedi'}">▶</button>
-      <span><b>BU EVRENİN SESİ</b><small>${esc(p.audioNote || '[Ses kaydı · 0:30]')}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
+      <button type="button" ${p.audio ? 'data-play' : 'disabled'} aria-label="${p.audio ? tt('Evrenin sesini çal', 'Play the sound of this universe') : tt('Ses kaydı henüz eklenmedi', 'No sound recording yet')}">▶</button>
+      <span><b>${tt('BU EVRENİN SESİ', 'THE SOUND OF THIS UNIVERSE')}</b><small>${esc(p.audioNote || tt('[Ses kaydı · 0:30]', '[Sound recording · 0:30]'))}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
   return `<div class="screen tw ${T.texture === 'scan' ? 'scan' : ''} ${T.cls || ''}" style="--c:${p.color};${vars}">
   ${CONCEPT.frame(p, i)}
   ${tick}
@@ -1550,24 +1627,24 @@ function stationPage(p, i) {
     <div class="tmono" style="font-size:12px;color:var(--t-mu);letter-spacing:.08em">${esc(p.designer)} · ${LABEL(p)}</div>
   </header>
   ${p.intro ? `<section class="tw-intro"><div class="k"><i aria-hidden="true"></i>${esc(p.intro.kicker)}</div><h2>${esc(p.intro.title)}</h2><p>${esc(p.intro.text)}</p>
-    <a class="tw-cta" href="${esc(p.intro.url)}" target="_blank" rel="noopener"><span>${esc(p.intro.button)}</span><small>${esc(p.intro.small || '')} ↗</small></a></section>` : `<figure class="tw-hero">${p.hero ? `<img data-zoom="${esc(p.hero)}" src="${esc(p.hero)}" alt="${esc(p.heroCaption || p.name)}">` : '<div class="ph">[Ana görsel]</div>'}${p.heroCaption ? `<figcaption>${esc(p.heroCaption)}</figcaption>` : ''}</figure>`}
+    <a class="tw-cta" href="${esc(p.intro.url)}" target="_blank" rel="noopener"><span>${esc(p.intro.button)}</span><small>${esc(p.intro.small || '')} ↗</small></a></section>` : `<figure class="tw-hero">${p.hero ? `<img data-zoom="${esc(p.hero)}" src="${esc(p.hero)}" alt="${esc(p.heroCaption || p.name)}">` : `<div class="ph">${tt('[Ana görsel]', '[Main image]')}</div>`}${p.heroCaption ? `<figcaption>${esc(p.heroCaption)}</figcaption>` : ''}</figure>`}
   <div class="tw-body">
     <div>
-      <section class="tw-sec">${H(L.story || 'Hikâye')}${story}</section>
+      <section class="tw-sec">${H(L.story || tt('Hikâye', 'Story'))}${story}</section>
       <section class="tw-sec"><div class="tw-facts">${facts}</div>${cta}</section>
     </div>
-    <div><section class="tw-sec">${H(L.fonts || 'Evrenin yazıları')}${fonts}<p style="font-size:15px">${esc(p.fontWhy)}</p></section></div>
-    <section class="tw-sec tw-wide">${H(L.objects || 'Objeler · yakından', p.objects.length + ' NESNE')}<div class="tw-objs">${objs}</div>
-      <div class="tw-cap" style="padding:0">${esc(p.objectsNote || 'Sergide göremedikleriniz: arka yüzler, iç sayfalar, ayrıntılar.')}</div></section>
+    <div><section class="tw-sec">${H(L.fonts || tt('Evrenin yazıları', 'Typefaces of the universe'))}${fonts}<p style="font-size:15px">${esc(p.fontWhy)}</p></section></div>
+    <section class="tw-sec tw-wide">${H(L.objects || tt('Objeler · yakından', 'Objects · up close'), p.objects.length + tt(' NESNE', ' OBJECTS'))}<div class="tw-objs">${objs}</div>
+      <div class="tw-cap" style="padding:0">${esc(p.objectsNote || tt('Sergide göremedikleriniz: arka yüzler, iç sayfalar, ayrıntılar.', 'What you can’t see in the exhibition: backs, inner pages, details.'))}</div></section>
     ${(CONCEPT.hide || []).includes('process') ? '' : `<section class="tw-sec">${H(L.process || 'Süreç')}<div class="tw-procs">${procs}</div></section>`}
     ${(CONCEPT.hide || []).includes('lost') ? '' : `<section class="tw-sec">${H(L.lost || 'Kayıp eşya')}<div class="tw-lost"><div class="w">${esc((T.lostMark || CONCEPT.lostMark || ['!'])[0])}<small>${esc((T.lostMark || CONCEPT.lostMark || [])[1] || '')}</small></div><div class="tx">${esc(p.lost)}</div></div></section>`}
   </div>
   ${audio}
   <div class="tw-credits">
-    <div><span>TASARIMCI</span>${esc(p.designer)}</div>
-    <div><span>KOD</span>${LABEL(p)}</div>
-    <div><span>ESİN KAYNAĞI</span>${esc(p.inspiration)}</div>
-    <div><span>DERS</span>${esc(EXHIBITION.course)}</div>
+    <div><span>${tt('TASARIMCI', 'DESIGNER')}</span>${esc(p.designer)}</div>
+    <div><span>${tt('KOD', 'CODE')}</span>${LABEL(p)}</div>
+    <div><span>${tt('ESİN KAYNAĞI', 'INSPIRATION')}</span>${esc(p.inspiration)}</div>
+    <div><span>${tt('DERS', 'COURSE')}</span>${esc(EX('course'))}</div>
   </div>
   ${CONCEPT.out(p, i)}
   </div>`;
@@ -1576,6 +1653,7 @@ function stationPage(p, i) {
 /* ---------- varış geçişi ---------- */
 function arrival(p, i) {
   if (reduceMotion() || !CONCEPT.arrival) return;
+  p = LP(p);
   const T = themeOf(p, i), V = T.vars || {};
   const el = document.createElement('div');
   el.className = 'arrive ' + (CONCEPT.arrivalClass || '');
@@ -1592,7 +1670,7 @@ document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]');
   if (flip) {
     const card = flip.closest('.tw-obj'); const on = card.classList.toggle('flipped');
-    flip.setAttribute('aria-pressed', String(on)); flip.textContent = on ? 'ÖN YÜZ ⟲' : 'ARKA YÜZ ⟲';
+    flip.setAttribute('aria-pressed', String(on)); flip.textContent = on ? tt('ÖN YÜZ ⟲', 'FRONT ⟲') : tt('ARKA YÜZ ⟲', 'BACK ⟲');
     return;
   }
   const play = e.target.closest('[data-play]');
