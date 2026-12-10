@@ -11,7 +11,7 @@
 <meta property="og:description" content="Her evren bir ülke. Okuttuğun her QR pasaportuna damga basar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 /* ===== Ortak temel ===== */
 *{box-sizing:border-box}
@@ -192,7 +192,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .cover-pg::before{display:none}
 .cover-pg .cs{font-size:2.7cqi;letter-spacing:.16em}
 .cover-pg .emb svg{width:32cqi;height:32cqi;display:block}
-.cover-pg .ct{font-family:'Playfair Display',serif;font-weight:700;font-size:10cqi;letter-spacing:.14em;line-height:1.1}
+.cover-pg .ct{font-family:'Cinzel',serif;font-weight:700;font-size:10.4cqi;letter-spacing:.12em;line-height:1.12}
 .cover-pg .cp{font-size:3cqi;letter-spacing:.3em}
 .cover-pg .copen{position:absolute;bottom:9cqi;left:0;right:0;font-size:2.7cqi;letter-spacing:.2em;color:#E3CC96;animation:blink 1.6s ease-in-out infinite}
 .cover-pg .pno,.cover-pg .perf{display:none}
@@ -637,7 +637,7 @@ function ppCardSVG(name, fmt, fontCSS) {
     <pattern id="gw" width="180" height="26" patternUnits="userSpaceOnUse"><g fill="none" stroke="#E3D4B8" stroke-width="1">${wave}</g></pattern></defs>
   <rect width="${W}" height="${H}" fill="url(#lea)"/>
   <rect x="${M / 2}" y="${M / 2}" width="${W - M}" height="${H - M}" fill="none" stroke="#8E6B3A" stroke-width="2"/>
-  <text x="${W / 2}" y="${py - (story ? 52 : 38)}" text-anchor="middle" ${mono} font-size="${story ? 24 : 20}" letter-spacing="7" fill="#C9A45C">PARALEL HATLAR · PASAPORT</text>
+  <text x="${W / 2}" y="${py - (story ? 50 : 34)}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="700" font-size="${story ? 40 : 32}" letter-spacing="8" fill="#C9A45C">PARALEL HATLAR</text>
   <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F3ECDD"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#gw)" opacity=".9"/>
   ${emb('#4E1521', px + 40, py + 40, story ? 110 : 86)}
   <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 86 : 74)}" ${mono} font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">TAMAMLANDI · COMPLETED</text>
@@ -657,7 +657,7 @@ function ppCardSVG(name, fmt, fontCSS) {
 </svg>`;
 }
 async function ppCardPNG(name, fmt) {
-  const fams = [...new Set(['JetBrains Mono', 'Playfair Display', 'Archivo'].concat(PROJECTS.map((p) => p.face && p.face.family).filter(Boolean)))];
+  const fams = [...new Set(['Cinzel', 'JetBrains Mono', 'Playfair Display', 'Archivo'].concat(PROJECTS.map((p) => p.face && p.face.family).filter(Boolean)))];
   const css = await ppFontFaces(fams);
   const svg = ppCardSVG(name, fmt, css);
   const img = new Image(); const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
