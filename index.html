@@ -609,6 +609,9 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 @media (prefers-reduced-motion:reduce){.bp-pull{animation:none}}
 .pulling .bp-perf::before,.pulling .bp-perf span{opacity:0;transition:opacity .15s}
 
+.ticket.tuck{transform:translateY(55%) rotate(2deg);opacity:0;transition:transform .55s cubic-bezier(.6,0,.4,1),opacity .4s .15s}
+.bp-card.grow{transition:transform .85s cubic-bezier(.16,1.12,.3,1),opacity .3s ease-out}
+
 </style>
 </head>
 <body class="c-pasaport">
@@ -985,26 +988,28 @@ function ppShowCover(book) {
   const leaf = ppLeaf(book, ppCoverHTML(), D ? pages[0] : PP_ENDPAPER); leaf.classList.add('cover');
   leaf.setAttribute('role', 'button'); leaf.setAttribute('tabindex', '0'); leaf.setAttribute('aria-label', 'Pasaportu aç');
   ppAngle(book, leaf, 0, D);
-  const open = () => {
+  const open = (after) => {
     if (PP.busy) return; PP.busy = true; ppSess('ph-pp-open', '1');
     document.querySelector('.book-wrap').classList.remove('is-closed');
-    const tk = document.querySelector('.ticket'); if (tk) { tk.classList.add('away'); setTimeout(() => tk.remove(), 700); }
-    if (reduceMotion()) { book.classList.remove('closed'); leaf.remove(); PP.busy = false; return; }
+    const tk = document.querySelector('.ticket'); if (tk) { tk.classList.add('tuck'); setTimeout(() => tk.remove(), 700); }
+    if (reduceMotion()) { book.classList.remove('closed'); leaf.remove(); PP.busy = false; if (typeof after === 'function') after(); return; }
     book.classList.add('turning');
     requestAnimationFrame(() => book.classList.remove('closed'));
-    ppAnim(book, leaf, 0, -180, D ? 1250 : 1050, ease.io, D, () => { leaf.remove(); ppDraw(); book.classList.remove('turning'); PP.busy = false; });
+    ppAnim(book, leaf, 0, -180, D ? 1250 : 1050, ease.io, D, () => { leaf.remove(); ppDraw(); book.classList.remove('turning'); PP.busy = false; if (typeof after === 'function') after(); });
   };
-  const go = () => { const tk = document.querySelector('.ticket'); if (tk && !PP.busy && !reduceMotion() && ppSess('ph-torn') !== '1') ppBoarding(tk, open); else open(); };
+  const go = () => { const tk = document.querySelector('.ticket'); if (tk && !PP.busy && !reduceMotion() && ppSess('ph-torn') !== '1') open(() => setTimeout(() => ppBoarding(), 120)); else open(); };
   leaf.addEventListener('click', go);
   const tk = document.querySelector('.ticket'); if (tk) tk.addEventListener('click', go);
   leaf.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 }
 
 /* ---------- biniş kartı: tam ekrana gelir, yırtılır, yolculuk başlar ---------- */
-function ppBoarding(src, onDone) {
+function ppBoarding(onDone) {
   if (document.querySelector('.bp')) return;
   PP.busy = true;
-  const s = ppState(), r = src.getBoundingClientRect(), today = ppToday(), total = PROJECTS.length;
+  const bk = document.querySelector('.book').getBoundingClientRect();
+  const r = { left: bk.left + bk.width * .3, top: bk.top + bk.height * .38, width: bk.width * .4, height: bk.height * .22 };
+  const s = ppState(), today = ppToday(), total = PROJECTS.length;
   const bars = (n, seed) => Array.from({ length: n }, (_, k) => `<i style="width:${1 + (hashCode(seed + k) % 3)}px;margin-right:${1 + (hashCode(seed + 'm' + k) % 3)}px"></i>`).join('');
   const el = document.createElement('div'); el.className = 'bp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Biniş kartı');
   el.innerHTML = `<div class="bp-card">
@@ -1035,8 +1040,11 @@ function ppBoarding(src, onDone) {
   // FLIP: kapağın üstündeki kartın yerinden tam ekrana
   const c = card.getBoundingClientRect();
   const fx = r.left + r.width / 2 - (c.left + c.width / 2), fy = r.top + r.height / 2 - (c.top + c.height / 2), fs = r.width / c.width;
-  card.style.transform = `translate(${fx}px,${fy}px) scale(${fs}) rotate(4.5deg)`; src.style.visibility = 'hidden';
-  requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('in'); card.style.transform = ''; }));
+  card.style.transition = 'none'; card.style.opacity = '0';
+  card.style.transform = `translate(${fx}px,${fy}px) scale(${fs}) rotate(-8deg)`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.classList.add('in'); card.style.transition = ''; card.classList.add('grow'); card.style.opacity = '1'; card.style.transform = '';
+  }));
   setTimeout(() => stub.focus({ preventScroll: true }), 700);
   let y0 = null, dy = 0, torn = false, jag = false;
   const jagged = () => { // yırtık kenar: ana bilette alt, kuponda üst kenar zikzak
@@ -1058,7 +1066,7 @@ function ppBoarding(src, onDone) {
       card.classList.add('away');
       card.style.transform = `translate(${rr.left + rr.width / 2 - (cc.left + cc.width / 2)}px,${rr.top + rr.height * .35 - (cc.top + cc.height / 2)}px) scale(.22) rotate(-6deg)`;
       el.classList.add('out');
-      setTimeout(() => { el.remove(); src.remove(); PP.busy = false; onDone(); }, 560);
+      setTimeout(() => { el.remove(); PP.busy = false; if (onDone) onDone(); }, 560);
     }, 900);
   };
   stub.addEventListener('pointerdown', (e) => { if (torn) return; y0 = e.clientY; dy = 0; stub.setPointerCapture(e.pointerId); stub.style.transition = 'none'; });
