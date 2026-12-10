@@ -539,8 +539,8 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 @keyframes splat{to{opacity:.75;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.a-pasaport .apg,.a-pasaport .ashadow,.a-pasaport .bleed,.a-pasaport .splat{animation:none}}
 /* sayfa çevirme: kâğıt üstünde kayan ışık */
-.face .gl{position:absolute;inset:0;pointer-events:none;z-index:9;opacity:var(--go,0);
-  background:linear-gradient(90deg,rgba(255,250,235,0) calc(var(--gp,.5) * 100% - 22%),rgba(255,250,235,.55) calc(var(--gp,.5) * 100%),rgba(255,250,235,0) calc(var(--gp,.5) * 100% + 22%));mix-blend-mode:soft-light}
+.face .gl{position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;z-index:9;opacity:0;will-change:transform,opacity;
+  background:linear-gradient(90deg,rgba(255,250,235,0) 28%,rgba(255,250,235,.32) 50%,rgba(255,250,235,0) 72%)}
 .a-pasaport .slot{display:grid;place-items:center;grid-template-columns:100%;grid-template-rows:100%}
 .a-pasaport .slot>.ink,.a-pasaport .slot>.bleed,.a-pasaport .slot>.splat{grid-area:1/1;position:relative}
 .a-pasaport .bleed{width:66%;max-width:300px;justify-self:center}
@@ -548,6 +548,17 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .a-pasaport .bleed svg,.a-pasaport .ink svg{width:100%;height:auto;display:block}
 
 .req::first-letter{font-family:'Cinzel',serif;font-weight:700;font-size:2.6em;float:left;line-height:.9;margin:.06em .12em 0 0;color:#4E1521}
+
+/* çevirme sırasında pahalı efektleri dondur */
+.turning .pg::after,.turning .holo,.turning .idhead::after{display:none}
+.turning .ink,.turning .pg *{mix-blend-mode:normal !important;animation-play-state:paused !important}
+.turning svg.perf{filter:none}
+.leaf{backface-visibility:visible;contain:layout paint}
+.face{will-change:transform}
+.face .sh,.cast{will-change:opacity}
+.turning .sheet{contain:layout paint}
+
+.book a,.book img,.book svg{-webkit-user-drag:none;user-select:none}
 
 </style>
 </head>
@@ -739,7 +750,13 @@ const PP_GHOST = (p) => {
   return `<svg class="ghost" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="${c}" stroke-width="2.2" ${da}>${shape}</g></svg>`;
 };
 
+let PP_PAGES_KEY = '', PP_PAGES = null;
 function ppPages() {
+  const key = localStorage.getItem(PP_KEY) + '|' + PROJECTS.length;
+  if (key === PP_PAGES_KEY && PP_PAGES) return PP_PAGES;
+  PP_PAGES_KEY = key; return (PP_PAGES = ppBuildPages());
+}
+function ppBuildPages() {
   const s = ppState(), total = PROJECTS.length, n = PROJECTS.filter((p) => s.stamps[p.code]).length;
   const nPages = 2 + Math.ceil(total / 2) + 2;
   const pg = (inner, k, cls = '') => `<div class="pg ${cls}" data-page="${k}" style="${ppPaperStyle(k, nPages)}">${ppPerf(s.no)}${inner}<span class="pno mono">${k + 1}</span></div>`;
@@ -787,7 +804,8 @@ function ppPages() {
 
 /* hologram: imleç ya da telefon eğimiyle renk kayar */
 (() => {
-  const set = (x, y) => { document.documentElement.style.setProperty('--hx', x.toFixed(3)); document.documentElement.style.setProperty('--hy', y.toFixed(3)); };
+  let pend = null;
+  const set = (x, y) => { if (PP.busy) return; if (!pend) requestAnimationFrame(() => { const r = document.documentElement.style; r.setProperty('--hx', pend[0].toFixed(2)); r.setProperty('--hy', pend[1].toFixed(2)); pend = null; }); pend = [x, y]; };
   window.addEventListener('pointermove', (e) => set(e.clientX / innerWidth, e.clientY / innerHeight), { passive: true });
   window.addEventListener('deviceorientation', (e) => { if (e.gamma == null) return; set((e.gamma + 45) / 90, (e.beta - 20) / 60); }, { passive: true });
 })();
@@ -824,11 +842,13 @@ function ppLeaf(book, front, back) {
 }
 function ppAngle(book, leaf, a, D) {
   const t = Math.max(0, Math.min(1, -a / 180)), lift = Math.sin(Math.PI * t);
-  leaf.style.transform = `rotateY(${a}deg) translateZ(${(lift * 2).toFixed(2)}px)`;
-  leaf.querySelector('.f .sh').style.opacity = (Math.min(1, t * 2) * .6).toFixed(3);
-  leaf.style.setProperty('--gp', (t < .5 ? 1 - t * 2 : (t - .5) * 2).toFixed(3)); leaf.style.setProperty('--go', (Math.sin(Math.PI * t) * .85).toFixed(3));
-  leaf.querySelector('.b .sh').style.opacity = (t > .5 ? (1 - t) * 2 * .6 : .6).toFixed(3);
-  const cr = book.querySelector('.cast.r'), cl = book.querySelector('.cast.l');
+  if (!leaf._sh) leaf._sh = [leaf.querySelector('.f .sh'), leaf.querySelector('.b .sh'), book.querySelector('.cast.r'), book.querySelector('.cast.l'), leaf.querySelectorAll('.gl')];
+  const [fs, bs, cr, cl, gl] = leaf._sh;
+  leaf.style.transform = `rotateY(${a.toFixed(2)}deg) translateZ(${(lift * 2).toFixed(2)}px)`;
+  fs.style.opacity = (Math.min(1, t * 2) * .6).toFixed(3);
+  bs.style.opacity = (t > .5 ? (1 - t) * 2 * .6 : .6).toFixed(3);
+  const gp = t < .5 ? 1 - t * 2 : (t - .5) * 2, go = (lift * .85).toFixed(3);
+  gl.forEach((g) => { g.style.transform = `translate3d(${(gp * 100 - 50).toFixed(1)}%,0,0)`; g.style.opacity = go; });
   if (cr) cr.style.opacity = (t < .5 ? lift * .9 : 0).toFixed(3);
   if (cl) cl.style.opacity = (t > .5 ? lift * .9 : 0).toFixed(3);
   if (!D) leaf.style.opacity = t > .72 ? ((1 - t) / .28).toFixed(3) : '1';
@@ -871,10 +891,11 @@ function ppPrep(dir) {
   } else {
     ppLayout(book, '', dir > 0 ? P(idx + 1) : P(idx), D); leaf = ppLeaf(book, dir > 0 ? P(idx) : P(idx - 1), PP_BACK);
   }
+  book.classList.add('turning');
   const st = { book, leaf, D, n, a0: dir > 0 ? 0 : -180, a1: dir > 0 ? -180 : 0 };
   ppAngle(book, leaf, st.a0, D); return st;
 }
-function ppCommit(st) { ppSess('ph-pp-page', String(st.n)); ppDraw(); PP.busy = false; }
+function ppCommit(st) { ppSess('ph-pp-page', String(st.n)); ppDraw(); st.book.classList.remove('turning'); PP.busy = false; }
 function ppGo(dir) {
   if (PP.busy || !document.getElementById('book') || document.querySelector('.book.closed')) return;
   if (reduceMotion()) { const D = ppDesk(), total = ppPages().length, n = ppIdx(total, D) + dir * (D ? 2 : 1); if (n >= 0 && n < total) { ppSess('ph-pp-page', String(n)); ppDraw(); } return; }
@@ -901,9 +922,10 @@ function ppBindDrag(book) {
     if (!d) return; const s = d; d = null; if (!s.st) return;
     const fling = (s.dir > 0 ? -s.v : s.v) > .45, done = s.p > .33 || fling;
     const from = s.st.a0 + (s.st.a1 - s.st.a0) * s.p, to = done ? s.st.a1 : s.st.a0;
-    ppAnim(book, s.st.leaf, from, to, 160 + 520 * Math.abs(to - from) / 180, ease.out, s.st.D, () => { if (done) ppCommit(s.st); else { ppDraw(); PP.busy = false; } });
+    ppAnim(book, s.st.leaf, from, to, 160 + 520 * Math.abs(to - from) / 180, ease.out, s.st.D, () => { if (done) ppCommit(s.st); else { ppDraw(); book.classList.remove('turning'); PP.busy = false; } });
   };
   book.addEventListener('pointerup', end); book.addEventListener('pointercancel', end);
+  book.addEventListener('dragstart', (e) => e.preventDefault());
   book.addEventListener('click', (e) => { if (PP.dragged) { e.preventDefault(); e.stopPropagation(); PP.dragged = false; } }, true);
   book.addEventListener('pointerdown', () => { PP.dragged = false; }, true);
 }
@@ -919,8 +941,9 @@ function ppShowCover(book) {
     document.querySelector('.book-wrap').classList.remove('is-closed');
     const tk = document.querySelector('.ticket'); if (tk) { tk.classList.add('away'); setTimeout(() => tk.remove(), 700); }
     if (reduceMotion()) { book.classList.remove('closed'); leaf.remove(); PP.busy = false; return; }
+    book.classList.add('turning');
     requestAnimationFrame(() => book.classList.remove('closed'));
-    ppAnim(book, leaf, 0, -180, D ? 1250 : 1050, ease.io, D, () => { leaf.remove(); ppDraw(); PP.busy = false; });
+    ppAnim(book, leaf, 0, -180, D ? 1250 : 1050, ease.io, D, () => { leaf.remove(); ppDraw(); book.classList.remove('turning'); PP.busy = false; });
   };
   leaf.addEventListener('click', open);
   const tk = document.querySelector('.ticket'); if (tk) tk.addEventListener('click', open);
