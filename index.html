@@ -335,6 +335,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .done .miss{font-size:2.5cqi;color:#8C7B6E;line-height:1.6;max-width:28ch}
 .endp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.6cqi;text-align:center}
 .endp svg{width:40%}
+.endp-seal{display:block;width:52%;aspect-ratio:1;background:#1A1412;opacity:.9;-webkit-mask:url(doku/imu-muhur.webp) center/contain no-repeat;mask:url(doku/imu-muhur.webp) center/contain no-repeat}
 .endp .inst{color:#6B5A55;font-size:2.8cqi}
 .endp span{font-size:2.7cqi;letter-spacing:.16em;color:#8C7B6E}
 /* istasyon bandı */
@@ -911,7 +912,7 @@ function ppBuildPages() {
       <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} evrenin tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} universes are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} · ${ppToday()}</span></div>`
     : `<div class="done locked"><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
       <b>${tt(`${total - n} evren daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' · ')}</span></div>`, pages.length, 'fin'));
-  pages.push(pg(`<div class="endp">${EMBLEM('#B9A88E', 1.6)}<p class="inst">${INST()}</p><span class="mono">PARALEL HATLAR · ${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
+  pages.push(pg(`<div class="endp"><i class="endp-seal" aria-hidden="true"></i><p class="inst">${INST()}</p><span class="mono">PARALEL HATLAR · ${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
   return pages;
 }
 
