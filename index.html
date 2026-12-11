@@ -96,6 +96,16 @@ button{font:inherit;color:inherit}
 .tw-obj .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:700;font-size:15px;color:var(--oc,var(--t-fg));text-transform:uppercase;letter-spacing:.02em}
 .tw-obj .nm small{font-family:var(--t-mono),monospace;font-weight:400;font-size:10px;color:var(--t-mu)}
 .tw-obj .sub{font-family:var(--t-mono),monospace;font-size:10px;letter-spacing:.06em;color:var(--t-mu);line-height:1.5}
+.tw-ja{border-top:1px solid var(--t-line);padding-top:6px}
+.tw-ja summary{white-space:nowrap;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px;font-family:var(--t-mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--oc,var(--t-acc))}
+.tw-ja summary::-webkit-details-marker{display:none}
+.tw-ja summary::after{content:"+";margin-left:auto;font-size:14px}
+.tw-ja[open] summary::after{content:"−"}
+.tw-ja summary span{font-family:var(--t-alt),monospace;letter-spacing:.04em;opacity:.7;text-transform:none}
+.tw-ja dl{margin:4px 0 4px;display:flex;flex-direction:column;gap:12px}
+.tw-ja dt{font-family:var(--t-alt),monospace;font-weight:700;font-size:15px;line-height:1.4;color:var(--t-fg)}
+.tw-ja dd{margin:2px 0 0;font-size:13px;line-height:1.45;color:color-mix(in srgb,var(--t-fg) 80%,var(--t-bg))}
+.tw-ja dd.ro{font-family:var(--t-mono),monospace;font-size:11px;letter-spacing:.04em;color:var(--t-mu);font-style:italic}
 .tw-obj .ln{font-size:13px;line-height:1.4;color:color-mix(in srgb,var(--t-fg) 80%,var(--t-bg))}
 .tw-pic{position:relative;display:block;width:100%;padding:0;border:1px solid var(--t-line);background:var(--t-panel);aspect-ratio:3/4;cursor:zoom-in;perspective:900px}
 .tw-pic .face{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;transition:transform .6s cubic-bezier(.2,.7,.2,1);backface-visibility:hidden;font-family:var(--t-mono),monospace;font-size:10px;color:var(--t-mu)}
@@ -1565,10 +1575,25 @@ const PROJECTS = [
     ],
     fontWhy: 'Sistemin sesi sıkıştırılmış, köşeli bir başlık yazısı ile terminal ekranından fırlamış mono satırlar arasında kurulur. Japonca katman, düğümün çok dilli ve soğuk bürokrasisini taşır; insan eli yalnızca kimlik kartındaki imzada görünür.',
     objects: [
-      { label: 'Nexus-X', sub: 'Nöro stabilizatör · kutu 5,1 × 5,1 × 9,8 cm + şişe Ø4,9 cm', image: HMZ + 'nexus-3d-genis.webp', flat: [{ src: HMZ + 'nexus-acilim.webp', label: 'Kutu açılımı' }, { src: HMZ + 'nexus-etiket-duz.webp', label: 'Şişe etiketi' }], color: '#BF529F', wide: true, line: 'İyileştirmez; standart ayarlara döndürür.', link: 'https://www.voidbysaid.studio/3d/nexus-x/', linkLabel: '3D İNCELE' },
-      { label: 'Transit Geçiş Belgesi', sub: 'Seyahat bileti · 80 × 150 mm · çift yüz', image: HMZ + 'mockup-bilet.webp', flat: [{ src: HMZ + 'bilet-on.webp', label: 'Ön yüz' }, { src: HMZ + 'bilet-arka.webp', label: 'Arka yüz' }], color: '#5CCFE0', line: 'Lütfen belgeyi katlamayınız.' },
-      { label: 'Personel Erişim Kartı', sub: 'Kimlik kartı · 54 × 85 mm · çift yüz', image: HMZ + 'mockup-kimlik.webp?v=2', flat: [{ src: HMZ + 'kimlik-on.webp?v=2', label: 'Ön yüz' }, { src: HMZ + 'kimlik-arka.webp?v=2', label: 'Arka yüz' }], color: '#FF4552', line: 'Birey yok, yalnızca sistem var.' },
-      { label: 'SYNTEX-81 Reklam Afişi', sub: 'O döneme ait bir ürünün reklam afişi', image: HMZ + 'mockup-afis.webp', flat: [{ src: HMZ + 'syntex-afis.webp', label: 'Afiş' }], color: '#F4703F', line: 'Standart beslenmeye uymamak temel çizgi sapmasına yol açar.' }
+      { label: 'Nexus-X', sub: 'Nöro stabilizatör · kutu 5,1 × 5,1 × 9,8 cm + şişe Ø4,9 cm', image: HMZ + 'nexus-3d-genis.webp', flat: [{ src: HMZ + 'nexus-acilim.webp', label: 'Kutu açılımı' }, { src: HMZ + 'nexus-etiket-duz.webp', label: 'Şişe etiketi' }], ja: [
+        { jp: 'ネクサス-X', ro: 'nekusasu-ekkusu', m: ['Nexus-X — ürünün adı, Japonca yazılışı', 'Nexus-X — the product name in Japanese script'] },
+        { jp: '合成', ro: 'gōsei', m: ['Sentetik, yapay olarak üretilmiş', 'Synthetic, artificially made'] },
+        { jp: '管理物質 — 許可なく使用禁止', ro: 'kanri busshitsu — kyoka naku shiyō kinshi', m: ['Kontrollü madde — izinsiz kullanılması yasaktır', 'Controlled substance — use without permission is prohibited'] }
+      ], color: '#BF529F', wide: true, line: 'İyileştirmez; standart ayarlara döndürür.', link: 'https://www.voidbysaid.studio/3d/nexus-x/', linkLabel: '3D İNCELE' },
+      { label: 'Transit Geçiş Belgesi', sub: 'Seyahat bileti · 80 × 150 mm · çift yüz', image: HMZ + 'mockup-bilet.webp', flat: [{ src: HMZ + 'bilet-on.webp', label: 'Ön yüz' }, { src: HMZ + 'bilet-arka.webp', label: 'Arka yüz' }], ja: [
+        { jp: '軌道運行システム', ro: 'kidō unkō shisutemu', m: ['Yörünge hattı işletim sistemi', 'Orbital line operating system'] },
+        { jp: '制限区域', ro: 'seigen kuiki', m: ['Kısıtlı bölge', 'Restricted area'] },
+        { jp: '承認', ro: 'shōnin', m: ['Onaylandı', 'Approved'] },
+        { jp: '警告：システム違反', ro: 'keikoku: shisutemu ihan', m: ['Uyarı: sistem ihlali', 'Warning: system violation'] }
+      ], color: '#5CCFE0', line: 'Lütfen belgeyi katlamayınız.' },
+      { label: 'Personel Erişim Kartı', sub: 'Kimlik kartı · 54 × 85 mm · çift yüz', image: HMZ + 'mockup-kimlik.webp?v=2', flat: [{ src: HMZ + 'kimlik-on.webp?v=2', label: 'Ön yüz' }, { src: HMZ + 'kimlik-arka.webp?v=2', label: 'Arka yüz' }], ja: [
+        { jp: '制限区域', ro: 'seigen kuiki', m: ['Kısıtlı bölge — arka yüzdeki kırmızı şeritte ve mühürde', 'Restricted area — on the red strip and the seal on the back'] },
+        { jp: '承認', ro: 'shōnin', m: ['Onaylandı — hologram mühürde', 'Approved — on the hologram seal'] }
+      ], color: '#FF4552', line: 'Birey yok, yalnızca sistem var.' },
+      { label: 'SYNTEX-81 Reklam Afişi', sub: 'O döneme ait bir ürünün reklam afişi', image: HMZ + 'mockup-afis.webp', flat: [{ src: HMZ + 'syntex-afis.webp', label: 'Afiş' }], ja: [
+        { jp: '主要トランジットおよび制御ハブであるDZC-81セクター内の全市民…', ro: '', m: ['Ana transit ve kontrol merkezi olan DZC-81 sektöründeki tüm vatandaşlar ve transit yolcular; standartlaştırılmış beslenme ve zihinsel denge için SYNTEX-81 sentetik protein bloklarını tüketmek, katı güvenlik protokollerine ve temel çizgi testine uymakla yükümlüdür. İzinsiz yer değiştirme ve en küçük duygusal sapma, vatandaşlıktan çıkarılma dahil anında cezalandırılır.', 'All citizens and transit passengers in the DZC-81 sector, the main transit and control hub, are required to consume SYNTEX-81 synthetic protein blocks for standardised nutrition and mental stability, and to comply with strict security protocols and the baseline test. Unauthorised movement or even the slightest emotional deviation is subject to immediate punishment, including loss of citizenship.'] },
+        { jp: '合成タンパク質', ro: 'gōsei tanpakushitsu', m: ['Sentetik protein', 'Synthetic protein'] }
+      ], color: '#F4703F', line: 'Standart beslenmeye uymamak temel çizgi sapmasına yol açar.' }
     ],
     objectsNote: 'Her üründe önce mockup, sonra yana kaydırınca düz baskı dosyası var; görsele dokunarak büyütün. Nexus-X’i 3D olarak da inceleyebilirsiniz.',
     lost: 'KAYIT #0447 · ŞERİT B · 17:48\nYOLCU: DZC-0416-MAA\nTEMEL ÇİZGİ SAPMASI: 0.0362 / EŞİK 0.0400\nUYGULANAN: NEXUS-X DZ-99\nÜZERİNDEN ÇIKAN: el yazısı not, 1 adet\nİÇERİK: «Bugün pencereden deniz göründü.»\nDURUM: İMHA EDİLDİ',
@@ -1659,6 +1684,7 @@ function stationPage(p, i) {
         ${o.back ? `<span class="face back"><img src="${esc(o.back)}" alt="${esc(o.label)}${tt(', arka yüz', ', back')}" loading="lazy"></span>` : ''}</button>`
       : `<div class="tw-pic empty"><span class="face">${tt('[Fotoğraf]', '[Photo]')}</span></div>`}
       <div class="sub">${esc(o.sub || '')}</div>${o.line ? `<div class="ln">${esc(o.line)}</div>` : ''}
+      ${o.ja && o.ja.length ? `<details class="tw-ja"><summary>${tt('Japonca ibareler', 'Japanese text')} <span>日本語 · ${o.ja.length}</span></summary><dl>${o.ja.map((j) => `<div><dt lang="ja">${esc(j.jp)}</dt>${j.ro ? `<dd class="ro">${esc(j.ro)}</dd>` : ''}<dd>${esc(tt(j.m[0], j.m[1]))}</dd></div>`).join('')}</dl></details>` : ''}
       ${o.back && !o.flat ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || tt('ARKA YÜZ', 'BACK'))} ⟲</button>` : ''}
       ${o.link ? `<a class="tw-live" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel || tt('CANLI ARAYÜZ', 'LIVE INTERFACE'))} ↗</a>` : ''}</div>`).join('');
   const procs = p.process.map((o) => o.image ? `<img src="${esc(o.image)}" alt="${esc(o.label)}" loading="lazy">` : `<div class="ph">[${esc(o.label)}]</div>`).join('');
