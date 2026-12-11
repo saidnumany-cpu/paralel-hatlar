@@ -7,6 +7,7 @@
 <meta name="description" content="Paralel Hatlar — İMÜ Görsel İletişim Tasarımı, Yazı ve Tipografi dersi öğrencilerinin evrenleri. Okuttuğun her QR pasaportuna damga basar.">
 <meta name="theme-color" content="#2A0C12">
 <link rel="preload" as="image" href="doku/pasaport-deri.webp" type="image/webp">
+<link rel="preload" as="image" href="doku/imu-muhur.webp" type="image/webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/og-icon.png">
 <meta property="og:type" content="website">
@@ -240,6 +241,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
   filter:drop-shadow(0 -.25cqi 0 rgba(10,2,4,.55)) drop-shadow(0 .25cqi 0 rgba(255,226,170,.14))}
 .cover-pg .ct{font-family:'Cinzel',serif;font-weight:500;font-size:13cqi;letter-spacing:.2em;line-height:1.12;margin-right:-.2em}
 .cover-pg .csg{font-family:'Cinzel',serif;font-weight:500;font-size:4.6cqi;letter-spacing:.6em;margin:-4cqi -.6em 0 0}
+.cover-pg .emb img{width:42cqi;height:42cqi;display:block;filter:drop-shadow(0 -.25cqi 0 rgba(10,2,4,.55)) drop-shadow(0 .3cqi .2cqi rgba(10,2,4,.35))}
 .cover-pg .emb svg{width:34cqi;height:34cqi;display:block;filter:drop-shadow(0 -.25cqi 0 rgba(10,2,4,.55)) drop-shadow(0 .25cqi 0 rgba(255,226,170,.14))}
 .cover-pg .cp{display:flex;flex-direction:column;gap:1.2cqi}
 .cover-pg .cp b{font-family:'Cinzel',serif;font-weight:500;font-size:6.2cqi;letter-spacing:.32em;margin-right:-.32em}
@@ -943,7 +945,7 @@ const PP_DERI = 'data:image/webp;base64,UklGRvwbAABXRUJQVlA4IPAbAACwxQCdASqAAYAB
 const PP_CHIP = `<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="37" rx="3" fill="url(#ppfoil)"/><g fill="#3E0F19"><rect x="1.5" y="17.6" width="18" height="4.8"/><rect x="44.5" y="17.6" width="18" height="4.8"/><circle cx="32" cy="20" r="11.5"/></g><circle cx="32" cy="20" r="6.8" fill="url(#ppfoil)"/></svg>`;
 const ppCoverHTML = () => `<div class="pg cover-pg">
   <span class="ct foil">PARALEL<br>HATLAR</span><span class="csg foil">${tt('SERGİ', 'EXHIBITION')}</span>
-  <span class="emb">${EMBLEM('url(#ppfoil)', 2.2)}</span>
+  <span class="emb"><img src="doku/imu-muhur.webp" alt="" width="600" height="600" decoding="async"></span>
   <span class="cp"><b class="foil">PASAPORT</b><small class="foil">PASSPORT</small></span>
   <span class="chip">${PP_CHIP}</span>
   <span class="cf foil"><span>${tt('YAZI VE TİPOGRAFİ', 'TYPOGRAPHY')}</span><i></i><span>2026–2027</span></span></div>`;
