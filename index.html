@@ -28,10 +28,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
+:root{--sf:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro',Archivo,system-ui,sans-serif}
 /* ===== Ortak temel ===== */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--outer,#111);color:var(--ink,#111);font-family:Archivo,system-ui,sans-serif}
+body{margin:0;background:var(--outer,#111);color:var(--ink,#111);font-family:var(--sf)}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
@@ -43,7 +44,7 @@ button{font:inherit;color:inherit}
 
 /* ===== İstasyon sayfası (evren teması) ===== */
 .tw{--t-bg:#fff;--t-fg:#111;--t-mu:#555;--t-line:#ccc;--t-panel:#f4f4f4;--t-acc:#111;--t-acc2:#111;--t-warn:#111;
-  --t-display:'Archivo';--t-body:'Archivo';--t-mono:'JetBrains Mono';--t-alt:'JetBrains Mono';
+  --t-display:'Archivo';--t-body:var(--sf);--t-mono:'JetBrains Mono';--t-alt:'JetBrains Mono';
   --t-dw:900;--t-ds:normal;--t-dst:75%;--t-tt:uppercase;--t-qf:var(--t-display);--t-qw:700;--t-qs:normal;--t-qtt:uppercase;
   background:var(--t-bg);color:var(--t-fg);font-family:var(--t-body),system-ui,sans-serif;position:relative}
 .tw.scan{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px)}
@@ -247,7 +248,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .cover-pg .cp b{font-family:'Cinzel',serif;font-weight:500;font-size:6.2cqi;letter-spacing:.32em;margin-right:-.32em}
 .cover-pg .cp small{font-family:'Cinzel',serif;font-weight:500;font-size:4.4cqi;letter-spacing:.3em;margin-right:-.3em}
 .cover-pg .chip svg{width:11cqi;height:auto;display:block;filter:drop-shadow(0 -.25cqi 0 rgba(10,2,4,.5))}
-.cover-pg .cf{display:flex;align-items:center;gap:4cqi;font-family:'Archivo',sans-serif;font-weight:500;font-size:2.9cqi;letter-spacing:.16em}
+.cover-pg .cf{display:flex;align-items:center;gap:4cqi;font-family:var(--sf);font-weight:500;font-size:2.9cqi;letter-spacing:.16em}
 .cover-pg .cf i{width:.3cqi;height:7cqi;background:#A8823F;opacity:.8}
 .cover-pg .pno,.cover-pg .perf{display:none}
 /* biniş kartı: kapalıyken kapağın arkasından görünür */
@@ -304,7 +305,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .idsig i{display:block;height:7.5cqi;border-bottom:1px solid #2B1B1E;width:62%}
 .idsig+.mrz{margin-top:2.4cqi}
 /* rica sayfası */
-.req{margin:1.6cqi 0 0;font-family:'Archivo',sans-serif;font-style:normal;font-size:4.1cqi;line-height:1.6;color:#3E2E2C}
+.req{margin:1.6cqi 0 0;font-family:var(--sf);font-style:normal;font-size:4.1cqi;line-height:1.6;color:#3E2E2C}
 .sig{display:flex;flex-direction:column;gap:1.2cqi}
 .sig span{font-size:2.4cqi;letter-spacing:.14em;color:#8C7B6E}
 .sig i{display:block;height:8cqi;border-bottom:1px solid #2B1B1E;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30'%3E%3Cpath d='M4 22c14-18 20 6 30-6s10-10 16 2 12-2 18-8 8 14 18 6 12-10 22-2 16-6 22 0' fill='none' stroke='%234E1521' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/140px 28px no-repeat}
@@ -418,7 +419,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .pl-cnt{text-align:right;line-height:1.5}
 .pl-search{display:flex;align-items:center;gap:10px;margin:12px 0 6px;border:1px solid #C9B89B;background:#FBF6EB;padding:0 12px}
 .pl-search span{font-size:10px;letter-spacing:.16em;color:#8C7B6E}
-.pl-search input{flex:1;min-width:0;height:44px;border:0;background:none;font:15px 'Archivo',sans-serif;color:#2B1B1E;outline:none}
+.pl-search input{flex:1;min-width:0;height:44px;border:0;background:none;font:15px var(--sf);color:#2B1B1E;outline:none}
 .pl-search:focus-within{outline:2px solid #C9A45C;outline-offset:2px}
 .pl-list{list-style:none;padding:0;margin:0}
 .pl-row{border-bottom:1px solid #D8CBB4}
@@ -495,7 +496,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .pp-nav button:not(:disabled):hover{border-color:#F1DDA4}
 .pp-nav button:not(:disabled):active{transform:scale(.94);background:linear-gradient(160deg,#F1DDA4,#C9A35E);color:#2A0C12}
 .pp-mid #pgnum{font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.18em}
-.pp-note{font-family:'Archivo',sans-serif;font-style:normal;font-size:13.5px;line-height:1.55;color:#D9C29A;max-width:34ch;margin:0 auto}
+.pp-note{font-family:var(--sf);font-style:normal;font-size:13.5px;line-height:1.55;color:#D9C29A;max-width:34ch;margin:0 auto}
 .pp-foot{background:linear-gradient(180deg,rgba(8,2,3,0),rgba(8,2,3,.75) 30%);border-top:1px solid rgba(201,164,92,.25);display:flex;align-items:center;gap:14px;color:#A8957E}
 .pf-emb svg{width:44px;height:44px;display:block}
 .pp-foot .inst{font-size:10.5px;line-height:1.7}
@@ -1281,11 +1282,11 @@ function ppCardSVG(name, fmt, fontCSS) {
   <text x="${W / 2}" y="${py - (story ? 50 : 34)}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="700" font-size="${story ? 40 : 32}" letter-spacing="8" fill="#C9A45C">PARALEL HATLAR</text>
   <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F3ECDD"/>
   <text x="${px + 40}" y="${py + (story ? 86 : 74)}" ${mono} font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</text>
-  <text x="${px + 40}" y="${py + (story ? 124 : 104)}" font-family="'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EX('course'))}</text>
+  <text x="${px + 40}" y="${py + (story ? 124 : 104)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EX('course'))}</text>
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${py + (story ? 190 : 156)}" y2="${py + (story ? 190 : 156)}" stroke="#4E1521" stroke-width="3"/>
-  <text x="${px + 40}" y="${py + (story ? 262 : 214)}" font-family="'Archivo', sans-serif" font-style="italic" font-size="${story ? 40 : 32}" fill="#3E2E2C">${tt('Bütün hatları gezdi:', 'Travelled every line:')}</text>
+  <text x="${px + 40}" y="${py + (story ? 262 : 214)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-style="italic" font-size="${story ? 40 : 32}" fill="#3E2E2C">${tt('Bütün hatları gezdi:', 'Travelled every line:')}</text>
   <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08}" font-family="'Cinzel', serif" font-weight="700" font-size="${nfs.toFixed(1)}" fill="#2B1B1E">${X(nm)}</text>
-  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${tt(`${total} evrenin tamamından vize aldı`, `Visas from all ${total} universes`)} · ${X(ppToday())}</text>
+  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${tt(`${total} evrenin tamamından vize aldı`, `Visas from all ${total} universes`)} · ${X(ppToday())}</text>
   ${stamps}
   ${seal}
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${by - (story ? 168 : 128)}" y2="${by - (story ? 168 : 128)}" stroke="#D8CBB4" stroke-width="2"/>
@@ -1376,8 +1377,8 @@ const CONCEPT = {
     const s = ppState();
     return {
       vars: { bg: '#F3ECDD', fg: '#2B1B1E', mu: '#6B5A55', line: '#D8CBB4', panel: '#EADFCB', acc: '#4E1521', acc2: '#4E1521', warn: '#8C2A3A',
-              display: `'${p.face.family}'`, body: "'Archivo'", mono: "'JetBrains Mono'", alt: "'JetBrains Mono'",
-              dw: p.face.weight, ds: p.face.style, dst: p.face.stretch, tt: 'none', qf: "'Archivo'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Cinzel'" },
+              display: `'${p.face.family}'`, body: 'var(--sf)', mono: "'JetBrains Mono'", alt: "'JetBrains Mono'",
+              dw: p.face.weight, ds: p.face.style, dst: p.face.stretch, tt: 'none', qf: 'var(--sf)', qw: 400, qs: 'italic', qtt: 'none', hfont: "'Cinzel'" },
       cls: 'pp-visa',
       kicker: [`${tt('VİZE', 'VISA')} ${NUM(i + 1)} · ${s.stamps[p.code] ? tt('GİRİŞ ', 'ENTRY ') + s.stamps[p.code] : tt('DAMGASIZ', 'NOT STAMPED')}`, LP(p).era],
       facts: [[tt('EVREN', 'UNIVERSE'), LP(p).name], [tt('DÖNEM', 'PERIOD'), LP(p).era], [tt('SINIR KAPISI', 'BORDER GATE'), LP(p).place], [tt('VİZE NO', 'VISA NO'), LABEL(p)]]
