@@ -1268,7 +1268,6 @@ function ppCardSVG(name, fmt, fontCSS) {
     return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot})" style="mix-blend-mode:multiply">${svg}</g>`;
   }).join('');
   const wave = (() => { let d = ''; for (let k = 0; k < 4; k++) { const ph0 = k * 45; let path = 'M -180 13'; for (let x = -180; x <= 360; x += 6) path += ` L ${x} ${(13 + Math.sin((x + ph0) / 180 * Math.PI * 4) * 11).toFixed(2)}`; d += `<path d="${path}"/>`; } return d; })();
-  const emb = (c, x, y, size) => `<g transform="translate(${x} ${y}) scale(${size / 120})"><circle cx="60" cy="60" r="56" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="60" cy="60" r="47" fill="none" stroke="${c}" stroke-width="1.2"/><g fill="${c}" transform="translate(31 39.5) scale(.0612) translate(-805 0)"><path d="${IMU_MARK}"/></g></g>`;
   const sealR = story ? 104 : 88, sx = px + pw - sealR - 20, sy = py + (story ? 122 : 108);
   const seal = waxSeal('card', total).replace('<svg viewBox="0 0 640 640"', `<svg x="${sx - sealR * 1.3}" y="${sy - sealR * 1.3}" width="${sealR * 2.6}" height="${sealR * 2.6}" viewBox="0 0 640 640"`);
   const mono = "font-family=\"'JetBrains Mono', monospace\"";
@@ -1281,9 +1280,8 @@ function ppCardSVG(name, fmt, fontCSS) {
   <rect x="${M / 2}" y="${M / 2}" width="${W - M}" height="${H - M}" fill="none" stroke="#8E6B3A" stroke-width="2"/>
   <text x="${W / 2}" y="${py - (story ? 50 : 34)}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="700" font-size="${story ? 40 : 32}" letter-spacing="8" fill="#C9A45C">PARALEL HATLAR</text>
   <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F3ECDD"/>
-  ${emb('#4E1521', px + 40, py + 40, story ? 110 : 86)}
-  <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 86 : 74)}" ${mono} font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</text>
-  <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 124 : 104)}" font-family="'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EX('course'))}</text>
+  <text x="${px + 40}" y="${py + (story ? 86 : 74)}" ${mono} font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</text>
+  <text x="${px + 40}" y="${py + (story ? 124 : 104)}" font-family="'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EX('course'))}</text>
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${py + (story ? 190 : 156)}" y2="${py + (story ? 190 : 156)}" stroke="#4E1521" stroke-width="3"/>
   <text x="${px + 40}" y="${py + (story ? 262 : 214)}" font-family="'Archivo', sans-serif" font-style="italic" font-size="${story ? 40 : 32}" fill="#3E2E2C">${tt('Bütün hatları gezdi:', 'Travelled every line:')}</text>
   <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08}" font-family="'Cinzel', serif" font-weight="700" font-size="${nfs.toFixed(1)}" fill="#2B1B1E">${X(nm)}</text>
