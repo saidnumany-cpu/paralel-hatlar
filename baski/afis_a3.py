@@ -34,10 +34,10 @@ steps = [
   'Scan the QR code at the top with your phone camera. Your passport opens in the browser. No app, no sign-in.'),
  ('ticket', 'Biniş kartını yırt', 'Kapağa dokun. Pasaportun içinden biniş kartın çıkar; kuponu aşağı çekip yırt, sergiye geçişin onaylansın.',
   'Tap the cover. Your boarding pass slides out; pull the stub down to tear it and board the exhibition.'),
- ('visa', 'Vizeleri okut', 'Her çalışmanın altında bir vize etiketi var. Etiketteki QR’ı okuttuğunda o evrenin damgası pasaportuna basılır ve evrenin sayfası açılır.',
-  'Every work has a visa label beneath it. Scan its QR code to stamp your passport and step into that universe.'),
- ('stamp', 'Damgaları topla', 'Üstteki sayaç kaç evreni gezdiğini gösterir. “Tüm evrenler” sekmesinde bütün evrenleri görür, kaçırdıklarını bulursun.',
-  'The counter shows how many universes you have visited. The “All universes” tab lists them all, so you can find the ones you missed.'),
+ ('visa', 'Vizeleri okut', 'Her çalışmanın altında bir vize etiketi var. Etiketteki QR’ı okuttuğunda o hattın damgası pasaportuna basılır ve hattın sayfası açılır.',
+  'Every work has a visa label beneath it. Scan its QR code to stamp your passport and step onto that line.'),
+ ('stamp', 'Damgaları topla', 'Üstteki sayaç kaç hattı gezdiğini gösterir. “Tüm hatlar” sekmesinde bütün hatları görür, kaçırdıklarını bulursun.',
+  'The counter shows how many lines you have visited. The “All lines” tab lists them all, so you can find the ones you missed.'),
  ('wax', 'Hatıra kartını al', 'Bütün damgaları toplayınca pasaportunun son sayfası mühürlenir. Adını yaz; sana özel hatıra kartını hikâye ya da gönderi boyutunda indir, paylaş.',
   'Collect every stamp and the last page is sealed. Write your name and download your personal souvenir card for a story or a post.'),
 ]
@@ -103,8 +103,8 @@ h1 i {{ font-style: normal }}
 <section class="top">
   <div class="kick mono">GİT 347 · Yazı ve Tipografi Sergisi · 2026–2027</div>
   <div class="brand"><img src="../doku/imu-muhur.webp" alt=""><div><b class="foil">PARALEL HATLAR</b><small class="foil">SERGİ · PASAPORT</small></div></div>
-  <h1>Pasaportunu al,<br><i class="foil">evrenleri gez.</i></h1>
-  <p class="sub">Bu sergide her öğrencinin kendi evreni var. Telefonundaki dijital pasaportla evrenlerin sınırlarından geç; okuttuğun her vize pasaportuna bir damga basar.</p>
+  <h1>Pasaportunu al,<br><i class="foil">hatları gez.</i></h1>
+  <p class="sub">Bu sergide her öğrencinin kendi hattı var. Telefonundaki dijital pasaportla hatların sınırlarından geç; okuttuğun her vize pasaportuna bir damga basar.</p>
   <div class="qrcard"><div class="qr">{qr(BASE + '/')}</div><div class="lab">Pasaportunu açmak için okut<span>Scan to open your passport</span></div><div class="url mono">paralel-hatlar.vercel.app</div></div>
 </section>
 <section class="body">

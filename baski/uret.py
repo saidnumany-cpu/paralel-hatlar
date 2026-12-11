@@ -17,9 +17,9 @@ C = dict(cream='#F3ECDD', paper='#FBF6EB', bur='#4E1521', dark='#2A0C12', gold='
 # ---------------- A3 AFİŞ ----------------
 steps = [
   ('01', 'Pasaportunu aç', 'Bu QR’ı telefonunun kamerasıyla okut. Pasaportun tarayıcıda açılır; uygulama indirmen, giriş yapman gerekmez.', 'Scan this code with your phone camera to open your passport. No app, no sign-in.'),
-  ('02', 'Vizeyi bul', 'Her çalışmanın altında bir vize etiketi var: evrenin adı, sınır kapısı ve bir QR kodu.', 'Every work has a visa label beneath it, with the universe’s name and a QR code.'),
-  ('03', 'Okut, damganı al', 'Vizeyi okuttuğunda o evrenin damgası pasaportuna basılır ve evrenin içine girersin.', 'Scan the visa: the stamp is printed in your passport and the universe opens.'),
-  ('04', 'Bütün evrenleri gez', 'Sayaç kaç evreni gezdiğini gösterir. Hepsini toplayınca pasaportunun son sayfası açılır.', 'The counter shows your progress. Collect them all to unlock the last page.'),
+  ('02', 'Vizeyi bul', 'Her çalışmanın altında bir vize etiketi var: hattın adı, sınır kapısı ve bir QR kodu.', 'Every work has a visa label beneath it, with the line’s name and a QR code.'),
+  ('03', 'Okut, damganı al', 'Vizeyi okuttuğunda o hattın damgası pasaportuna basılır ve hatta binersin.', 'Scan the visa: the stamp is printed in your passport and the line opens.'),
+  ('04', 'Bütün hatları gez', 'Sayaç kaç hattı gezdiğini gösterir. Hepsini toplayınca pasaportunun son sayfası açılır.', 'The counter shows your progress. Collect them all to unlock the last page.'),
 ]
 tips = [
   ('Kamerayla okut.', 'QR’ları hep telefonunun kendi kamerasıyla okut. Instagram gibi bir uygulamanın içinden açarsan damgalar başka bir yerde birikir.'),
@@ -90,8 +90,8 @@ h1 i {{ font-style: italic; font-weight: 700; color: {C['gold']} }}
 <section class="top">
   <div class="kick mono">GİT 347 · Yazı ve Tipografi Sergisi · 2026–2027</div>
   <div class="brand">PARALEL HATLAR<small>PASAPORT · PASSPORT</small></div>
-  <h1>Pasaportunu al,<br><i>evrenleri gez.</i></h1>
-  <p class="sub">Her öğrencinin evreni, kendi sınırları olan bir dünya. Okuttuğun her vize pasaportuna bir damga basar.</p>
+  <h1>Pasaportunu al,<br><i>hatları gez.</i></h1>
+  <p class="sub">Her öğrencinin hattı, kendi sınırları olan bir dünya. Okuttuğun her vize pasaportuna bir damga basar.</p>
   <div class="stamp mono"><div class="s1">GİRİŞ · ENTRY</div><div class="s2">Paralel Hatlar</div><div class="s3">PH–347 · 2026</div></div>
   <div class="qrcard"><div class="qr">{home_qr}</div><div class="lab mono">Okut → pasaportunu aç</div><div class="url mono">paralel-hatlar.vercel.app</div></div>
 </section>
@@ -102,7 +102,7 @@ h1 i {{ font-style: italic; font-weight: 700; color: {C['gold']} }}
     <div class="visa"><div class="cap mono">Çalışmaların altındaki vize etiketi</div>
       <div class="lbl"><div class="hd mono"><span>VİZE · VISA 02</span><span>PARALEL HATLAR</span></div>
         <div class="bd"><div class="l"><div class="nm">Homeostaz</div><div class="who">Said Numan Yücel · 2099</div>
-          <div class="meta mono">Sınır kapısı: DZC-81 · Kod: PH–347–HMZ</div><div class="go mono">Okut → damganı al, evrene gir</div></div>
+          <div class="meta mono">Sınır kapısı: DZC-81 · Kod: PH–347–HMZ</div><div class="go mono">Okut → damganı al, hatta bin</div></div>
           <div class="r">{demo_qr}</div></div></div></div>
     <div class="tips"><h4 class="mono">Bilmen gerekenler</h4><ul>{tip_html}</ul></div>
   </div>
@@ -124,7 +124,7 @@ for L in labels:
     meta = (f'Sınır kapısı: {L["gate"]} · ' if L['gate'] else '') + f'Kod: {kod}'
     cells += f'''<div class="cut"><div class="lbl"><div class="hd mono"><span>VİZE · VISA {L['no']}</span><span>PARALEL HATLAR</span></div>
 <div class="bd"><div class="l"><div class="nm" style="{L['face']}">{L['name']}</div><div class="who">{L['who']}</div>
-<div class="meta mono">{meta}</div><div class="go mono">Okut → damganı al, evrene gir</div></div>
+<div class="meta mono">{meta}</div><div class="go mono">Okut → damganı al, hatta bin</div></div>
 <div class="r">{qr_svg(BASE + '/' + L['code'], qrcode.constants.ERROR_CORRECT_H)}</div></div></div></div>'''
 etiket = f'''<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <title>Paralel Hatlar · Vize etiketleri (100 × 50 mm)</title>

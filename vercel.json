@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/evrenler/(.*)",
+      "source": "/hatlar/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

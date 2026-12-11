@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paralel Hatlar · Pasaport</title>
-<meta name="description" content="Paralel Hatlar — İMÜ Görsel İletişim Tasarımı, Yazı ve Tipografi dersi öğrencilerinin evrenleri. Okuttuğun her QR pasaportuna damga basar.">
+<meta name="description" content="Paralel Hatlar — İMÜ Görsel İletişim Tasarımı, Yazı ve Tipografi dersi öğrencilerinin hatları. Okuttuğun her QR pasaportuna damga basar.">
 <meta name="theme-color" content="#2A0C12">
 <link rel="preload" as="image" href="doku/pasaport-deri.webp" type="image/webp">
 <link rel="preload" as="image" href="doku/imu-muhur.webp" type="image/webp">
@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="Paralel Hatlar">
 <meta property="og:url" content="https://paralel-hatlar.vercel.app/">
 <meta property="og:title" content="Paralel Hatlar · Yazı ve Tipografi Sergisi">
-<meta property="og:description" content="Her evrenin kendi sınırı var. Pasaportunu al, QR'ları okut, damgaları topla.">
+<meta property="og:description" content="Her hattın kendi sınırı var. Pasaportunu al, QR'ları okut, damgaları topla.">
 <meta property="og:image" content="https://paralel-hatlar.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Altın yazılı bordo Paralel Hatlar pasaportu ve biniş kartı">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Paralel Hatlar · Yazı ve Tipografi Sergisi">
-<meta name="twitter:description" content="Her evrenin kendi sınırı var. Pasaportunu al, QR'ları okut, damgaları topla.">
+<meta name="twitter:description" content="Her hattın kendi sınırı var. Pasaportunu al, QR'ları okut, damgaları topla.">
 <meta name="twitter:image" content="https://paralel-hatlar.vercel.app/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus,#F2C200);outline-offset:2px}
 .inst{font-family:var(--sf);font-size:11px;line-height:1.55}
 
-/* ===== İstasyon sayfası (evren teması) ===== */
+/* ===== İstasyon sayfası (hat teması) ===== */
 .tw{--t-bg:#fff;--t-fg:#111;--t-mu:#555;--t-line:#ccc;--t-panel:#f4f4f4;--t-acc:#111;--t-acc2:#111;--t-warn:#111;
   --t-display:'Archivo';--t-body:var(--sf);--t-mono:var(--sf);--t-alt:var(--sf);
   --t-dw:900;--t-ds:normal;--t-dst:75%;--t-tt:uppercase;--t-qf:var(--t-display);--t-qw:700;--t-qs:normal;--t-qtt:uppercase;
@@ -549,7 +549,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .visa:not(.got) .hint b{display:inline-block;margin-top:1cqi;color:#8C2A3A;letter-spacing:.16em}
 .visa:not(.got) .vbox{border-color:transparent}
 
-/* ===== evren sayfası: vize belgesi ===== */
+/* ===== hat sayfası: vize belgesi ===== */
 .tw.pp-visa{position:relative;background-color:#F3ECDD;
   background-image:linear-gradient(rgba(243,236,221,.55),rgba(243,236,221,.55)),var(--guil);background-size:auto,180px 26px}
 .tw.pp-visa::after{content:"";position:fixed;inset:0;background:var(--kagit) 0 0/256px;mix-blend-mode:multiply;opacity:.5;pointer-events:none;z-index:0}
@@ -758,8 +758,8 @@ function stampSVG(p, o = {}) {
 }
 const stampRot = (p) => ((hashCode(p.code) % 17) - 8);
 
-/* PASAPORT — her evrenin kendi sınırı var. Ziyaretçi anonim bir pasaport taşır;
-   okutulan her QR, o evrenin damgasını vize sayfasına basar. */
+/* PASAPORT — her hattın kendi sınırı var. Ziyaretçi anonim bir pasaport taşır;
+   okutulan her QR, o hattın damgasını vize sayfasına basar. */
 const PP_KEY = 'ph-pasaport-v2';
 const ppToday = () => { const d = new Date(); return `${NUM(d.getDate())}.${NUM(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const ppLoad = () => { try { return JSON.parse(localStorage.getItem(PP_KEY) || 'null'); } catch (e) { return null; } };
@@ -904,7 +904,7 @@ function ppBuildPages() {
     <div class="mrz mono"><span>${esc(m1)}</span><span>${esc(m2)}</span></div>`, 0, 'id'));
   pages.push(pg(`<p class="req">${tt('Paralel Hatlar Sergisi, bu pasaport hamilinin tipografinin kurduğu dünyalar arasında hiçbir engelle karşılaşmadan serbestçe dolaşmasına izin verilmesini ve gerektiğinde her türlü yardımın gösterilmesini rica eder.', 'The Paralel Hatlar Exhibition requests all whom it may concern to allow the bearer of this passport to pass freely between the worlds built by typography, without let or hindrance, and to afford the bearer such assistance as may be necessary.')}</p>
     <div class="sig"><span class="mono">${tt('KÜRATÖR', 'CURATOR')}</span><b>${esc(EX('curator'))}</b></div>
-    <ol class="how">${tt('<li><b>Bul.</b> Her çalışmanın altında bir vize etiketi ve QR kodu var.</li><li><b>Okut.</b> Kodu okuttuğunda o evrenin damgası bu pasaporta basılır.</li><li><b>Gez.</b> Bütün evrenleri gezersen son sayfa açılır.</li>', '<li><b>Find.</b> Every work has a visa label and a QR code beneath it.</li><li><b>Scan.</b> Scan the code and that universe’s stamp is printed in this passport.</li><li><b>Travel.</b> Visit every universe to unlock the last page.</li>')}</ol>
+    <ol class="how">${tt('<li><b>Bul.</b> Her çalışmanın altında bir vize etiketi ve QR kodu var.</li><li><b>Okut.</b> Kodu okuttuğunda o hattın damgası bu pasaporta basılır.</li><li><b>Gez.</b> Bütün hatları gezersen son sayfa açılır.</li>', '<li><b>Find.</b> Every work has a visa label and a QR code beneath it.</li><li><b>Scan.</b> Scan the code and that line’s stamp is printed in this passport.</li><li><b>Travel.</b> Visit every line to unlock the last page.</li>')}</ol>
     <p class="priv mono">${tt('Bu pasaport yalnızca bu telefonda saklanır. Adın sorulmaz, hiçbir veri toplanmaz.', 'This passport is stored only on this phone. Your name is never asked and no data is collected.')}</p>`, 1, 'req-pg'));
   for (let v = 0; v < Math.ceil(total / 2); v++) {
     const slots = [0, 1].map((k) => {
@@ -921,9 +921,9 @@ function ppBuildPages() {
   const missing = PROJECTS.filter((p) => !s.stamps[p.code]);
   pages.push(pg(n === total ? `<div class="done"><span class="mono">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</span>
       <span class="seal wax">${waxSeal('done', total)}</span>
-      <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} evrenin tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} universes are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} · ${ppToday()}</span></div>`
+      <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} hattın tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} lines are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} · ${ppToday()}</span></div>`
     : `<div class="done locked"><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
-      <b>${tt(`${total - n} evren daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' · ')}</span></div>`, pages.length, 'fin'));
+      <b>${tt(`${total - n} hat daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' · ')}</span></div>`, pages.length, 'fin'));
   pages.push(pg(`<div class="endp"><i class="endp-seal" aria-hidden="true"></i><p class="inst">${INST()}</p><span class="mono">PARALEL HATLAR · ${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
   return pages;
 }
@@ -1097,7 +1097,7 @@ function ppBoardCardHTML() {
         <div><dt>${tt('YOLCU · PASSENGER', 'PASSENGER')}</dt><dd>${tt('ZİYARETÇİ / VISITOR', 'VISITOR')}</dd></div>
         <div><dt>${tt('TARİH · DATE', 'DATE')}</dt><dd>${today}</dd></div>
         <div><dt>${tt('KAPI · GATE', 'GATE')}</dt><dd>GİT 347</dd></div>
-        <div><dt>${tt('DURAK · STOPS', 'STOPS')}</dt><dd>${total} ${tt('EVREN', 'UNIVERSES')}</dd></div>
+        <div><dt>${tt('DURAK · STOPS', 'STOPS')}</dt><dd>${total} ${tt('HAT', 'LINES')}</dd></div>
         <div><dt>${tt('SINIF · CLASS', 'CLASS')}</dt><dd>${tt('SERGİ', 'EXHIBITION')}</dd></div>
         <div><dt>PASAPORT</dt><dd>${s.no}</dd></div>
       </dl>
@@ -1265,7 +1265,7 @@ function ppCardSVG(name, fmt, fontCSS) {
   const X = (t) => xmlEsc(t);
   // damgalar ızgarası
   const gx = px + 40, gw = pw - 80, gy = story ? py + 470 : py + 390, gh = story ? ph - 470 - 200 : ph - 390 - 150;
-  // evren sayısına göre en büyük damgayı veren sütun sayısı
+  // hat sayısına göre en büyük damgayı veren sütun sayısı
   let cols = 2, best = 0;
   for (let c = 1; c <= 10; c++) { const r = Math.ceil(total / c), sz = Math.min(gw / c, gh / r * 1.25); if (sz > best + .5) { best = sz; cols = c; } }
   const rows = Math.ceil(total / cols);
@@ -1297,7 +1297,7 @@ function ppCardSVG(name, fmt, fontCSS) {
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${py + (story ? 190 : 156)}" y2="${py + (story ? 190 : 156)}" stroke="#4E1521" stroke-width="3"/>
   <text x="${px + 40}" y="${py + (story ? 262 : 214)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-style="italic" font-size="${story ? 40 : 32}" fill="#3E2E2C">${tt('Bütün hatları gezdi:', 'Travelled every line:')}</text>
   <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08}" font-family="'Cinzel', serif" font-weight="700" font-size="${nfs.toFixed(1)}" fill="#2B1B1E">${X(nm)}</text>
-  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${tt(`${total} evrenin tamamından vize aldı`, `Visas from all ${total} universes`)} · ${X(ppToday())}</text>
+  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${tt(`${total} hattın tamamından vize aldı`, `Visas from all ${total} lines`)} · ${X(ppToday())}</text>
   ${stamps}
   ${seal}
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${by - (story ? 168 : 128)}" y2="${by - (story ? 168 : 128)}" stroke="#D8CBB4" stroke-width="2"/>
@@ -1357,7 +1357,7 @@ function ppSouvenir() {
 const ppLangSwitch = () => `<span class="lang" role="group" aria-label="${tt('Dil', 'Language')}"><button type="button" data-lang="tr" aria-pressed="${LANG === 'tr'}" lang="tr">TR</button><button type="button" data-lang="en" aria-pressed="${LANG === 'en'}" lang="en">EN</button></span>`;
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b && b.dataset.lang !== LANG) { e.preventDefault(); setLang(b.dataset.lang); } });
 
-/* ---------- liste görünümü: bütün evrenler ---------- */
+/* ---------- liste görünümü: bütün hatlar ---------- */
 function ppListHTML(s) {
   const total = PROJECTS.length, n = PROJECTS.filter((p) => s.stamps[p.code]).length;
   const rows = PROJECTS.map((p, i) => {
@@ -1368,16 +1368,16 @@ function ppListHTML(s) {
       <span class="pl-tx"><b style="${faceCSS(p.face)}">${esc(lp.name)}</b><span>${esc(lp.designer)} · ${esc(lp.era)}</span><small class="mono">${esc(LABEL(p))} · ${d ? tt('DAMGALANDI ', 'STAMPED ') + esc(d) : tt('DAMGA ALINMADI', 'NOT STAMPED')}</small></span>
       <span class="pl-go" aria-hidden="true">→</span></a></li>`;
   }).join('');
-  return `<section class="pl" aria-label="${tt('Bütün evrenler', 'All universes')}">
-    <div class="pl-head"><div><span class="mono">${tt('EVRENLER DİZİNİ', 'INDEX OF UNIVERSES')}</span><b>${total} ${tt('evren', 'universes')}</b></div><span class="mono pl-cnt">${n} ${tt('DAMGALI', 'STAMPED')} · ${total - n} ${tt('BEKLİYOR', 'TO GO')}</span></div>
-    <label class="pl-search"><span class="mono">${tt('ARA', 'SEARCH')}</span><input id="plq" type="search" placeholder="${tt('Evren, öğrenci ya da kod', 'Universe, student or code')}" autocomplete="off"></label>
-    <ol class="pl-list">${rows}</ol><p class="pl-none mono" id="plnone" hidden>${tt('Eşleşen evren yok.', 'No matching universe.')}</p>
-    <p class="pl-note mono">${tt('Listeden açtığın evrenler damga basmaz. Damga için sergide çalışmanın altındaki QR’ı okut.', 'Universes opened from this list don’t stamp your passport. To get a stamp, scan the QR under the work in the exhibition.')}</p></section>`;
+  return `<section class="pl" aria-label="${tt('Bütün hatlar', 'All lines')}">
+    <div class="pl-head"><div><span class="mono">${tt('HATLAR DİZİNİ', 'INDEX OF LINES')}</span><b>${total} ${tt('hat', 'lines')}</b></div><span class="mono pl-cnt">${n} ${tt('DAMGALI', 'STAMPED')} · ${total - n} ${tt('BEKLİYOR', 'TO GO')}</span></div>
+    <label class="pl-search"><span class="mono">${tt('ARA', 'SEARCH')}</span><input id="plq" type="search" placeholder="${tt('Hat, öğrenci ya da kod', 'Line, student or code')}" autocomplete="off"></label>
+    <ol class="pl-list">${rows}</ol><p class="pl-none mono" id="plnone" hidden>${tt('Eşleşen hat yok.', 'No matching line.')}</p>
+    <p class="pl-note mono">${tt('Listeden açtığın hatlar damga basmaz. Damga için sergide çalışmanın altındaki QR’ı okut.', 'Lines opened from this list don’t stamp your passport. To get a stamp, scan the QR under the work in the exhibition.')}</p></section>`;
 }
 
 const CONCEPT = {
   id: 'pasaport', title: 'Paralel Hatlar · Pasaport',
-  get labels() { return { story: tt('Evren bilgisi', 'About the universe'), fonts: tt('Resmî yazılar', 'Official typefaces'), objects: tt('Gümrükte beyan edilenler', 'Declared at customs'), process: tt('Vize başvurusu · süreç', 'Visa application · process'), lost: tt('Gizli ek · yalnızca burada', 'Secret annex · only here') }; },
+  get labels() { return { story: tt('Hat bilgisi', 'About the line'), fonts: tt('Resmî yazılar', 'Official typefaces'), objects: tt('Gümrükte beyan edilenler', 'Declared at customs'), process: tt('Vize başvurusu · süreç', 'Visa application · process'), lost: tt('Gizli ek · yalnızca burada', 'Secret annex · only here') }; },
   onLang() { PP_PAGES_KEY = ''; },
   lostMark: ['§', 'EK'],
   hide: ['process', 'lost'],
@@ -1392,7 +1392,7 @@ const CONCEPT = {
               dw: p.face.weight, ds: p.face.style, dst: p.face.stretch, tt: 'none', qf: 'var(--sf)', qw: 400, qs: 'italic', qtt: 'none', hfont: "'Cinzel'" },
       cls: 'pp-visa',
       kicker: [`${tt('VİZE', 'VISA')} ${NUM(i + 1)} · ${s.stamps[p.code] ? tt('GİRİŞ ', 'ENTRY ') + s.stamps[p.code] : tt('DAMGASIZ', 'NOT STAMPED')}`, LP(p).era],
-      facts: [[tt('EVREN', 'UNIVERSE'), LP(p).name], [tt('DÖNEM', 'PERIOD'), LP(p).era], [tt('SINIR KAPISI', 'BORDER GATE'), LP(p).place], [tt('VİZE NO', 'VISA NO'), LABEL(p)]]
+      facts: [[tt('HAT', 'LINE'), LP(p).name], [tt('DÖNEM', 'PERIOD'), LP(p).era], [tt('SINIR KAPISI', 'BORDER GATE'), LP(p).place], [tt('VİZE NO', 'VISA NO'), LABEL(p)]]
     };
   },
   beforeStation(p) {
@@ -1408,9 +1408,9 @@ const CONCEPT = {
     const s = ppState(), total = PROJECTS.length, n = PROJECTS.filter((p) => s.stamps[p.code]).length;
     const open = ppSess('ph-pp-open') === '1', list = ppSess('ph-view') === 'liste';
     return `<div class="screen pp-home ${list ? 'is-list' : ''}">
-      <div class="pp-bar mono"><span>PARALEL HATLAR<span class="pb-x"> · ${tt('PASAPORT', 'PASSPORT')}</span></span><span class="pp-bar-r"><span><b>${n}</b> / ${total}<span class="pb-x"> ${tt('EVREN', 'UNIVERSES')}</span></span>${ppLangSwitch()}</span></div>
+      <div class="pp-bar mono"><span>PARALEL HATLAR<span class="pb-x"> · ${tt('PASAPORT', 'PASSPORT')}</span></span><span class="pp-bar-r"><span><b>${n}</b> / ${total}<span class="pb-x"> ${tt('HAT', 'LINES')}</span></span>${ppLangSwitch()}</span></div>
       <div class="pp-meter"><i style="width:${n / total * 100}%"></i></div>
-      <div class="pp-tabs" role="tablist" aria-label="${tt('Görünüm', 'View')}"><button type="button" role="tab" data-view="pasaport" aria-selected="${!list}">${tt('PASAPORT', 'PASSPORT')}</button><button type="button" role="tab" data-view="liste" aria-selected="${list}">${tt('TÜM EVRENLER', 'ALL UNIVERSES')} · ${total}</button></div>
+      <div class="pp-tabs" role="tablist" aria-label="${tt('Görünüm', 'View')}"><button type="button" role="tab" data-view="pasaport" aria-selected="${!list}">${tt('PASAPORT', 'PASSPORT')}</button><button type="button" role="tab" data-view="liste" aria-selected="${list}">${tt('TÜM HATLAR', 'ALL LINES')} · ${total}</button></div>
       ${list ? ppListHTML(s) : ''}
       <div class="pp-stage" ${list ? 'hidden' : ''}>
         <div class="book-wrap ${open ? '' : 'is-closed'}">
@@ -1424,7 +1424,7 @@ const CONCEPT = {
         </div>
       </div>
       ${n === total ? `<div class="pp-done"><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')} · ${n} / ${total}</span><b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button></div>` : ''}
-      <p class="pp-note">${tt('Sergideki her çalışmanın altında bir vize var. Okuttuğun her evren pasaportuna damga basar.', 'Every work in the exhibition has a visa beneath it. Each universe you scan stamps your passport.')}</p>
+      <p class="pp-note">${tt('Sergideki her çalışmanın altında bir vize var. Okuttuğun her hat pasaportuna damga basar.', 'Every work in the exhibition has a visa beneath it. Each line you scan stamps your passport.')}</p>
       <footer class="pp-foot"><span class="pf-emb">${EMBLEM('#8E6B3A', 2)}</span><div class="inst-strip" role="group" aria-label="${INST_TXT()}"><div class="is-track" aria-hidden="true"><span>${INST_LINE()}</span><span class="is-dup">${INST_LINE()}</span></div></div></footer></div>`;
   },
   afterHome() {
@@ -1474,7 +1474,7 @@ const CONCEPT = {
       <span class="slot"><i class="ashadow" aria-hidden="true"></i>
         <span class="ink drop" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'a' })}</span>
         <span class="bleed" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'b' })}</span></span>
-      <span class="mono k">${n === PROJECTS.length && CONCEPT._fresh ? tt('SON DAMGA · HATIRA KARTIN HAZIR', 'FINAL STAMP · YOUR SOUVENIR CARD IS READY') : `${CONCEPT._fresh === false ? tt('BU VİZE DAHA ÖNCE DAMGALANDI', 'THIS VISA WAS ALREADY STAMPED') : tt('YENİ DAMGA', 'NEW STAMP')} · ${n} / ${PROJECTS.length} ${tt('EVREN', 'UNIVERSES')}`}</span></div>`;
+      <span class="mono k">${n === PROJECTS.length && CONCEPT._fresh ? tt('SON DAMGA · HATIRA KARTIN HAZIR', 'FINAL STAMP · YOUR SOUVENIR CARD IS READY') : `${CONCEPT._fresh === false ? tt('BU VİZE DAHA ÖNCE DAMGALANDI', 'THIS VISA WAS ALREADY STAMPED') : tt('YENİ DAMGA', 'NEW STAMP')} · ${n} / ${PROJECTS.length} ${tt('HAT', 'LINES')}`}</span></div>`;
   }
 };
 
@@ -1522,13 +1522,13 @@ const INST = () => ['university', 'faculty', 'department', 'course', 'term'].map
 
 /* =====================================================================
    SERGİ VERİSİ — her öğrenci için bir kayıt (Google Form'dan gelecek).
-   face: evrenin başlık fontu (ana sayfada ve sayfa başlığında kullanılır).
-   theme: isteğe bağlı; verilirse sayfa tamamen o evrenin diline geçer.
+   face: hattın başlık fontu (ana sayfada ve sayfa başlığında kullanılır).
+   theme: isteğe bağlı; verilirse sayfa tamamen o hattın diline geçer.
    ===================================================================== */
 const placeholder = (code, color, era, face) => ({
   code, color, era, face,
   name: '[Proje adı]', designer: '[Tasarımcı]', place: '[Kurgu yeri]',
-  quote: '[Künye: evreni anlatan tek cümle.]',
+  quote: '[Künye: hattı anlatan tek cümle.]',
   story: '[Hikâyenin uzun hali, 1–2 paragraf. Künyedeki iki cümlenin açılmış hali: karakterler, mekân, olayın kurgusu.]',
   fontList: [
     { name: '[Dönem fontu]', role: 'Başlıklar, gazete manşeti', sample: 'Aa Ğğ Şş 103', style: '' },
@@ -1540,7 +1540,7 @@ const placeholder = (code, color, era, face) => ({
   hero: '', lost: '[Sergide olmayan, yalnızca burada görülen bir parça: bir mektup, bir replik, bir ses kaydı.]',
   inspiration: '[Yapım] — [Yönetmen], [Yıl]', audio: '', audioNote: '',
   en: { name: '[Project name]', designer: '[Designer]', place: '[Fictional place]', era: ({ '[DÖNEM]': '[PERIOD]', '[YIL]': '[YEAR]', ZAMANSIZ: 'TIMELESS' })[era] || era,
-    quote: '[Tagline: one sentence that describes the universe.]',
+    quote: '[Tagline: one sentence that describes the line.]',
     story: '[The long version of the story, 1–2 paragraphs: characters, setting, how the plot unfolds.]',
     fontList: [{ name: '[Period typeface]', role: 'Headlines, newspaper masthead' }, { name: '[Text typeface]', role: 'Menu, calendar, ID card' }],
     fontWhy: '[Why these typefaces? Period references, custom-drawn letters, typographic decisions.]',
@@ -1550,7 +1550,7 @@ const placeholder = (code, color, era, face) => ({
 /* Yer tutucu projelerin başlık fontları yalnızca örnektir: her öğrenci kendi fontunu verecek. */
 const F_ = (family, w, s, st) => ({ family, weight: w || 700, style: s || 'normal', stretch: st || '100%' });
 
-const HMZ = 'evrenler/homeostaz/';
+const HMZ = 'hatlar/homeostaz/';
 const PROJECTS = [
   Object.assign(placeholder('ph-347-nmr', '#D8342C', '1934', F_('Playfair Display', 700, 'italic')), {
     name: 'Numara 103', designer: 'Ezgi Baytar', place: '[Kurgu yeri]',
@@ -1656,7 +1656,7 @@ const faceCSS = (f) => f ? `font-family:'${f.family}',serif;font-weight:${f.weig
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const themeOf = (p, i) => p.theme || CONCEPT.defaultTheme(p, i);
 
-/* ---------- istasyon sayfası (evrenin içi) ---------- */
+/* ---------- istasyon sayfası (hattın içi) ---------- */
 function stationPage(p, i) {
   p = LP(p);
   const T = themeOf(p, i), L = Object.assign({}, CONCEPT.labels || {}, T.labels || {}), V = T.vars || {};
@@ -1691,8 +1691,8 @@ function stationPage(p, i) {
   const cta = T.cta ? `<a class="tw-cta" href="${esc(T.cta.url)}" target="_blank" rel="noopener"><span>${esc(T.cta.label)}</span><small>${esc(T.cta.small || '')} ↗</small></a>` : '';
   const facts = (T.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
   const audio = CONCEPT.audio ? `<div class="tw-audio-wrap"><section class="tw-sec"><div class="tw-audio">
-      <button type="button" ${p.audio ? 'data-play' : 'disabled'} aria-label="${p.audio ? tt('Evrenin sesini çal', 'Play the sound of this universe') : tt('Ses kaydı henüz eklenmedi', 'No sound recording yet')}">▶</button>
-      <span><b>${tt('BU EVRENİN SESİ', 'THE SOUND OF THIS UNIVERSE')}</b><small>${esc(p.audioNote || tt('[Ses kaydı · 0:30]', '[Sound recording · 0:30]'))}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
+      <button type="button" ${p.audio ? 'data-play' : 'disabled'} aria-label="${p.audio ? tt('Hattın sesini çal', 'Play the sound of this line') : tt('Ses kaydı henüz eklenmedi', 'No sound recording yet')}">▶</button>
+      <span><b>${tt('BU HATTIN SESİ', 'THE SOUND OF THIS LINE')}</b><small>${esc(p.audioNote || tt('[Ses kaydı · 0:30]', '[Sound recording · 0:30]'))}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
   return `<div class="screen tw ${T.texture === 'scan' ? 'scan' : ''} ${T.cls || ''}" style="--c:${p.color};${vars}">
   ${CONCEPT.frame(p, i)}
   ${tick}
@@ -1710,7 +1710,7 @@ function stationPage(p, i) {
       <section class="tw-sec">${H(L.story || tt('Hikâye', 'Story'))}${story}</section>
       <section class="tw-sec"><div class="tw-facts">${facts}</div>${cta}</section>
     </div>
-    <div><section class="tw-sec">${H(L.fonts || tt('Evrenin yazıları', 'Typefaces of the universe'))}${fonts}<p style="font-size:15px">${esc(p.fontWhy)}</p></section></div>
+    <div><section class="tw-sec">${H(L.fonts || tt('Hattın yazıları', 'Typefaces of the line'))}${fonts}<p style="font-size:15px">${esc(p.fontWhy)}</p></section></div>
     <section class="tw-sec tw-wide">${H(L.objects || tt('Objeler · yakından', 'Objects · up close'), p.objects.length + tt(' NESNE', ' OBJECTS'))}<div class="tw-objs">${objs}</div>
       <div class="tw-cap" style="padding:0">${esc(p.objectsNote || tt('Sergide göremedikleriniz: arka yüzler, iç sayfalar, ayrıntılar.', 'What you can’t see in the exhibition: backs, inner pages, details.'))}</div></section>
     ${(CONCEPT.hide || []).includes('process') ? '' : `<section class="tw-sec">${H(L.process || 'Süreç')}<div class="tw-procs">${procs}</div></section>`}
