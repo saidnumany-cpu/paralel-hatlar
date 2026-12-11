@@ -109,7 +109,7 @@ h1 i {{ font-style: italic; font-weight: 700; color: {C['gold']} }}
 </section>
 <div class="foot mono"><span>İstanbul Medeniyet Üniversitesi · Görsel İletişim Tasarımı · Yazı ve Tipografi Dersi Öğrencileri</span><span>TR / EN</span></div>
 </body></html>'''
-open(os.path.join(OUT, 'afis-a3.html'), 'w', encoding='utf-8').write(afis)
+# A3 afiş artık baski/afis_a3.py ile üretiliyor (eski sürüm git geçmişinde)
 
 # ---------------- VİZE ETİKETLERİ (A4 sayfada 100 × 50 mm) ----------------
 labels = [
