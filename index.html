@@ -1280,7 +1280,7 @@ function ppCardSVG(name, fmt, fontCSS) {
   <rect width="${W}" height="${H}" fill="url(#lea)"/>
   <rect x="${M / 2}" y="${M / 2}" width="${W - M}" height="${H - M}" fill="none" stroke="#8E6B3A" stroke-width="2"/>
   <text x="${W / 2}" y="${py - (story ? 50 : 34)}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="700" font-size="${story ? 40 : 32}" letter-spacing="8" fill="#C9A45C">PARALEL HATLAR</text>
-  <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F3ECDD"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#gw)" opacity=".9"/>
+  <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F3ECDD"/>
   ${emb('#4E1521', px + 40, py + 40, story ? 110 : 86)}
   <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 86 : 74)}" ${mono} font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</text>
   <text x="${px + (story ? 170 : 146)}" y="${py + (story ? 124 : 104)}" font-family="'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EX('course'))}</text>
