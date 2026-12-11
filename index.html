@@ -493,6 +493,17 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .pp-foot{background:linear-gradient(180deg,rgba(8,2,3,0),rgba(8,2,3,.75) 30%);border-top:1px solid rgba(201,164,92,.25);display:flex;align-items:center;gap:14px;color:#A8957E}
 .pf-emb svg{width:44px;height:44px;display:block}
 .pp-foot .inst{font-size:10.5px;line-height:1.7}
+/* kurum bilgisi: tek şerit — sığmazsa yavaşça kayar */
+.inst-strip{flex:1;min-width:0;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.04em;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.is-track{display:inline-flex;width:max-content}
+.is-track>span{padding:0 18px}
+.is-sep{font-style:normal;color:#8E6B3A;margin:0 .9em}
+.is-dup{display:none}
+.inst-strip.run .is-dup{display:inline}
+.inst-strip.run .is-track{animation:isRun var(--isd,40s) linear infinite}
+.inst-strip.run:hover .is-track{animation-play-state:paused}
+@keyframes isRun{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.inst-strip{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.inst-strip.run .is-track{animation:none}.inst-strip.run .is-dup{display:none}}
 .pp-hint{color:#E9CB7E}
 
 /* ===== sayfalar: kâğıt, desen, hologram ===== */
@@ -1409,9 +1420,11 @@ const CONCEPT = {
       </div>
       ${n === total ? `<div class="pp-done"><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')} · ${n} / ${total}</span><b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button></div>` : ''}
       <p class="pp-note">${tt('Sergideki her çalışmanın altında bir vize var. Okuttuğun her evren pasaportuna damga basar.', 'Every work in the exhibition has a visa beneath it. Each universe you scan stamps your passport.')}</p>
-      <footer class="pp-foot"><span class="pf-emb">${EMBLEM('#8E6B3A', 2)}</span><p class="inst">${INST()}</p></footer></div>`;
+      <footer class="pp-foot"><span class="pf-emb">${EMBLEM('#8E6B3A', 2)}</span><div class="inst-strip" role="group" aria-label="${INST_TXT()}"><div class="is-track" aria-hidden="true"><span>${INST_LINE()}</span><span class="is-dup">${INST_LINE()}</span></div></div></footer></div>`;
   },
   afterHome() {
+    fitInstStrip();
+    if (!window._isFit) { window._isFit = 1; addEventListener('resize', fitInstStrip); }
     this._first = false;
     document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { ppSess('ph-view', b.dataset.view); render(true); }));
     const q = document.getElementById('plq');
@@ -1491,6 +1504,14 @@ function LP(p) {
     else o[k] = v;
   });
   return o;
+}
+const INST_TXT = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join(' · ');
+const INST_LINE = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join('<i class="is-sep">·</i>');
+function fitInstStrip() {
+  const st = document.querySelector('.inst-strip'); if (!st) return;
+  st.classList.remove('run');
+  const w = st.querySelector('.is-track > span').offsetWidth;
+  if (w > st.clientWidth) { st.classList.add('run'); st.style.setProperty('--isd', Math.round(w / 28) + 's'); }
 }
 const INST = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join('<br>');
 
