@@ -1867,6 +1867,10 @@ const desktop = window.matchMedia('(min-width: 900px)');
 function render(keepScroll) {
   const code = decodeURIComponent(location.hash.replace(/^#\/?/, '')).toLowerCase();
   const i = PROJECTS.findIndex((p) => p.code === code);
+  if (i < 0 && /^ph-347-[a-z0-9-]+$/.test(code)) {
+    location.replace('/404?hat=' + encodeURIComponent(code));
+    return;
+  }
   if (i < 0) {
     app.innerHTML = CONCEPT.home();
     document.title = CONCEPT.title;

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giriş reddedildi · Paralel Hatlar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2A0C12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/og-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,600&family=JetBrains+Mono:wght@400;600&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;color:#F3ECDD;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Archivo,system-ui,sans-serif;
+  background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(255,196,128,.16),rgba(255,196,128,0) 70%),radial-gradient(ellipse 120% 90% at 50% 45%,rgba(8,2,3,0) 45%,rgba(8,2,3,.75)),linear-gradient(rgba(14,5,3,.7),rgba(14,5,3,.7)),url(/doku/masa-ahsap-dikey.webp) center/cover no-repeat fixed,#2A170E;
+  display:flex;justify-content:center}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #C9A45C;outline-offset:3px}
+.wrap{width:100%;max-width:440px;padding:18px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:'Cinzel',serif;font-weight:600;font-size:13px;letter-spacing:.22em;color:#E3CC96;padding-bottom:12px;border-bottom:1px solid rgba(201,164,92,.25)}
+.top b{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11px;letter-spacing:.12em;color:#8C2A3A;background:#F1DDA4;padding:3px 7px;border-radius:3px}
+
+.page{position:relative;background:#EFE9DA;background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.55),transparent 60%),repeating-linear-gradient(0deg,rgba(78,21,33,.035) 0 1px,transparent 1px 7px);
+  color:#2B1B1E;border-radius:4px;padding:22px 20px 26px;box-shadow:0 0 0 6px #1E0A0D,0 24px 60px rgba(0,0,0,.6);overflow:hidden;
+  opacity:0;transform:translateY(10px);animation:in .5s .05s ease-out forwards}
+.kick{display:flex;gap:10px;font-size:10px;letter-spacing:.18em;color:#8C2A3A;font-weight:600;padding-bottom:10px;border-bottom:1px solid #D8CBB4}
+.kick span{color:#B9A88E}
+.slot{margin-top:18px;border:1px solid #D8CBB4;padding:14px 14px 0;min-height:250px;position:relative}
+.code{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8C7B6E;overflow-wrap:anywhere}
+.name{margin:4px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.15}
+.serial{position:absolute;right:-2px;top:50%;writing-mode:vertical-rl;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.2em;color:rgba(140,123,110,.35)}
+
+/* damga */
+.stamp{display:block;width:min(270px,82%);margin:18px auto 22px;transform:rotate(-9deg) scale(1.6);opacity:0;color:#B3263A;
+  animation:thud .42s .55s cubic-bezier(.2,1.6,.4,1) forwards;filter:url(#ink)}
+.stamp svg{display:block;width:100%;height:auto}
+.msg{margin:20px 0 0;font-size:15px;line-height:1.5;color:#3E2A2D}
+.msg small{display:block;margin-top:6px;font-size:12px;color:#8C7B6E}
+
+.cta{display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border-radius:999px;font-family:'Cinzel',serif;font-weight:700;font-size:14px;letter-spacing:.18em;color:#2B1B1E;
+  background:linear-gradient(180deg,#F1DDA4,#C9A45C 55%,#A8823F);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px rgba(0,0,0,.35)}
+.cta:active{transform:translateY(1px)}
+.hint{text-align:center;font-size:11px;letter-spacing:.14em;color:#B9A88E;text-transform:uppercase;line-height:1.6}
+.foot{margin-top:auto;font-size:11px;line-height:1.55;color:#8C7B6E;text-align:center}
+
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes thud{0%{opacity:0;transform:rotate(-9deg) scale(1.6)}60%{opacity:.95}100%{opacity:.9;transform:rotate(-9deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.page,.stamp{animation:none;opacity:1;transform:rotate(-9deg)}.page{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.55"/><feComposite in="SourceGraphic" operator="in"/></filter>
+</svg>
+<main class="wrap">
+  <header class="top"><a href="/">PARALEL HATLAR</a><b>404</b></header>
+
+  <section class="page" aria-labelledby="t">
+    <div class="kick" id="kick">VİZELER <span>VISAS</span></div>
+    <div class="slot">
+      <div class="code" id="code">PH-347-???</div>
+      <h1 class="name" id="t">Bilinmeyen hat</h1>
+      <span class="serial" aria-hidden="true">PH404</span>
+      <div class="stamp" role="img" id="stamp" aria-label="Giriş reddedildi">
+        <svg viewBox="0 0 280 150" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="4" y="4" width="272" height="142" rx="8" stroke-width="5"/>
+          <rect x="13" y="13" width="254" height="124" rx="4" stroke-width="1.6"/>
+          <g fill="currentColor" stroke="none" text-anchor="middle">
+            <text x="140" y="42" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="3" id="s1">SINIR KAPISI · BORDER</text>
+            <text x="140" y="84" font-family="Cinzel,serif" font-weight="800" font-size="31" letter-spacing="1.5" id="s2">REDDEDİLDİ</text>
+            <text x="140" y="106" font-family="Cinzel,serif" font-weight="600" font-size="13" letter-spacing="5" id="s3">ENTRY DENIED</text>
+            <text x="140" y="128" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="2.5" id="s4">KOD 404 · —</text>
+          </g>
+          <line x1="40" y1="54" x2="240" y2="54" stroke-width="1.6"/>
+        </svg>
+      </div>
+    </div>
+    <p class="msg" id="msg">Bu adres hiçbir hatta bağlı değil. Bağlantı eksik yazılmış ya da hat haritadan kaldırılmış olabilir.<small id="msg2">QR kodu yeniden okutmayı dene.</small></p>
+  </section>
+
+  <a class="cta" href="/" id="cta">← PASAPORTUNA DÖN</a>
+  <p class="hint" id="hint">Pasaportundaki damgalar yerinde duruyor</p>
+
+  <footer class="foot">İstanbul Medeniyet Üniversitesi · Görsel İletişim Tasarımı<br>Yazı ve Tipografi Dersi Öğrencileri · 2026–2027</footer>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  // Ana sayfa, tanımsız bir ph-347 koduyla gelirse ?hat=<kod> ile buraya yönlendirir.
+  const hat = (q.get('hat') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  const pathCode = (location.pathname.match(/\/(ph-347-[a-z0-9-]+)/i) || [])[1];
+  const code = hat || (pathCode || '').toLowerCase();
+  let lang = 'tr';
+  try { lang = localStorage.getItem('ph-lang') === 'en' ? 'en' : 'tr'; } catch (e) {}
+  const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+  const today = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+
+  const T = {
+    tr: {
+      title: 'Giriş reddedildi · Paralel Hatlar',
+      unknown: 'Bilinmeyen hat', closed: 'Hat henüz açılmadı',
+      s1: 'SINIR KAPISI · BORDER', s2: 'REDDEDİLDİ', s2b: 'BEKLEMEDE', s3: 'ENTRY DENIED', s3b: 'NOT YET OPEN',
+      msg: 'Bu adres hiçbir hatta bağlı değil. Bağlantı eksik yazılmış ya da hat haritadan kaldırılmış olabilir.',
+      msg2: 'QR kodu yeniden okutmayı dene.',
+      msgC: 'Bu hattın sayfası henüz yayında değil. Sergi açıldığında aynı QR seni doğrudan hatta götürecek.',
+      msg2C: 'Biraz sonra tekrar okutabilirsin.',
+      cta: '← PASAPORTUNA DÖN', hint: 'Pasaportundaki damgalar yerinde duruyor', aria: 'Giriş reddedildi'
+    },
+    en: {
+      title: 'Entry denied · Paralel Hatlar',
+      unknown: 'Unknown line', closed: 'Line not open yet',
+      s1: 'BORDER · SINIR KAPISI', s2: 'DENIED', s2b: 'ON HOLD', s3: 'GİRİŞ REDDEDİLDİ', s3b: 'HENÜZ AÇILMADI',
+      msg: 'This address isn’t linked to any line. The link may be mistyped, or the line may have been removed from the map.',
+      msg2: 'Try scanning the QR code again.',
+      msgC: 'This line’s page isn’t live yet. Once the exhibition opens, the same QR will take you straight to it.',
+      msg2C: 'Try scanning again a little later.',
+      cta: '← BACK TO PASSPORT', hint: 'The stamps in your passport are safe', aria: 'Entry denied'
+    }
+  }[lang];
+
+  const closed = !!code; // ph-347 biçiminde ama listede olmayan kod → "henüz açılmadı"
+  document.documentElement.lang = lang;
+  document.title = T.title;
+  $('code').textContent = code ? code.toUpperCase().replace(/^PH-347-/, 'PH-347-') : 'PH-347-???';
+  $('t').textContent = closed ? T.closed : T.unknown;
+  $('s1').textContent = T.s1;
+  $('s2').textContent = closed ? T.s2b : T.s2;
+  $('s3').textContent = closed ? T.s3b : T.s3;
+  $('s4').textContent = `${closed ? 'HOLD' : 'KOD 404'} · ${today}`;
+  $('stamp').setAttribute('aria-label', T.aria);
+  $('msg').firstChild.textContent = closed ? T.msgC : T.msg;
+  $('msg2').textContent = closed ? T.msg2C : T.msg2;
+  $('cta').textContent = T.cta;
+  $('hint').textContent = T.hint;
+  if (lang === 'en') $('kick').innerHTML = 'VISAS <span>VİZELER</span>';
+})();
+</script>
+</body>
+</html>
