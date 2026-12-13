@@ -228,6 +228,8 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
   background:#16060A;perspective:1500px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
   box-shadow:0 0 0 1px #3E1019;transition:transform 1.05s cubic-bezier(.6,0,.25,1),background-color .5s,box-shadow .5s}
 .book.closed{background-color:transparent;box-shadow:none}
+.book.closing{background-color:transparent;box-shadow:none}
+.book.closing .sheet.l,.book.closing .spine,.book.closing .cast.l{visibility:hidden}
 .sheet{flex:1;min-width:0;transition:opacity .7s .15s}
 .sheet.l .pg{border-right:1px solid #D8CBB4}
 .spine{position:absolute;left:50%;top:6px;bottom:6px;width:56px;transform:translateX(-50%);pointer-events:none;z-index:2;
@@ -382,7 +384,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
   .pp-stage{padding:28px 48px 8px}
   .book-wrap{--bw:min(100%, 1040px, calc((100svh - 300px) * .704 * 2 + 12px));--cw:calc(var(--bw) / 2)}
   .book{perspective:2600px}
-  .book.closed{transform:translateX(-25%)}
+  .book.closed,.book.closing{transform:translateX(-25%)}
   .book.closed .sheet.l,.book.closed .spine{opacity:0;transition:none}
   .leaf{left:50%}
   .pp-note{font-size:18px}
@@ -1101,18 +1103,21 @@ function ppShowCover(book) {
 }
 
 function ppCloseCover(book) {
-  const finish = () => { try { sessionStorage.removeItem('ph-pp-open'); } catch (e) {} render(true); };
-  if (PP.busy) return;
-  if (reduceMotion() || !book) { finish(); return; }
+  const finish = () => { try { sessionStorage.removeItem('ph-pp-open'); } catch (e) {} };
+  if (PP.busy || !book) return;
+  if (reduceMotion()) { finish(); render(true); return; }
   PP.busy = true;
   const pages = ppPages(), D = ppDesk();
   ppSess('ph-pp-page', '0'); ppDraw();
-  book.classList.add('turning');
   const leaf = ppLeaf(book, ppCoverHTML(), D ? pages[0] : PP_ENDPAPER); leaf.classList.add('cover');
   ppAngle(book, leaf, -180, D);
+  book.classList.add('turning', 'closing');
+  document.querySelector('.book-wrap').classList.add('is-closed');
   ppAnim(book, leaf, -180, 0, D ? 1250 : 1050, ease.io, D, () => {
-    book.classList.add('closed'); document.querySelector('.book-wrap').classList.add('is-closed');
-    setTimeout(() => { PP.busy = false; finish(); }, D ? 520 : 380);
+    finish();
+    book.classList.add('closed'); book.classList.remove('closing', 'turning');
+    PP.busy = false;
+    ppShowCover(book);
   });
 }
 
