@@ -119,8 +119,11 @@ button{font:inherit;color:inherit}
 .tw-pic .face{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;transition:transform .6s cubic-bezier(.2,.7,.2,1);backface-visibility:hidden;font-family:var(--t-mono),monospace;font-size:10px;color:var(--t-mu)}
 .tw-pic .face img{width:100%;height:100%;object-fit:contain}
 .tw-pic .back{transform:rotateY(180deg)}
-.tw-obj.flipped .tw-pic .front{transform:rotateY(-180deg)}
-.tw-obj.flipped .tw-pic .back{transform:rotateY(0)}
+.tw-obj.flipped .tw-pic:not(.nofl) .front{transform:rotateY(-180deg)}
+.tw-obj.flipped .tw-pic:not(.nofl) .back{transform:rotateY(0)}
+.tw-fcw{display:block;height:100%}
+.tw-fc .face img{object-fit:contain}
+.tw-ptabs .tw-flipb{flex-basis:100%}
 .tw-pic.empty{cursor:default}
 .tw-obj.wide{grid-column:1/-1}
 .tw-obj.wide .tw-pic{aspect-ratio:4/3}
@@ -204,7 +207,7 @@ button{font:inherit;color:inherit}
 .tw-pnote{margin-left:auto;font:500 9px var(--sf);letter-spacing:.12em;opacity:.5}
 .tw-obj{min-width:0}
 .tw-pages{width:100%;max-width:100%}
-.tw-ptabs{flex-wrap:nowrap}
+.tw-ptabs{flex-wrap:wrap;row-gap:6px}
 .tw-ptabs button{white-space:nowrap;padding:0 8px;font-size:9px;letter-spacing:.1em}
 .tw-pnote{display:none}
 .tw-obj.wide .tw-pnote{display:inline}
@@ -480,7 +483,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .in-mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:52px;text-align:center;transition:opacity .3s}
 .in-title{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(26px,8.4vw,64px);letter-spacing:.14em;color:#E9CB7E;opacity:0;animation:inFade .2s .6s forwards;white-space:pre;min-height:1.2em}
 .in-cap{font-size:10.5px;letter-spacing:.3em;color:#8E6B3A;opacity:0;animation:inFlick .9s .45s forwards}
-.in-cap2{animation-delay:1s;transition:color .2s}
+.in-cap2{animation-delay:1.1s;transition:color .2s}
 .intro.ok .in-cap2{color:#E9CB7E}
 .intro.ok .in-line{box-shadow:0 0 16px rgba(233,203,126,.9);background:#E9CB7E}
 @keyframes inFade{to{opacity:1}}
@@ -596,20 +599,23 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 
 /* ===== damga varışı: masa, gölge, mürekkep ===== */
 .a-pasaport{background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(255,196,128,.16),rgba(255,196,128,0) 70%),radial-gradient(ellipse 120% 90% at 50% 45%,rgba(8,2,3,0) 45%,rgba(8,2,3,.75)),linear-gradient(rgba(14,5,3,.7),rgba(14,5,3,.7)),var(--ahsap) center/cover no-repeat,#2A170E}
-.a-pasaport .apg{position:relative;isolation:isolate;background-color:#F3ECDD;transform:rotate(-1.2deg);box-shadow:0 30px 60px rgba(6,1,2,.65),0 6px 14px rgba(6,1,2,.4);animation:impact .3s ease-out .58s both}
+.a-pasaport .apg{position:relative;isolation:isolate;background-color:#F3ECDD;transform:rotate(-1.2deg);box-shadow:0 30px 60px rgba(6,1,2,.65),0 6px 14px rgba(6,1,2,.4);animation:pgIn .45s cubic-bezier(.2,.8,.2,1) both,impact .34s ease-out 1.12s both}
+@keyframes pgIn{from{opacity:0;transform:rotate(-1.2deg) translateY(24px) scale(.97)}to{opacity:1;transform:rotate(-1.2deg)}}
 .a-pasaport .apg::before{content:"";position:absolute;inset:0;background:var(--guil) 0 0/180px 26px repeat;opacity:.8;z-index:-1}
 .a-pasaport .apg::after{content:"";position:absolute;inset:0;background:var(--kagit) 0 0/256px;mix-blend-mode:multiply;opacity:.6;z-index:-1}
 @keyframes impact{0%{transform:rotate(-1.2deg) scale(1)}35%{transform:rotate(-1.2deg) scale(.985) translateY(2px)}100%{transform:rotate(-1.2deg) scale(1)}}
 .a-pasaport .slot{position:relative;border-color:transparent}
-.a-pasaport .ashadow{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(20,6,8,.45),rgba(20,6,8,0));transform:translate(-50%,-50%) scale(1.7);opacity:0;animation:ashadow .62s ease-in .05s both}
-@keyframes ashadow{0%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}60%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
-.a-pasaport .ink.drop{position:relative;z-index:2;animation:drop2 .46s cubic-bezier(.55,0,.75,.2) .16s both}
-@keyframes drop2{0%{opacity:0;transform:scale(2.2) rotate(calc(var(--r) - 10deg));filter:blur(4px)}80%{opacity:1;transform:scale(1.02) rotate(var(--r));filter:blur(.4px)}100%{opacity:1;transform:scale(1) rotate(var(--r));filter:none}}
-.a-pasaport .bleed{position:absolute;width:66%;max-width:300px;transform:rotate(var(--r)) scale(1.012);filter:blur(1.4px);opacity:0;mix-blend-mode:multiply;animation:bleed 1s ease-out .62s both;pointer-events:none}
+.a-pasaport .ashadow{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(20,6,8,.45),rgba(20,6,8,0));transform:translate(-50%,-50%) scale(1.7);opacity:0;animation:ashadow .85s ease-in .32s both}
+@keyframes ashadow{0%{opacity:0;transform:translate(-50%,-50%) scale(2)}45%{opacity:.5;transform:translate(-50%,-50%) scale(1.55)}94%{opacity:.95;transform:translate(-50%,-50%) scale(.92)}100%{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
+.a-pasaport .ink.drop{position:relative;z-index:2;animation:drop2 .8s linear .35s both}
+@keyframes drop2{0%{opacity:0;transform:scale(2.3) rotate(calc(var(--r) - 14deg));filter:blur(6px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}45%{opacity:.35;transform:scale(1.75) rotate(calc(var(--r) - 5deg));filter:blur(4px);animation-timing-function:cubic-bezier(.7,0,.9,.4)}88%{opacity:1;transform:scale(.97) rotate(var(--r));filter:none;animation-timing-function:ease-out}100%{opacity:1;transform:scale(1) rotate(var(--r));filter:none}}
+.a-pasaport .bleed{position:absolute;width:66%;max-width:300px;transform:rotate(var(--r)) scale(1.012);filter:blur(1.4px);opacity:0;mix-blend-mode:multiply;animation:bleed 1.2s ease-out 1.1s both;pointer-events:none}
 @keyframes bleed{to{opacity:.32}}
-.a-pasaport .splat{position:absolute;width:76%;max-width:340px;opacity:0;transform:scale(.7);animation:splat .35s ease-out .6s both}
+.a-pasaport .splat{position:absolute;width:76%;max-width:340px;opacity:0;transform:scale(.7);animation:splat .4s ease-out 1.08s both}
 @keyframes splat{to{opacity:.75;transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.a-pasaport .apg,.a-pasaport .ashadow,.a-pasaport .bleed,.a-pasaport .splat{animation:none}}
+.a-pasaport .apg>.k:last-child{animation:kIn .5s ease 1.4s both}
+@keyframes kIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.a-pasaport .apg>.k:last-child,.a-pasaport .apg,.a-pasaport .ashadow,.a-pasaport .bleed,.a-pasaport .splat{animation:none}}
 /* sayfa çevirme: kâğıt üstünde kayan ışık */
 .face .gl{position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;z-index:9;opacity:0;will-change:transform,opacity;
   background:linear-gradient(90deg,rgba(255,250,235,0) 28%,rgba(255,250,235,.32) 50%,rgba(255,250,235,0) 72%)}
@@ -808,14 +814,14 @@ function ppIntro() {
   const t = el.querySelector('#intitle'), final = 'PARALEL HATLAR', glyph = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789<>/·';
   let raf, t0;
   const scramble = (now) => {
-    if (!t0) t0 = now; const k = Math.min(1, (now - t0) / 1000);
+    if (!t0) t0 = now; const k = Math.min(1, (now - t0) / 1300);
     t.textContent = final.split('').map((ch, i) => ch === ' ' ? ' ' : (k * final.length * 1.15 > i + 1 ? ch : glyph[(Math.random() * glyph.length) | 0])).join('');
     if (k < 1) raf = requestAnimationFrame(scramble);
   };
-  const start = setTimeout(() => { raf = requestAnimationFrame(scramble); }, 650);
-  const cap2 = setTimeout(() => { const c = el.querySelector('.in-cap2'); if (c) c.textContent = tt('GEÇİŞ ONAYLANDI', 'ACCESS GRANTED'); el.classList.add('ok'); }, 1750);
+  const start = setTimeout(() => { raf = requestAnimationFrame(scramble); }, 700);
+  const cap2 = setTimeout(() => { const c = el.querySelector('.in-cap2'); if (c) c.textContent = tt('GEÇİŞ ONAYLANDI', 'ACCESS GRANTED'); el.classList.add('ok'); }, 2500);
   const finish = () => { clearTimeout(start); clearTimeout(cap2); clearTimeout(done); cancelAnimationFrame(raf); t.textContent = final; el.classList.add('open'); document.documentElement.classList.remove('intro-on'); setTimeout(() => el.remove(), 750); };
-  const done = setTimeout(finish, 2250);
+  const done = setTimeout(finish, 3900);
   el.querySelector('.in-skip').addEventListener('click', finish);
   el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.in-half,.in-mid')) finish(); });
 }
@@ -1092,6 +1098,22 @@ function ppShowCover(book) {
   leaf.addEventListener('click', go);
   const tk = document.querySelector('.ticket'); if (tk) tk.addEventListener('click', go);
   leaf.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+}
+
+function ppCloseCover(book) {
+  const finish = () => { try { sessionStorage.removeItem('ph-pp-open'); } catch (e) {} render(true); };
+  if (PP.busy) return;
+  if (reduceMotion() || !book) { finish(); return; }
+  PP.busy = true;
+  const pages = ppPages(), D = ppDesk();
+  ppSess('ph-pp-page', '0'); ppDraw();
+  book.classList.add('turning');
+  const leaf = ppLeaf(book, ppCoverHTML(), D ? pages[0] : PP_ENDPAPER); leaf.classList.add('cover');
+  ppAngle(book, leaf, -180, D);
+  ppAnim(book, leaf, -180, 0, D ? 1250 : 1050, ease.io, D, () => {
+    book.classList.add('closed'); document.querySelector('.book-wrap').classList.add('is-closed');
+    setTimeout(() => { PP.busy = false; finish(); }, D ? 520 : 380);
+  });
 }
 
 /* ---------- biniş kartı: tam ekrana gelir, yırtılır, yolculuk başlar ---------- */
@@ -1455,7 +1477,7 @@ const CONCEPT = {
     document.getElementById('prev').addEventListener('click', () => ppGo(-1));
     document.getElementById('next').addEventListener('click', () => ppGo(1));
     document.getElementById('pgsel').addEventListener('change', (e) => { if (PP.busy) return; ppSess('ph-pp-page', e.target.value); ppDraw(); });
-    document.getElementById('close').addEventListener('click', () => { try { sessionStorage.removeItem('ph-pp-open'); } catch (e) {} render(true); });
+    document.getElementById('close').addEventListener('click', () => ppCloseCover(book));
     if (!this._keys) {
       this._keys = true;
       document.addEventListener('keydown', (e) => { if (!document.getElementById('book')) return; if (e.key === 'ArrowRight') ppGo(1); if (e.key === 'ArrowLeft') ppGo(-1); });
@@ -1475,7 +1497,7 @@ const CONCEPT = {
     return `<div class="tw-frame p-frame"><a href="#/">◂ ${tt('PASAPORT', 'PASSPORT')} ${n} / ${PROJECTS.length}</a><span class="pf-r"><span class="pf-st">${d ? tt('DAMGALANDI ', 'STAMPED ') + d : tt('DAMGA İÇİN QR’I OKUT', 'SCAN THE QR FOR A STAMP')}</span>${ppLangSwitch()}</span></div>${mark}`;
   },
   out() { return `<div class="tw-out p-out"><a href="#/">← ${tt('Pasaportuna dön, damganı gör', 'Back to your passport, see your stamp')}</a><p class="inst inst-row">${INST_LINE()}<i class="is-sep"></i>${tt('Küratör', 'Curator')}: ${esc(EX('curator'))}</p></div>`; },
-  arrivalClass: 'a-pasaport', arrivalOut: '1.45s',
+  arrivalClass: 'a-pasaport', arrivalOut: '3s',
   arrival(p, i) {
     if (CONCEPT._fresh === null) return '';
     const s = ppState(), n = Object.keys(s.stamps).length;
@@ -1589,7 +1611,7 @@ const PROJECTS = [
         { jp: 'ネクサス-X', ro: 'nekusasu-ekkusu', m: ['Nexus-X — ürünün adı, Japonca yazılışı', 'Nexus-X — the product name in Japanese script'] },
         { jp: '合成', ro: 'gōsei', m: ['Sentetik, yapay olarak üretilmiş', 'Synthetic, artificially made'] },
         { jp: '管理物質 — 許可なく使用禁止', ro: 'kanri busshitsu — kyoka naku shiyō kinshi', m: ['Kontrollü madde — izinsiz kullanılması yasaktır', 'Controlled substance — use without permission is prohibited'] }
-      ], color: '#BF529F', wide: true, line: 'İyileştirmez; standart ayarlara döndürür.', link: 'https://www.voidbysaid.studio/3d/nexus-x/', linkLabel: '3D İNCELE' },
+      ], color: '#BF529F', line: 'İyileştirmez; standart ayarlara döndürür.', link: 'https://www.voidbysaid.studio/3d/nexus-x/', linkLabel: '3D İNCELE' },
       { label: 'Transit Geçiş Belgesi', sub: 'Seyahat bileti 80 × 150 mm çift yüz', image: HMZ + 'mockup-bilet.webp', flat: [{ src: HMZ + 'bilet-on.webp', label: 'Ön yüz' }, { src: HMZ + 'bilet-arka.webp', label: 'Arka yüz' }], ja: [
         { jp: '軌道運行システム', ro: 'kidō unkō shisutemu', m: ['Yörünge hattı işletim sistemi', 'Orbital line operating system'] },
         { jp: '制限区域', ro: 'seigen kuiki', m: ['Kısıtlı bölge', 'Restricted area'] },
@@ -1678,14 +1700,18 @@ function stationPage(p, i) {
   const story = (Array.isArray(p.story) ? p.story : [p.story]).map((t) => `<p>${esc(t)}</p>`).join('');
   const fonts = (p.fontList || []).map((f) => `<div class="tw-font"><div class="smp" style="${esc(f.style || faceCSS(p.face))}">${esc(f.sample)}</div>
       <div class="meta"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div></div>`).join('');
+  const sided = (o) => o.sides || (o.flat && o.flat.length === 2 && /^(ön|front)/i.test(o.flat[0].label || '') && /^(arka|back)/i.test(o.flat[1].label || ''));
   const objPages = (o) => {
     const one = (src, lab) => `<button type="button" class="tw-flat-i" data-zoom="${esc(src)}" aria-label="${esc(o.label)} ${esc(lab)} ${tt('— büyüt', '— enlarge')}"><img src="${esc(src)}" alt="${esc(o.label)} ${esc(lab)}" loading="lazy"><small>${esc(lab)}</small></button>`;
-    const mock = o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('mockup görselini büyüt', '— enlarge mockup')}"><span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)} mockup" loading="lazy"></span></button>`
+    const mock = o.image ? `<button type="button" class="tw-pic nofl" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('mockup görselini büyüt', '— enlarge mockup')}"><span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)} mockup" loading="lazy"></span></button>`
       : `<div class="tw-pic empty"><span class="face">${tt('[Mockup]', '[Mockup]')}</span></div>`;
-    const flat = o.flat.length ? `<div class="tw-flat n${Math.min(o.flat.length, 3)}">${o.flat.map((f) => one(f.src, f.label)).join('')}</div>`
+    const flat = sided(o) ? `<div class="tw-flat tw-fcw"><button type="button" class="tw-pic tw-fc" data-zoom="${esc(o.flat[0].src)}" aria-label="${esc(o.label)} ${tt('— büyüt', '— enlarge')}">
+        <span class="face front"><img src="${esc(o.flat[0].src)}" alt="${esc(o.label)}, ${esc(o.flat[0].label)}" loading="lazy"></span>
+        <span class="face back"><img src="${esc(o.flat[1].src)}" alt="${esc(o.label)}, ${esc(o.flat[1].label)}" loading="lazy"></span></button></div>`
+      : o.flat.length ? `<div class="tw-flat n${Math.min(o.flat.length, 3)}">${o.flat.map((f) => one(f.src, f.label)).join('')}</div>`
       : `<div class="tw-flat none"><span>${tt('BASKI DOSYASI BEKLENİYOR', 'PRINT FILE PENDING')}</span></div>`;
     return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Mockup ve düz baskı dosyası', 'Mockup and flat print file')}"><div class="pgx">${mock}</div><div class="pgx">${flat}</div></div>
-      <div class="tw-ptabs" role="group"><button type="button" data-pg="0" aria-pressed="true">MOCKUP</button><button type="button" data-pg="1" aria-pressed="false">${tt('DÜZ DOSYA', 'FLAT FILE')}</button></div>`;
+      <div class="tw-ptabs" role="group"><button type="button" data-pg="0" aria-pressed="true">MOCKUP</button><button type="button" data-pg="1" aria-pressed="false">${tt('DÜZ DOSYA', 'FLAT FILE')}</button>${sided(o) ? `<button type="button" class="tw-flipb" data-flip aria-pressed="false">${tt('ARKA YÜZ', 'BACK')} ⟲</button>` : ''}</div>`;
   };
   const termCard = p.intro ? `<div class="tw-obj tw-term">
       <div class="bar"></div><div class="nm"><span>${esc(p.intro.kicker)}</span></div>
@@ -1753,7 +1779,7 @@ function arrival(p, i) {
   const html = CONCEPT.arrival(p, i, T); if (!html) return;
   el.innerHTML = html;
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2200);
+  setTimeout(() => el.remove(), (parseFloat(CONCEPT.arrivalOut) || 1.2) * 1000 + 600);
 }
 
 /* ---------- etkileşim: çevirme, büyütme, ses ---------- */
@@ -1768,6 +1794,7 @@ document.addEventListener('click', (e) => {
   const flip = e.target.closest('[data-flip]');
   if (flip) {
     const card = flip.closest('.tw-obj'); const on = card.classList.toggle('flipped');
+    const fbox = card.querySelector('[data-pages]'); if (fbox && card.querySelector('.tw-fc')) fbox.scrollTo({ left: fbox.clientWidth, behavior: reduceMotion() ? 'auto' : 'smooth' });
     flip.setAttribute('aria-pressed', String(on)); flip.textContent = on ? tt('ÖN YÜZ ⟲', 'FRONT ⟲') : tt('ARKA YÜZ ⟲', 'BACK ⟲');
     return;
   }
@@ -1775,7 +1802,7 @@ document.addEventListener('click', (e) => {
   if (play) { const a = play.parentElement.querySelector('audio'); if (a) { if (a.paused) { a.play(); play.textContent = '❚❚'; } else { a.pause(); play.textContent = '▶'; } } return; }
   const pic = e.target.closest('[data-zoom]');
   if (pic) {
-    const card = pic.closest('.tw-obj'); const back = card && card.classList.contains('flipped') && card.querySelector('.back img');
+    const card = pic.closest('.tw-obj'); const back = card && !pic.classList.contains('nofl') && card.classList.contains('flipped') && card.querySelector('.back img');
     const src = back ? back.getAttribute('src') : pic.dataset.zoom;
     const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Büyütülmüş görsel');
     lb.innerHTML = `<img src="${esc(src)}" alt=""><button type="button">KAPAT ✕</button>`;
