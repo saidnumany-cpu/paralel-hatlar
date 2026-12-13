@@ -228,8 +228,12 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
   background:#16060A;perspective:1500px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
   box-shadow:0 0 0 1px #3E1019;transition:transform 1.05s cubic-bezier(.6,0,.25,1),background-color .5s,box-shadow .5s}
 .book.closed{background-color:transparent;box-shadow:none}
-.book.closing{background-color:transparent;box-shadow:none}
+.book.closing{background-color:transparent;box-shadow:none;transition:none}
 .book.closing .sheet.l,.book.closing .spine,.book.closing .cast.l{visibility:hidden}
+.book.closing .sheet{transition:none}
+.cfr{position:absolute;top:0;bottom:0;left:0;right:0;z-index:-1;pointer-events:none;background:#16060A;border-radius:5px;box-shadow:0 0 0 1px #3E1019,0 26px 46px rgba(6,1,2,.62),0 6px 12px rgba(6,1,2,.4)}
+.cfr.l{right:50%;border-radius:5px 0 0 5px;clip-path:inset(-80px 0 -80px -80px)}
+.cfr.r.l{display:none}
 .sheet{flex:1;min-width:0;transition:opacity .7s .15s}
 .sheet.l .pg{border-right:1px solid #D8CBB4}
 .spine{position:absolute;left:50%;top:6px;bottom:6px;width:56px;transform:translateX(-50%);pointer-events:none;z-index:2;
@@ -384,7 +388,9 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
   .pp-stage{padding:28px 48px 8px}
   .book-wrap{--bw:min(100%, 1040px, calc((100svh - 300px) * .704 * 2 + 12px));--cw:calc(var(--bw) / 2)}
   .book{perspective:2600px}
-  .book.closed,.book.closing{transform:translateX(-25%)}
+  .book.closed{transform:translateX(-25%)}
+  .cfr.r{left:50%;border-radius:0 5px 5px 0;clip-path:inset(-80px -80px -80px 0)}
+  .cast.r{left:50%}
   .book.closed .sheet.l,.book.closed .spine{opacity:0;transition:none}
   .leaf{left:50%}
   .pp-note{font-size:18px}
@@ -1103,22 +1109,51 @@ function ppShowCover(book) {
 }
 
 function ppCloseCover(book) {
+  const wrap = document.querySelector('.book-wrap');
   const finish = () => { try { sessionStorage.removeItem('ph-pp-open'); } catch (e) {} };
-  if (PP.busy || !book) return;
+  if (PP.busy || !book || !wrap) return;
   if (reduceMotion()) { finish(); render(true); return; }
   PP.busy = true;
   const pages = ppPages(), D = ppDesk();
+  // açık ve kapalı yerleşimin ölçüsü: her şey tek bir ilerleme değerine bağlanır, CSS geçişi kullanılmaz
+  wrap.style.transition = 'none';
+  const h0 = wrap.offsetHeight;
+  wrap.classList.add('is-closed');
+  const h1 = wrap.offsetHeight, pt1 = parseFloat(getComputedStyle(wrap).paddingTop) || 0;
+  wrap.classList.remove('is-closed'); void wrap.offsetHeight;
+  const fades = wrap.querySelectorAll('.pp-nav,.pp-sub');
   ppSess('ph-pp-page', '0'); ppDraw();
+  book.classList.add('closing');
+  const frL = document.createElement('i'), frR = document.createElement('i');
+  frL.className = 'cfr l'; frR.className = 'cfr r'; frL.setAttribute('aria-hidden', 'true'); frR.setAttribute('aria-hidden', 'true');
+  book.prepend(frR); if (D) book.prepend(frL);
   const leaf = ppLeaf(book, ppCoverHTML(), D ? pages[0] : PP_ENDPAPER); leaf.classList.add('cover');
-  ppAngle(book, leaf, -180, D);
-  book.classList.add('turning', 'closing');
-  document.querySelector('.book-wrap').classList.add('is-closed');
-  ppAnim(book, leaf, -180, 0, D ? 1250 : 1050, ease.io, D, () => {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const under = book.querySelector(D ? '.sheet.r' : '.sheet.one');
+  const frame = (e) => {
+    // telefonda kapak sayfanın dışından değil, yandan süzülerek gelir
+    ppAngle(book, leaf, D ? -180 + 180 * e : -125 * (1 - e), D);
+    if (!D) leaf.style.opacity = cl(e / .14).toFixed(3);
+    if (D) { book.style.transform = `translateX(${(-25 * e).toFixed(3)}%)`; frL.style.opacity = (1 - cl(e / .35)).toFixed(3); }
+    if (under) under.style.opacity = (1 - cl((e - .72) / .2)).toFixed(3);
+    frR.style.opacity = (1 - cl((e - .72) / .28)).toFixed(3);
+    wrap.style.height = `${(h0 + (h1 - h0) * e).toFixed(2)}px`;
+    wrap.style.paddingTop = `${(pt1 * e).toFixed(2)}px`;
+    fades.forEach((el) => { el.style.opacity = (1 - cl(e / .3)).toFixed(3); });
+  };
+  frame(0);
+  const ms = D ? 1300 : 1100, t0 = performance.now();
+  const step = (now) => {
+    const k = cl((now - t0) / ms); frame(ease.io(k));
+    if (k < 1) { requestAnimationFrame(step); return; }
     finish();
-    book.classList.add('closed'); book.classList.remove('closing', 'turning');
-    PP.busy = false;
+    book.classList.add('closed'); wrap.classList.add('is-closed');
+    wrap.style.height = ''; wrap.style.paddingTop = ''; book.style.transform = '';
+    fades.forEach((el) => { el.style.opacity = ''; });
     ppShowCover(book);
-  });
+    requestAnimationFrame(() => { book.classList.remove('closing'); wrap.style.transition = ''; PP.busy = false; });
+  };
+  requestAnimationFrame(step);
 }
 
 /* ---------- biniş kartı: tam ekrana gelir, yırtılır, yolculuk başlar ---------- */
