@@ -1003,7 +1003,7 @@ function ppNav(idx, total, D) {
   const shown = D ? `${idx + 1}–${Math.min(idx + 2, total)}` : `${idx + 1}`;
   const n = document.getElementById('pgnum'); if (n) n.textContent = `${tt('SAYFA', 'PAGE')} ${shown} / ${total}`;
   const pv = document.getElementById('prev'), nx = document.getElementById('next');
-  if (pv) pv.disabled = idx === 0; if (nx) nx.disabled = idx + (D ? 2 : 1) >= total;
+  if (pv) { pv.disabled = false; pv.classList.toggle('to-cover', idx === 0); pv.setAttribute('aria-label', idx === 0 ? tt('Kapağı kapat', 'Close cover') : tt('Önceki sayfa', 'Previous page')); } if (nx) nx.disabled = idx + (D ? 2 : 1) >= total;
   const sel = document.getElementById('pgsel');
   if (sel) {
     const P = PROJECTS, lab = (k) => k === 0 ? tt('Kimlik sayfası', 'Identity page') : k === 1 ? tt('Giriş sayfası', 'Entry page') : k === total - 2 ? tt('Tamamlama sayfası', 'Completion page') : k === total - 1 ? tt('Arka kapak', 'Back cover') :
@@ -1474,7 +1474,7 @@ const CONCEPT = {
     if (open) ppDraw(); else ppShowCover(book);
     if (!this._souv) { this._souv = true; document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-souvenir]'); if (b && !PP.dragged) { e.preventDefault(); ppSouvenir(); } }); }
     ppBindDrag(book);
-    document.getElementById('prev').addEventListener('click', () => ppGo(-1));
+    document.getElementById('prev').addEventListener('click', () => { if (ppIdx(ppPages().length, ppDesk()) === 0) ppCloseCover(book); else ppGo(-1); });
     document.getElementById('next').addEventListener('click', () => ppGo(1));
     document.getElementById('pgsel').addEventListener('change', (e) => { if (PP.busy) return; ppSess('ph-pp-page', e.target.value); ppDraw(); });
     document.getElementById('close').addEventListener('click', () => ppCloseCover(book));
