@@ -314,7 +314,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .idsig span{font-size:2.2cqi;letter-spacing:.12em;color:#8C7B6E}
 .idsig i{display:block;height:7.5cqi;border-bottom:1px solid #2B1B1E;width:62%}
 .idsig+.mrz{margin-top:2.4cqi}
-/* rica sayfası */
+/* giriş sayfası */
 .req{margin:1.6cqi 0 0;font-family:var(--sf);font-style:normal;font-size:4.1cqi;line-height:1.6;color:#3E2E2C}
 .sig{display:flex;flex-direction:column;gap:1.2cqi}
 .sig span{font-size:2.4cqi;letter-spacing:.14em;color:#8C7B6E}
@@ -560,7 +560,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .tw.pp-visa .tw-head::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;
   background:linear-gradient(90deg,#F6C7E6,#BFE9FF,#D8FFD0,#FFF0B8,#F6C7E6,#BFE9FF);background-size:200% 100%;background-position:calc(var(--hx,.5) * 100%) 0;opacity:.9;animation:holoBand 7s linear infinite}
 @keyframes holoBand{to{background-position:200% 0}}
-.tw.pp-visa .tw-head::after{content:"VİZE · VISA · PARALEL HATLAR · VİZE · VISA · PARALEL HATLAR · VİZE · VISA · PARALEL HATLAR";position:absolute;left:18px;right:18px;bottom:6px;font:600 7px var(--sf);letter-spacing:.2em;color:color-mix(in srgb,var(--c) 45%,#B9A88E);white-space:nowrap;overflow:hidden}
+.tw.pp-visa .tw-head::after{content:"VİZE VISA PARALEL HATLAR VİZE VISA PARALEL HATLAR VİZE VISA PARALEL HATLAR";position:absolute;left:18px;right:18px;bottom:6px;font:600 7px var(--sf);letter-spacing:.2em;color:color-mix(in srgb,var(--c) 45%,#B9A88E);white-space:nowrap;overflow:hidden}
 .tw.pp-visa>.pp-vmark{position:absolute;z-index:3;right:22px;top:92px;width:30%;max-width:190px;pointer-events:none;transform:rotate(-4deg)}
 .pp-vmark .ink{display:block;width:100%;mix-blend-mode:multiply}
 .pp-vmark .ink svg,.pp-vmark .ghost{width:100%;height:auto;display:block}
@@ -688,7 +688,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .p-frame .lang button[aria-pressed=true]{color:#2A0C12}
 .pp-bar{align-items:center}
 html:lang(en) .tw.pp-visa .tw-hero .ph::after,html:lang(en) .tw.pp-visa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
-html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA · PARALEL HATLAR · VISA · PARALEL HATLAR · VISA · PARALEL HATLAR · VISA · PARALEL HATLAR"}
+html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA PARALEL HATLAR VISA PARALEL HATLAR VISA PARALEL HATLAR"}
 @media (max-width:899px){.pb-x{display:none}.pf-st{display:none}.pp-bar{white-space:nowrap}}
 
 
@@ -702,7 +702,7 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA · PARALEL HATLAR · VIS
 (() => { const m = location.pathname.match(/^\/(ph-347-[a-z0-9-]+)\/?$/i); if (m && !location.hash) history.replaceState(null, '', '/#/' + m[1].toLowerCase() + location.search); })();
 /* =====================================================================
    DAMGA ÜRETİCİ — öğrenci yalnızca şekil ve renk seçer, damgayı sistem çizer.
-   şekiller: daire · altigen · dikdortgen · oval · sekizgen
+   şekiller: daire altigen dikdortgen oval sekizgen
    ink: true → mürekkep dokusu (ekranda), false → düz (baskı / kauçuk damga)
    ===================================================================== */
 const STAMP_SHAPES = ['daire', 'dikdortgen', 'altigen', 'oval', 'sekizgen'];
@@ -725,8 +725,8 @@ function stampSVG(p, o = {}) {
   let body = '';
   const sw = 'fill="none" stroke="' + color + '"';
   if (shape === 'daire') {
-    let ring = ''; const parts = ['PARALEL HATLAR', tt('GİRİŞ · ENTRY', 'ENTRY'), `${tt("VİZE", "VISA")} ${no}`, "GİT 347"];
-    for (let k = 0; ring.length < 52; k++) ring += parts[k % parts.length] + ' · ';
+    let ring = ''; const parts = ['PARALEL HATLAR', tt('GİRİŞ ENTRY', 'ENTRY'), `${tt("VİZE", "VISA")} ${no}`, "GİT 347"];
+    for (let k = 0; ring.length < 52; k++) ring += parts[k % parts.length] + ' ';
     body = `<circle cx="${cx}" cy="${cy}" r="100" ${sw} stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="72" ${sw} stroke-width="2"/>
       <path id="rp-${fid}" d="M ${cx - 86} ${cy} a 86 86 0 1 1 172 0 a 86 86 0 1 1 -172 0" fill="none"/>
       <text font-family="JetBrains Mono, monospace" font-weight="600" font-size="11.5" letter-spacing="2" fill="${color}"><textPath href="#rp-${fid}" startOffset="0" textLength="532" lengthAdjust="spacing">${xmlEsc(ring)}</textPath></text>
@@ -735,18 +735,18 @@ function stampSVG(p, o = {}) {
   } else if (shape === 'altigen') {
     const hex = (r) => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${hex(104)}" ${sw} stroke-width="6"/><polygon points="${hex(90)}" ${sw} stroke-width="2"/>
-      ${small(cy - 52, tt('GİRİŞ · ENTRY', 'ENTRY'))}${small(cy - 34, tt('VİZE ', 'VISA ') + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 52, date)}`;
+      ${small(cy - 52, tt('GİRİŞ ENTRY', 'ENTRY'))}${small(cy - 34, tt('VİZE ', 'VISA ') + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 52, date)}`;
   } else if (shape === 'sekizgen') {
     const oct = (r) => [0, 1, 2, 3, 4, 5, 6, 7].map((k) => { const a = Math.PI / 4 * k + Math.PI / 8; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${oct(104)}" ${sw} stroke-width="6"/><polygon points="${oct(92)}" ${sw} stroke-width="2" stroke-dasharray="6 4"/>
-      ${small(cy - 48, tt('GİRİŞ · ENTRY', 'ENTRY'))}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 50, tt('VİZE ', 'VISA ') + no + ' · ' + date, 9)}`;
+      ${small(cy - 48, tt('GİRİŞ ENTRY', 'ENTRY'))}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 50, tt('VİZE ', 'VISA ') + no + ' ' + date, 9)}`;
   } else if (shape === 'oval') {
     body = `<ellipse cx="${cx}" cy="${cy}" rx="134" ry="84" ${sw} stroke-width="6"/><ellipse cx="${cx}" cy="${cy}" rx="120" ry="70" ${sw} stroke-width="2"/>
-      ${small(cy - 40, tt('GİRİŞ · ENTRY · VİZE ', 'ENTRY · VISA ') + no)}${nameT}${small(cy + 36, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' · ' + date, 10)}`;
+      ${small(cy - 40, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no)}${nameT}${small(cy + 36, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' ' + date, 10)}`;
   } else {
     body = `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" ${sw} stroke-width="6"/><rect x="16" y="16" width="${W - 32}" height="${H - 32}" ${sw} stroke-width="2"/>
       <path d="M16 46 H ${W - 16} M16 ${H - 46} H ${W - 16}" ${sw} stroke-width="2"/>
-      ${small(37, tt('GİRİŞ · ENTRY · VİZE ', 'ENTRY · VISA ') + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' · ' + date, 10)}`;
+      ${small(37, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' ' + date, 10)}`;
   }
   const filt = ink ? `<defs><filter id="${fid}" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${seed}" result="n"/>
@@ -791,7 +791,7 @@ function ppIntro() {
   if (seen || reduceMotion() || /^#\/?ph-/.test(location.hash)) return;
   const el = document.createElement('div'); el.className = 'intro'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="in-half top"><i class="in-line"></i></div><div class="in-half bot"><i class="in-line"></i></div>
-    <div class="in-mid"><span class="in-cap mono">${tt('SINIR KAPISI', 'BORDER GATE')} · GİT 347</span><b class="in-title" id="intitle">PARALEL HATLAR</b><span class="in-cap mono in-cap2">${tt('KİMLİK DOĞRULANIYOR', 'VERIFYING IDENTITY')}</span></div>
+    <div class="in-mid"><span class="in-cap mono">${tt('SINIR KAPISI', 'BORDER GATE')} GİT 347</span><b class="in-title" id="intitle">PARALEL HATLAR</b><span class="in-cap mono in-cap2">${tt('KİMLİK DOĞRULANIYOR', 'VERIFYING IDENTITY')}</span></div>
     <button type="button" class="in-skip mono" aria-label="${tt('Girişi geç', 'Skip intro')}">${tt('GEÇ', 'SKIP')} ›</button>`;
   document.body.appendChild(el); document.documentElement.classList.add('intro-on');
   const t = el.querySelector('#intitle'), final = 'PARALEL HATLAR', glyph = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789<>/·';
@@ -888,19 +888,19 @@ function ppBuildPages() {
   const pg = (inner, k, cls = '') => `<div class="pg ${cls}" data-page="${k}" style="${ppPaperStyle(k, nPages)}">${ppPerf(s.no)}${inner}<span class="pno mono">${k + 1}</span></div>`;
   const [m1, m2] = mrz(s);
   const pages = [];
-  pages.push(pg(`<div class="idhead"><span class="mono">PARALEL HATLAR</span><b>${tt('PASAPORT · PASSPORT', 'PASSPORT')}</b></div>
+  pages.push(pg(`<div class="idhead"><span class="mono">PARALEL HATLAR</span><b>${tt('PASAPORT PASSPORT', 'PASSPORT')}</b></div>
     <div class="idgrid">
-      <div class="photo">${EMBLEM('#4E1521', 2.4)}<small class="mono">${tt('FOTOĞRAF YOK · NO PHOTO', 'NO PHOTO')}</small><i class="holo" aria-hidden="true"></i></div>
+      <div class="photo">${EMBLEM('#4E1521', 2.4)}<small class="mono">${tt('FOTOĞRAF YOK NO PHOTO', 'NO PHOTO')}</small><i class="holo" aria-hidden="true"></i></div>
       <dl>
         <div><dt>${tt('TİP / TYPE', 'TYPE')}</dt><dd>P</dd></div><div><dt>${tt('KOD / CODE', 'CODE')}</dt><dd>PHL</dd></div>
         <div class="w"><dt>${tt('PASAPORT NO', 'PASSPORT NO')}</dt><dd class="mono">${s.no}</dd></div>
         <div class="w"><dt>${tt('SOYADI / SURNAME', 'SURNAME')}</dt><dd>${tt('ZİYARETÇİ', 'VISITOR')}</dd></div>
         <div class="w"><dt>${tt('ADI / GIVEN NAMES', 'GIVEN NAMES')}</dt><dd>${tt('VISITOR', 'GUEST')}</dd></div>
         <div><dt>${tt('UYRUĞU', 'NATIONALITY')}</dt><dd>PARALEL HATLAR</dd></div><div><dt>${tt('DÜZENLENME', 'DATE OF ISSUE')}</dt><dd>${s.issued}</dd></div>
-        <div><dt>${tt('GEÇERLİLİK', 'VALID')}</dt><dd>${tt('SERGİ SÜRESİNCE', 'DURING THE EXHIBITION')}</dd></div><div><dt>${tt('MAKAM', 'AUTHORITY')}</dt><dd>GİT 347 · ${tt('İMÜ', 'IMU')}</dd></div>
+        <div><dt>${tt('GEÇERLİLİK', 'VALID')}</dt><dd>${tt('SERGİ SÜRESİNCE', 'DURING THE EXHIBITION')}</dd></div><div><dt>${tt('MAKAM', 'AUTHORITY')}</dt><dd>GİT 347 ${tt('İMÜ', 'IMU')}</dd></div>
       </dl></div>
     <div class="wm" aria-hidden="true">${EMBLEM('#E6D7BC', 1.2)}</div>
-    <div class="idsig"><span class="mono">${tt('HAMİLİN İMZASI · SIGNATURE', 'SIGNATURE OF BEARER')}</span><i></i></div>
+    <div class="idsig"><span class="mono">${tt('HAMİLİN İMZASI SIGNATURE', 'SIGNATURE OF BEARER')}</span><i></i></div>
     <div class="mrz mono"><span>${esc(m1)}</span><span>${esc(m2)}</span></div>`, 0, 'id'));
   pages.push(pg(`<p class="req">${tt('Paralel Hatlar Sergisi, bu pasaport hamilinin tipografinin kurduğu dünyalar arasında hiçbir engelle karşılaşmadan serbestçe dolaşmasına izin verilmesini ve gerektiğinde her türlü yardımın gösterilmesini rica eder.', 'The Paralel Hatlar Exhibition requests all whom it may concern to allow the bearer of this passport to pass freely between the worlds built by typography, without let or hindrance, and to afford the bearer such assistance as may be necessary.')}</p>
     <div class="sig"><span class="mono">${tt('KÜRATÖR', 'CURATOR')}</span><b>${esc(EX('curator'))}</b></div>
@@ -911,20 +911,20 @@ function ppBuildPages() {
       const i = v * 2 + k, p = PROJECTS[i]; if (!p) return '<div class="visa blank"></div>';
       const d = s.stamps[p.code];
       return `<a class="visa ${d ? 'got' : ''}" href="#/${p.code}" data-code="${p.code}">
-        <span class="vh mono"><span>${tt('VİZE · VISA', 'VISA')} ${NUM(i + 1)}</span><span>${LABEL(p)}</span></span>
+        <span class="vh mono"><span>${LABEL(p)}</span></span>
         <span class="vn" style="${faceCSS(p.face)}">${esc(LP(p).name)}</span>
         <span class="vbox">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'h' })}</span>`
           : `${PP_GHOST(p)}<span class="hint mono">${tt('DAMGA ALANI', 'STAMP AREA')}<br><b>${tt('QR’I OKUT', 'SCAN THE QR')}</b></span>`}</span></a>`;
     }).join('');
-    pages.push(pg(`<span class="pt mono">${tt('VİZELER · VISAS', 'VISAS')}</span>${slots}`, pages.length, 'visas'));
+    pages.push(pg(`<span class="pt mono">${tt('VİZELER VISAS', 'VISAS')}</span>${slots}`, pages.length, 'visas'));
   }
   const missing = PROJECTS.filter((p) => !s.stamps[p.code]);
-  pages.push(pg(n === total ? `<div class="done"><span class="mono">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</span>
+  pages.push(pg(n === total ? `<div class="done"><span class="mono">${tt('TAMAMLANDI COMPLETED', 'COMPLETED')}</span>
       <span class="seal wax">${waxSeal('done', total)}</span>
-      <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} hattın tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} lines are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} · ${ppToday()}</span></div>`
+      <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} hattın tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} lines are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} ${ppToday()}</span></div>`
     : `<div class="done locked"><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
-      <b>${tt(`${total - n} hat daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' · ')}</span></div>`, pages.length, 'fin'));
-  pages.push(pg(`<div class="endp"><i class="endp-seal" aria-hidden="true"></i><p class="inst">${INST()}</p><span class="mono">PARALEL HATLAR · ${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
+      <b>${tt(`${total - n} hat daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' ')}</span></div>`, pages.length, 'fin'));
+  pages.push(pg(`<div class="endp"><i class="endp-seal" aria-hidden="true"></i><p class="inst">${INST()}</p><span class="mono">PARALEL HATLAR ${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
   return pages;
 }
 
@@ -989,9 +989,9 @@ function ppNav(idx, total, D) {
   if (pv) pv.disabled = idx === 0; if (nx) nx.disabled = idx + (D ? 2 : 1) >= total;
   const sel = document.getElementById('pgsel');
   if (sel) {
-    const P = PROJECTS, lab = (k) => k === 0 ? tt('Kimlik sayfası', 'Identity page') : k === 1 ? tt('Rica sayfası', 'Request page') : k === total - 2 ? tt('Tamamlama sayfası', 'Completion page') : k === total - 1 ? tt('Arka kapak', 'Back cover') :
-      `${tt('Vize', 'Visa')} ${NUM((k - 2) * 2 + 1)}–${NUM((k - 2) * 2 + 2)} · ${[P[(k - 2) * 2], P[(k - 2) * 2 + 1]].filter(Boolean).map((p) => LP(p).name).join(' / ')}`;
-    sel.innerHTML = Array.from({ length: total }, (_, k) => `<option value="${k}" ${k === idx || (D && k === idx + 1 && false) ? 'selected' : ''}>${k + 1} · ${esc(lab(k))}</option>`).join('');
+    const P = PROJECTS, lab = (k) => k === 0 ? tt('Kimlik sayfası', 'Identity page') : k === 1 ? tt('Giriş sayfası', 'Entry page') : k === total - 2 ? tt('Tamamlama sayfası', 'Completion page') : k === total - 1 ? tt('Arka kapak', 'Back cover') :
+      `${[P[(k - 2) * 2], P[(k - 2) * 2 + 1]].filter(Boolean).map((p) => LP(p).name).join(' / ')}`;
+    sel.innerHTML = Array.from({ length: total }, (_, k) => `<option value="${k}" ${k === idx || (D && k === idx + 1 && false) ? 'selected' : ''}>${k + 1} ${esc(lab(k))}</option>`).join('');
   }
   const dots = document.getElementById('pgdots'); if (dots) dots.hidden = total > 14;
   if (dots) dots.innerHTML = Array.from({ length: total }, (_, k) => `<i class="${k === idx || (D && k === idx + 1) ? 'on' : ''}"></i>`).join('');
@@ -1089,24 +1089,24 @@ function ppBoardCardHTML() {
   const bars = (n, seed) => Array.from({ length: n }, (_, k) => `<i style="width:${1 + (hashCode(seed + k) % 3)}px;margin-right:${1 + (hashCode(seed + 'm' + k) % 3)}px"></i>`).join('');
   return `<div class="bp-card">
     <div class="bp-main">
-      <div class="bp-band"><b>PARALEL HATLAR</b><span class="mono">${tt('BİNİŞ KARTI · BOARDING PASS', 'BOARDING PASS')}</span></div>
-      <div class="bp-route"><div><small class="mono">${tt('NEREDEN · FROM', 'FROM')}</small><b>${tt('GRÇ', 'RLW')}</b><span>${tt('Gerçek Dünya', 'Real World')}</span></div>
+      <div class="bp-band"><b>PARALEL HATLAR</b><span class="mono">${tt('BİNİŞ KARTI BOARDING PASS', 'BOARDING PASS')}</span></div>
+      <div class="bp-route"><div><small class="mono">${tt('NEREDEN FROM', 'FROM')}</small><b>${tt('GRÇ', 'RLW')}</b><span>${tt('Gerçek Dünya', 'Real World')}</span></div>
         <svg class="bp-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-1.8l-8-5V3.2c0-.8-.7-1.5-1.5-1.5S10 2.4 10 3.2v5.5l-8 5v1.8l8-2.5v5.4l-2 1.5v1.3l3.5-1 3.5 1v-1.3l-2-1.5V13z" transform="rotate(90 12 12)"/></svg>
-        <div class="r"><small class="mono">${tt('NEREYE · TO', 'TO')}</small><b>PHL</b><span>Paralel Hatlar</span></div></div>
+        <div class="r"><small class="mono">${tt('NEREYE TO', 'TO')}</small><b>PHL</b><span>Paralel Hatlar</span></div></div>
       <dl class="bp-grid">
-        <div><dt>${tt('YOLCU · PASSENGER', 'PASSENGER')}</dt><dd>${tt('ZİYARETÇİ / VISITOR', 'VISITOR')}</dd></div>
-        <div><dt>${tt('TARİH · DATE', 'DATE')}</dt><dd>${today}</dd></div>
-        <div><dt>${tt('KAPI · GATE', 'GATE')}</dt><dd>GİT 347</dd></div>
-        <div><dt>${tt('DURAK · STOPS', 'STOPS')}</dt><dd>${total} ${tt('HAT', 'LINES')}</dd></div>
-        <div><dt>${tt('SINIF · CLASS', 'CLASS')}</dt><dd>${tt('SERGİ', 'EXHIBITION')}</dd></div>
+        <div><dt>${tt('YOLCU PASSENGER', 'PASSENGER')}</dt><dd>${tt('ZİYARETÇİ / VISITOR', 'VISITOR')}</dd></div>
+        <div><dt>${tt('TARİH DATE', 'DATE')}</dt><dd>${today}</dd></div>
+        <div><dt>${tt('KAPI GATE', 'GATE')}</dt><dd>GİT 347</dd></div>
+        <div><dt>${tt('DURAK STOPS', 'STOPS')}</dt><dd>${total} ${tt('HAT', 'LINES')}</dd></div>
+        <div><dt>${tt('SINIF CLASS', 'CLASS')}</dt><dd>${tt('SERGİ', 'EXHIBITION')}</dd></div>
         <div><dt>PASAPORT</dt><dd>${s.no}</dd></div>
       </dl>
       <div class="bp-bar" aria-hidden="true">${bars(46, s.no)}</div>
       <span class="bp-ok mono" aria-hidden="true">${tt('GEÇİŞ ONAYLANDI', 'BOARDED')}</span>
     </div>
-    <div class="bp-perf" aria-hidden="true"><span class="mono">✂ ${tt('BURADAN YIRT · TEAR HERE', 'TEAR HERE')}</span></div>
+    <div class="bp-perf" aria-hidden="true"><span class="mono">✂ ${tt('BURADAN YIRT TEAR HERE', 'TEAR HERE')}</span></div>
     <div class="bp-stub" tabindex="0" role="button" aria-label="${tt('Kuponu yırt ve yolculuğa başla', 'Tear off the stub and start the journey')}">
-      <div class="bp-stub-in"><div><small class="mono">${tt('KONTROL KUPONU · STUB', 'STUB')}</small><b>${tt('GRÇ', 'RLW')} → PHL</b><span class="mono">${s.no} · GİT 347</span></div><div class="bp-bar s">${bars(22, s.no + 'x')}</div></div>
+      <div class="bp-stub-in"><div><small class="mono">${tt('KONTROL KUPONU STUB', 'STUB')}</small><b>${tt('GRÇ', 'RLW')} → PHL</b><span class="mono">${s.no} GİT 347</span></div><div class="bp-bar s">${bars(22, s.no + 'x')}</div></div>
       <span class="bp-pull mono" aria-hidden="true">${tt('AŞAĞI ÇEKİP YIRT ↓', 'PULL DOWN TO TEAR ↓')}</span>
     </div>
   </div>`;
@@ -1292,18 +1292,18 @@ function ppCardSVG(name, fmt, fontCSS) {
   <rect x="${M / 2}" y="${M / 2}" width="${W - M}" height="${H - M}" fill="none" stroke="#8E6B3A" stroke-width="2"/>
   <text x="${W / 2}" y="${py - (story ? 50 : 34)}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="700" font-size="${story ? 40 : 32}" letter-spacing="8" fill="#C9A45C">PARALEL HATLAR</text>
   <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#F3ECDD"/>
-  <text x="${px + 40}" y="${py + (story ? 86 : 74)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">${tt('TAMAMLANDI · COMPLETED', 'COMPLETED')}</text>
-  <text x="${px + 40}" y="${py + (story ? 124 : 104)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} · ${X(EX('course'))}</text>
+  <text x="${px + 40}" y="${py + (story ? 86 : 74)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 21 : 18}" letter-spacing="4" fill="#8C2A3A">${tt('TAMAMLANDI COMPLETED', 'COMPLETED')}</text>
+  <text x="${px + 40}" y="${py + (story ? 124 : 104)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 26 : 22}" fill="#6B5A55">${X(EXHIBITION.code)} ${X(EX('course'))}</text>
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${py + (story ? 190 : 156)}" y2="${py + (story ? 190 : 156)}" stroke="#4E1521" stroke-width="3"/>
   <text x="${px + 40}" y="${py + (story ? 262 : 214)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-style="italic" font-size="${story ? 40 : 32}" fill="#3E2E2C">${tt('Bütün hatları gezdi:', 'Travelled every line:')}</text>
   <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08}" font-family="'Cinzel', serif" font-weight="700" font-size="${nfs.toFixed(1)}" fill="#2B1B1E">${X(nm)}</text>
-  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${tt(`${total} hattın tamamından vize aldı`, `Visas from all ${total} lines`)} · ${X(ppToday())}</text>
+  <text x="${px + 40}" y="${py + (story ? 262 : 214) + nfs * 1.08 + (story ? 58 : 44)}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="${story ? 28 : 23}" fill="#4E1521">${tt(`${total} hattın tamamından vize aldı`, `Visas from all ${total} lines`)} ${X(ppToday())}</text>
   ${stamps}
   ${seal}
   <line x1="${px + 40}" x2="${px + pw - 40}" y1="${by - (story ? 168 : 128)}" y2="${by - (story ? 168 : 128)}" stroke="#D8CBB4" stroke-width="2"/>
   <text x="${px + 40}" y="${by - (story ? 120 : 92)}" ${mono} font-size="${story ? 26.5 : 25}" letter-spacing="1" fill="#2B1B1E">${X(mrz1)}</text>
   <text x="${px + 40}" y="${by - (story ? 80 : 56)}" ${mono} font-size="${story ? 26.5 : 25}" letter-spacing="1" fill="#2B1B1E">${X(mrz2)}</text>
-  ${story ? `<text x="${px + 40}" y="${by - 34}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="19" letter-spacing="2" fill="#8C7B6E">${X(s.no)} · ${X(EX('university').toLocaleUpperCase(tt('tr', 'en')))}</text>` : ''}
+  ${story ? `<text x="${px + 40}" y="${by - 34}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="19" letter-spacing="2" fill="#8C7B6E">${X(s.no)} ${X(EX('university').toLocaleUpperCase(tt('tr', 'en')))}</text>` : ''}
   ${story ? `<text x="${W / 2}" y="${H - 92}" text-anchor="middle" font-family="'Cinzel', serif" font-weight="600" letter-spacing="3" font-size="34" fill="#E3CC96">${tt('Paralel Hatlar Sergisi', 'Paralel Hatlar Exhibition')}</text>
   <text x="${W / 2}" y="${H - 52}" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Archivo', sans-serif" font-size="20" letter-spacing="5" fill="#C9A45C">${X(EX('department').toLocaleUpperCase(tt('tr', 'en')))}</text>` : ''}
 </svg>`;
@@ -1322,7 +1322,7 @@ function ppSouvenir() {
   if (document.getElementById('souv')) return;
   const el = document.createElement('div'); el.id = 'souv'; el.className = 'souv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tt('Hatıra kartı', 'Souvenir card'));
   el.innerHTML = `<div class="sv-in">
-    <div class="sv-top mono"><span>${tt('HATIRA KARTI', 'SOUVENIR CARD')} · ${PROJECTS.length} / ${PROJECTS.length}</span><button type="button" class="sv-x" aria-label="${tt('Kapat', 'Close')}">✕</button></div>
+    <div class="sv-top mono"><span>${tt('HATIRA KARTI', 'SOUVENIR CARD')} ${PROJECTS.length} / ${PROJECTS.length}</span><button type="button" class="sv-x" aria-label="${tt('Kapat', 'Close')}">✕</button></div>
     <label class="sv-lab mono" for="svname">${tt('Adını yaz, kart sana özel üretilsin', 'Write your name to make the card yours')}</label>
     <input id="svname" class="sv-name" type="text" maxlength="28" autocomplete="off" autocapitalize="words" placeholder="${tt('Ad Soyad', 'Your name')}">
     <div class="sv-fmt" role="group" aria-label="${tt('Biçim', 'Format')}"><button type="button" data-fmt="story" aria-pressed="true">${tt('HİKÂYE', 'STORY')} 9:16</button><button type="button" data-fmt="post" aria-pressed="false">${tt('GÖNDERİ', 'POST')} 4:5</button></div>
@@ -1365,19 +1365,19 @@ function ppListHTML(s) {
     return `<li class="pl-row ${d ? 'got' : ''}" data-q="${esc(q)}"><a href="#/${p.code}">
       <span class="pl-no mono">${NUM(i + 1)}</span>
       <span class="pl-st">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'l' + i })}</span>` : `<span class="pl-empty mono">QR</span>`}</span>
-      <span class="pl-tx"><b style="${faceCSS(p.face)}">${esc(lp.name)}</b><span>${esc(lp.designer)} · ${esc(lp.era)}</span><small class="mono">${esc(LABEL(p))} · ${d ? tt('DAMGALANDI ', 'STAMPED ') + esc(d) : tt('DAMGA ALINMADI', 'NOT STAMPED')}</small></span>
+      <span class="pl-tx"><b style="${faceCSS(p.face)}">${esc(lp.name)}</b><span>${esc(lp.designer)} ${esc(lp.era)}</span><small class="mono">${esc(LABEL(p))} ${d ? tt('DAMGALANDI ', 'STAMPED ') + esc(d) : tt('DAMGA ALINMADI', 'NOT STAMPED')}</small></span>
       <span class="pl-go" aria-hidden="true">→</span></a></li>`;
   }).join('');
   return `<section class="pl" aria-label="${tt('Bütün hatlar', 'All lines')}">
-    <div class="pl-head"><div><span class="mono">${tt('HATLAR DİZİNİ', 'INDEX OF LINES')}</span><b>${total} ${tt('hat', 'lines')}</b></div><span class="mono pl-cnt">${n} ${tt('DAMGALI', 'STAMPED')} · ${total - n} ${tt('BEKLİYOR', 'TO GO')}</span></div>
+    <div class="pl-head"><div><span class="mono">${tt('HATLAR DİZİNİ', 'INDEX OF LINES')}</span><b>${total} ${tt('hat', 'lines')}</b></div><span class="mono pl-cnt">${n} ${tt('DAMGALI', 'STAMPED')} ${total - n} ${tt('BEKLİYOR', 'TO GO')}</span></div>
     <label class="pl-search"><span class="mono">${tt('ARA', 'SEARCH')}</span><input id="plq" type="search" placeholder="${tt('Hat, öğrenci ya da kod', 'Line, student or code')}" autocomplete="off"></label>
     <ol class="pl-list">${rows}</ol><p class="pl-none mono" id="plnone" hidden>${tt('Eşleşen hat yok.', 'No matching line.')}</p>
     <p class="pl-note mono">${tt('Listeden açtığın hatlar damga basmaz. Damga için sergide çalışmanın altındaki QR’ı okut.', 'Lines opened from this list don’t stamp your passport. To get a stamp, scan the QR under the work in the exhibition.')}</p></section>`;
 }
 
 const CONCEPT = {
-  id: 'pasaport', title: 'Paralel Hatlar · Pasaport',
-  get labels() { return { story: tt('Hat bilgisi', 'About the line'), fonts: tt('Resmî yazılar', 'Official typefaces'), objects: tt('Gümrükte beyan edilenler', 'Declared at customs'), process: tt('Vize başvurusu · süreç', 'Visa application · process'), lost: tt('Gizli ek · yalnızca burada', 'Secret annex · only here') }; },
+  id: 'pasaport', title: 'Paralel Hatlar Pasaport',
+  get labels() { return { story: tt('Hat bilgisi', 'About the line'), fonts: tt('Resmî yazılar', 'Official typefaces'), objects: tt('Gümrükte beyan edilenler', 'Declared at customs'), process: tt('Vize başvurusu süreç', 'Visa application process'), lost: tt('Gizli ek yalnızca burada', 'Secret annex only here') }; },
   onLang() { PP_PAGES_KEY = ''; },
   lostMark: ['§', 'EK'],
   hide: ['process', 'lost'],
@@ -1391,7 +1391,7 @@ const CONCEPT = {
               display: `'${p.face.family}'`, body: 'var(--sf)', mono: 'var(--sf)', alt: 'var(--sf)',
               dw: p.face.weight, ds: p.face.style, dst: p.face.stretch, tt: 'none', qf: 'var(--sf)', qw: 400, qs: 'italic', qtt: 'none', hfont: "'Cinzel'" },
       cls: 'pp-visa',
-      kicker: [`${tt('VİZE', 'VISA')} ${NUM(i + 1)} · ${s.stamps[p.code] ? tt('GİRİŞ ', 'ENTRY ') + s.stamps[p.code] : tt('DAMGASIZ', 'NOT STAMPED')}`, LP(p).era],
+      kicker: [`${s.stamps[p.code] ? tt('GİRİŞ ', 'ENTRY ') + s.stamps[p.code] : tt('DAMGASIZ', 'NOT STAMPED')}`, LP(p).era],
       facts: [[tt('HAT', 'LINE'), LP(p).name], [tt('DÖNEM', 'PERIOD'), LP(p).era], [tt('SINIR KAPISI', 'BORDER GATE'), LP(p).place], [tt('VİZE NO', 'VISA NO'), LABEL(p)]]
     };
   },
@@ -1408,9 +1408,9 @@ const CONCEPT = {
     const s = ppState(), total = PROJECTS.length, n = PROJECTS.filter((p) => s.stamps[p.code]).length;
     const open = ppSess('ph-pp-open') === '1', list = ppSess('ph-view') === 'liste';
     return `<div class="screen pp-home ${list ? 'is-list' : ''}">
-      <div class="pp-bar mono"><span>PARALEL HATLAR<span class="pb-x"> · ${tt('PASAPORT', 'PASSPORT')}</span></span><span class="pp-bar-r"><span><b>${n}</b> / ${total}<span class="pb-x"> ${tt('HAT', 'LINES')}</span></span>${ppLangSwitch()}</span></div>
+      <div class="pp-bar mono"><span>PARALEL HATLAR<span class="pb-x"> ${tt('PASAPORT', 'PASSPORT')}</span></span><span class="pp-bar-r"><span><b>${n}</b> / ${total}<span class="pb-x"> ${tt('HAT', 'LINES')}</span></span>${ppLangSwitch()}</span></div>
       <div class="pp-meter"><i style="width:${n / total * 100}%"></i></div>
-      <div class="pp-tabs" role="tablist" aria-label="${tt('Görünüm', 'View')}"><button type="button" role="tab" data-view="pasaport" aria-selected="${!list}">${tt('PASAPORT', 'PASSPORT')}</button><button type="button" role="tab" data-view="liste" aria-selected="${list}">${tt('TÜM HATLAR', 'ALL LINES')} · ${total}</button></div>
+      <div class="pp-tabs" role="tablist" aria-label="${tt('Görünüm', 'View')}"><button type="button" role="tab" data-view="pasaport" aria-selected="${!list}">${tt('PASAPORT', 'PASSPORT')}</button><button type="button" role="tab" data-view="liste" aria-selected="${list}">${tt('TÜM HATLAR', 'ALL LINES')} ${total}</button></div>
       ${list ? ppListHTML(s) : ''}
       <div class="pp-stage" ${list ? 'hidden' : ''}>
         <div class="book-wrap ${open ? '' : 'is-closed'}">
@@ -1423,8 +1423,7 @@ const CONCEPT = {
           <div class="pp-sub mono"><span>${tt('SAYFAYI SÜRÜKLEYEREK ÇEVİR', 'DRAG TO TURN THE PAGE')}</span><button type="button" class="pp-close" id="close">${tt('KAPAĞI KAPAT', 'CLOSE COVER')}</button></div>
         </div>
       </div>
-      ${n === total ? `<div class="pp-done"><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')} · ${n} / ${total}</span><b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button></div>` : ''}
-      <p class="pp-note">${tt('Sergideki her çalışmanın altında bir vize var. Okuttuğun her hat pasaportuna damga basar.', 'Every work in the exhibition has a visa beneath it. Each line you scan stamps your passport.')}</p>
+      ${n === total ? `<div class="pp-done"><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')} ${n} / ${total}</span><b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button></div>` : ''}
       <footer class="pp-foot"><span class="pf-emb">${EMBLEM('#8E6B3A', 2)}</span><div class="inst-strip" role="group" aria-label="${INST_TXT()}"><div class="is-track" aria-hidden="true"><span>${INST_LINE()}</span><span class="is-dup">${INST_LINE()}</span></div></div></footer></div>`;
   },
   afterHome() {
@@ -1462,19 +1461,19 @@ const CONCEPT = {
     const d = s.stamps[p.code], own = !p.theme;
     const mark = own ? `<div class="pp-vmark ${d ? 'got' : ''}" aria-hidden="true">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'v' })}</span>` : PP_GHOST(p)}</div>
       <div class="pp-vholo" aria-hidden="true"></div>` : '';
-    return `<div class="tw-frame p-frame"><a href="#/">◂ ${tt('PASAPORT', 'PASSPORT')} · ${n} / ${PROJECTS.length}</a><span class="pf-r"><span class="pf-st">${tt('VİZE', 'VISA')} ${NUM(i + 1)} · ${d ? tt('DAMGALANDI ', 'STAMPED ') + d : tt('DAMGA İÇİN QR’I OKUT', 'SCAN THE QR FOR A STAMP')}</span>${ppLangSwitch()}</span></div>${mark}`;
+    return `<div class="tw-frame p-frame"><a href="#/">◂ ${tt('PASAPORT', 'PASSPORT')} ${n} / ${PROJECTS.length}</a><span class="pf-r"><span class="pf-st">${d ? tt('DAMGALANDI ', 'STAMPED ') + d : tt('DAMGA İÇİN QR’I OKUT', 'SCAN THE QR FOR A STAMP')}</span>${ppLangSwitch()}</span></div>${mark}`;
   },
-  out() { return `<div class="tw-out p-out"><a href="#/">← ${tt('Pasaportuna dön · damganı gör', 'Back to your passport · see your stamp')}</a><p class="inst">${INST()}<br>${tt('Küratör', 'Curator')}: ${esc(EX('curator'))}</p></div>`; },
+  out() { return `<div class="tw-out p-out"><a href="#/">← ${tt('Pasaportuna dön damganı gör', 'Back to your passport see your stamp')}</a><p class="inst">${INST()}<br>${tt('Küratör', 'Curator')}: ${esc(EX('curator'))}</p></div>`; },
   arrivalClass: 'a-pasaport', arrivalOut: '1.45s',
   arrival(p, i) {
     if (CONCEPT._fresh === null) return '';
     const s = ppState(), n = Object.keys(s.stamps).length;
-    return `<div class="apg"><span class="mono k">${tt('VİZE · VISA', 'VISA')} ${NUM(i + 1)} · ${LABEL(p)}</span>
+    return `<div class="apg"><span class="mono k">${LABEL(p)}</span>
       <span class="vn" style="${faceCSS(p.face)}">${esc(p.name)}</span>
       <span class="slot"><i class="ashadow" aria-hidden="true"></i>
         <span class="ink drop" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'a' })}</span>
         <span class="bleed" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'b' })}</span></span>
-      <span class="mono k">${n === PROJECTS.length && CONCEPT._fresh ? tt('SON DAMGA · HATIRA KARTIN HAZIR', 'FINAL STAMP · YOUR SOUVENIR CARD IS READY') : `${CONCEPT._fresh === false ? tt('BU VİZE DAHA ÖNCE DAMGALANDI', 'THIS VISA WAS ALREADY STAMPED') : tt('YENİ DAMGA', 'NEW STAMP')} · ${n} / ${PROJECTS.length} ${tt('HAT', 'LINES')}`}</span></div>`;
+      <span class="mono k">${n === PROJECTS.length && CONCEPT._fresh ? tt('SON DAMGA HATIRA KARTIN HAZIR', 'FINAL STAMP YOUR SOUVENIR CARD IS READY') : `${CONCEPT._fresh === false ? tt('BU VİZE DAHA ÖNCE DAMGALANDI', 'THIS VISA WAS ALREADY STAMPED') : tt('YENİ DAMGA', 'NEW STAMP')} ${n} / ${PROJECTS.length} ${tt('HAT', 'LINES')}`}</span></div>`;
   }
 };
 
@@ -1510,8 +1509,8 @@ function LP(p) {
   });
   return o;
 }
-const INST_TXT = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join(' · ');
-const INST_LINE = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join('<i class="is-sep">·</i>');
+const INST_TXT = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join(' ');
+const INST_LINE = () => ['university', 'faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join('<i class="is-sep"></i>');
 function fitInstStrip() {
   const st = document.querySelector('.inst-strip'); if (!st) return;
   st.classList.remove('run');
@@ -1535,7 +1534,7 @@ const placeholder = (code, color, era, face) => ({
     { name: '[Gövde fontu]', role: 'Menü, takvim, kimlik kartı', sample: 'Aa Ğğ Şş 103', style: "font-family:'Archivo'" }
   ],
   fontWhy: '[Neden bu fontlar? Dönem referansı, özgün çizilen harfler, tipografik kararlar.]',
-  objects: ['Gazete', 'Menü', 'Takvim', 'Kimlik kartı', 'Ambalaj'].map((label) => ({ label, image: '', sub: '[Ölçü · malzeme]', flat: [] })),
+  objects: ['Gazete', 'Menü', 'Takvim', 'Kimlik kartı', 'Ambalaj'].map((label) => ({ label, image: '', sub: '[Ölçü malzeme]', flat: [] })),
   process: [{ label: 'Eskiz', image: '' }, { label: 'Deneme', image: '' }, { label: 'Moodboard', image: '' }],
   hero: '', lost: '[Sergide olmayan, yalnızca burada görülen bir parça: bir mektup, bir replik, bir ses kaydı.]',
   inspiration: '[Yapım] — [Yönetmen], [Yıl]', audio: '', audioNote: '',
@@ -1544,7 +1543,7 @@ const placeholder = (code, color, era, face) => ({
     story: '[The long version of the story, 1–2 paragraphs: characters, setting, how the plot unfolds.]',
     fontList: [{ name: '[Period typeface]', role: 'Headlines, newspaper masthead' }, { name: '[Text typeface]', role: 'Menu, calendar, ID card' }],
     fontWhy: '[Why these typefaces? Period references, custom-drawn letters, typographic decisions.]',
-    objects: [{ label: 'Newspaper', sub: '[Size · material]' }, { label: 'Menu', sub: '[Size · material]' }, { label: 'Calendar', sub: '[Size · material]' }, { label: 'ID card', sub: '[Size · material]' }, { label: 'Packaging', sub: '[Size · material]' }],
+    objects: [{ label: 'Newspaper', sub: '[Size material]' }, { label: 'Menu', sub: '[Size material]' }, { label: 'Calendar', sub: '[Size material]' }, { label: 'ID card', sub: '[Size material]' }, { label: 'Packaging', sub: '[Size material]' }],
     inspiration: '[Film] — [Director], [Year]' }
 });
 /* Yer tutucu projelerin başlık fontları yalnızca örnektir: her öğrenci kendi fontunu verecek. */
@@ -1564,7 +1563,7 @@ const PROJECTS = [
       '2099. Neo-İstanbul (IST-34) ile Ankara İdari Merkez Kompleksi (ANK-06) arasındaki yörünge hattında her yolcu ve her kargo, DZC-81 Geçiş ve Kontrol Düğümü’nden geçmek zorundadır. Burada bilet, kimlik ve beden aynı anda okunur; geçiş izni Temel Çizgi Testi’nin sonucuna bağlıdır.',
       'Sistemin dengesi, bireyin dengesizliği pahasına korunur. Eşiği aşan duygusal sapmalar Nexus-X ile bastırılır; beslenme, Düzce’nin tarım kimliğinin endüstriyelleşmiş hâli olan SYNTEX-81 bloklarıyla standartlaştırılır. Homeostaz, bu düzenin insanlara taşıttığı nesneleri ve onları denetleyen terminali tek bir yazı sistemiyle kurar.'
     ],
-    intro: { kicker: 'DZC-81 DENETİM TERMİNALİ · T-07 / ŞERİT B', title: 'Terminal çevrimiçi.',
+    intro: { kicker: 'DZC-81 DENETİM TERMİNALİ T-07 / ŞERİT B', title: 'Terminal çevrimiçi.',
       text: 'Homeostaz’ın final ürünü, DZC-81 Geçiş ve Kontrol Düğümü’ndeki denetim terminali: tek ekranlık, çalışan bir web arayüzü. Görevli koltuğuna otur; yolcuların biletini ve kimliğini okut, Temel Çizgi Testi’ni başlat, sapma eşiği aşılırsa Nexus-X uygula. Birey yok, yalnızca sistem var.',
       button: 'Terminali aç', url: 'https://stabilizasyon-testi.vercel.app', small: 'stabilizasyon-testi.vercel.app' },
     fontList: [
@@ -1575,18 +1574,18 @@ const PROJECTS = [
     ],
     fontWhy: 'Sistemin sesi sıkıştırılmış, köşeli bir başlık yazısı ile terminal ekranından fırlamış mono satırlar arasında kurulur. Japonca katman, düğümün çok dilli ve soğuk bürokrasisini taşır; insan eli yalnızca kimlik kartındaki imzada görünür.',
     objects: [
-      { label: 'Nexus-X', sub: 'Nöro stabilizatör · kutu 5,1 × 5,1 × 9,8 cm + şişe Ø4,9 cm', image: HMZ + 'nexus-3d-genis.webp', flat: [{ src: HMZ + 'nexus-acilim.webp', label: 'Kutu açılımı' }, { src: HMZ + 'nexus-etiket-duz.webp', label: 'Şişe etiketi' }], ja: [
+      { label: 'Nexus-X', sub: 'Nöro stabilizatör kutu 5,1 × 5,1 × 9,8 cm + şişe Ø4,9 cm', image: HMZ + 'nexus-3d-genis.webp', flat: [{ src: HMZ + 'nexus-acilim.webp', label: 'Kutu açılımı' }, { src: HMZ + 'nexus-etiket-duz.webp', label: 'Şişe etiketi' }], ja: [
         { jp: 'ネクサス-X', ro: 'nekusasu-ekkusu', m: ['Nexus-X — ürünün adı, Japonca yazılışı', 'Nexus-X — the product name in Japanese script'] },
         { jp: '合成', ro: 'gōsei', m: ['Sentetik, yapay olarak üretilmiş', 'Synthetic, artificially made'] },
         { jp: '管理物質 — 許可なく使用禁止', ro: 'kanri busshitsu — kyoka naku shiyō kinshi', m: ['Kontrollü madde — izinsiz kullanılması yasaktır', 'Controlled substance — use without permission is prohibited'] }
       ], color: '#BF529F', wide: true, line: 'İyileştirmez; standart ayarlara döndürür.', link: 'https://www.voidbysaid.studio/3d/nexus-x/', linkLabel: '3D İNCELE' },
-      { label: 'Transit Geçiş Belgesi', sub: 'Seyahat bileti · 80 × 150 mm · çift yüz', image: HMZ + 'mockup-bilet.webp', flat: [{ src: HMZ + 'bilet-on.webp', label: 'Ön yüz' }, { src: HMZ + 'bilet-arka.webp', label: 'Arka yüz' }], ja: [
+      { label: 'Transit Geçiş Belgesi', sub: 'Seyahat bileti 80 × 150 mm çift yüz', image: HMZ + 'mockup-bilet.webp', flat: [{ src: HMZ + 'bilet-on.webp', label: 'Ön yüz' }, { src: HMZ + 'bilet-arka.webp', label: 'Arka yüz' }], ja: [
         { jp: '軌道運行システム', ro: 'kidō unkō shisutemu', m: ['Yörünge hattı işletim sistemi', 'Orbital line operating system'] },
         { jp: '制限区域', ro: 'seigen kuiki', m: ['Kısıtlı bölge', 'Restricted area'] },
         { jp: '承認', ro: 'shōnin', m: ['Onaylandı', 'Approved'] },
         { jp: '警告：システム違反', ro: 'keikoku: shisutemu ihan', m: ['Uyarı: sistem ihlali', 'Warning: system violation'] }
       ], color: '#5CCFE0', line: 'Lütfen belgeyi katlamayınız.' },
-      { label: 'Personel Erişim Kartı', sub: 'Kimlik kartı · 54 × 85 mm · çift yüz', image: HMZ + 'mockup-kimlik.webp?v=2', flat: [{ src: HMZ + 'kimlik-on.webp?v=2', label: 'Ön yüz' }, { src: HMZ + 'kimlik-arka.webp?v=2', label: 'Arka yüz' }], ja: [
+      { label: 'Personel Erişim Kartı', sub: 'Kimlik kartı 54 × 85 mm çift yüz', image: HMZ + 'mockup-kimlik.webp?v=2', flat: [{ src: HMZ + 'kimlik-on.webp?v=2', label: 'Ön yüz' }, { src: HMZ + 'kimlik-arka.webp?v=2', label: 'Arka yüz' }], ja: [
         { jp: '制限区域', ro: 'seigen kuiki', m: ['Kısıtlı bölge — arka yüzdeki kırmızı şeritte ve mühürde', 'Restricted area — on the red strip and the seal on the back'] },
         { jp: '承認', ro: 'shōnin', m: ['Onaylandı — hologram mühürde', 'Approved — on the hologram seal'] }
       ], color: '#FF4552', line: 'Birey yok, yalnızca sistem var.' },
@@ -1595,20 +1594,20 @@ const PROJECTS = [
         { jp: '合成タンパク質', ro: 'gōsei tanpakushitsu', m: ['Sentetik protein', 'Synthetic protein'] }
       ], color: '#F4703F', line: 'Standart beslenmeye uymamak temel çizgi sapmasına yol açar.' }
     ],
-    objectsNote: 'Her üründe önce mockup, sonra yana kaydırınca düz baskı dosyası var; görsele dokunarak büyütün. Nexus-X’i 3D olarak da inceleyebilirsiniz.',
+    objectsNote: '',
     lost: 'KAYIT #0447 · ŞERİT B · 17:48\nYOLCU: DZC-0416-MAA\nTEMEL ÇİZGİ SAPMASI: 0.0362 / EŞİK 0.0400\nUYGULANAN: NEXUS-X DZ-99\nÜZERİNDEN ÇIKAN: el yazısı not, 1 adet\nİÇERİK: «Bugün pencereden deniz göründü.»\nDURUM: İMHA EDİLDİ',
     inspiration: '[Yapım] — [Yönetmen / Yazar], [Yıl]',
-    audioNote: 'DZC-81 kontrol düğümü anonsu · 0:30 — [ses kaydı eklenecek]',
+    audioNote: 'DZC-81 kontrol düğümü anonsu 0:30 — [ses kaydı eklenecek]',
     theme: {
       vars: { bg: '#08090B', fg: '#E8E6E1', mu: '#9AA0A6', line: '#262A30', panel: '#0C0E12', acc: '#5CCFE0', acc2: '#F4703F', warn: '#E8202A',
               display: "'Tektur'", body: "'Chakra Petch'", mono: "'Kode Mono'", alt: "'M PLUS 1 Code'" },
       texture: 'scan',
       ticker: '■ BİRBİRİYLE BAĞLANTILI HÜCRELER PROTOKOLÜ AKTİF · TRANS-METRO ORBITAL NETWORKS · IST-34 / DZC-81 / ANK-06 · NEXUS-X DZ-99 · SYNTEX-81 DZ-21 · %88,4 · DATA_BLOCK [448-93-11-0] · SYS-CHK-99.8 · BİREY YOK, YALNIZCA SİSTEM VAR ·',
       vertical: '中央通過管理 · 制限区域',
-      kicker: ['MERKEZİ DENETİM VE KONTROL BAŞKANLIĞI', 'DZC-81 · 2099'],
-      facts: [['DÜĞÜM', 'DZC-81'], ['YIL', '2099'], ['HAT', 'IST-34 / DZC-81 / ANK-06'], ['DURUM', 'STABİL · 0.0034']],
+      kicker: ['MERKEZİ DENETİM VE KONTROL BAŞKANLIĞI', 'DZC-81 2099'],
+      facts: [['DÜĞÜM', 'DZC-81'], ['YIL', '2099'], ['HAT', 'IST-34 / DZC-81 / ANK-06'], ['DURUM', 'STABİL 0.0034']],
       arrival: ['DZC-81 GEÇİŞ VE KONTROL DÜĞÜMÜ', 'DZC-81', '> Kimliğinizi hazır tutunuz. Temel çizgi testi başlıyor_'],
-      labels: { story: 'KAYIT · DÜNYA', fonts: 'SİSTEMDE KULLANILAN FONTLAR', objects: 'SİSTEM NESNELERİ', process: 'ARŞİV · SÜREÇ', lost: 'EL KONULAN EŞYA' },
+      labels: { story: 'KAYIT DÜNYA', fonts: 'SİSTEMDE KULLANILAN FONTLAR', objects: 'SİSTEM NESNELERİ', process: 'ARŞİV SÜREÇ', lost: 'EL KONULAN EŞYA' },
       lostMark: ['警告', 'EL KONULDU']
     }
   }),
@@ -1627,25 +1626,25 @@ Object.assign(PROJECTS[1].en, { name: 'Homeostaz', designer: 'Said Numan Yücel'
     '2099. On the orbital line between Neo-Istanbul (IST-34) and the Ankara Administrative Centre Complex (ANK-06), every passenger and every piece of cargo must pass through the DZC-81 Transit and Control Node. Here the ticket, the ID and the body are read at once; permission to pass depends on the result of the Baseline Test.',
     'The balance of the system is kept at the cost of the individual’s. Emotional deviations above the threshold are suppressed with Nexus-X; diet is standardised with SYNTEX-81 blocks, the industrialised form of Düzce’s farming identity. Homeostaz builds the objects this order makes people carry — and the terminal that inspects them — with a single type system.'
   ],
-  intro: { kicker: 'DZC-81 INSPECTION TERMINAL · T-07 / LANE B', title: 'Terminal online.',
+  intro: { kicker: 'DZC-81 INSPECTION TERMINAL T-07 / LANE B', title: 'Terminal online.',
     text: 'The final piece of Homeostaz: the inspection terminal at the DZC-81 Transit and Control Node, a working single-screen web interface. Take the officer’s seat, scan passengers’ tickets and IDs, run the Baseline Test and administer Nexus-X if the deviation threshold is exceeded. There is no individual, only the system.',
     button: 'Open terminal' },
   fontList: [{ role: 'Headlines, product names, poster' }, { role: 'Body text, interface labels' }, { role: 'Data lines, codes, MRZ' }, { role: 'Japanese layer' }],
   fontWhy: 'The voice of the system is built between a condensed, angular display face and mono lines spilling out of the terminal screen. The Japanese layer carries the node’s multilingual, cold bureaucracy; the human hand appears only in the signature on the ID card.',
   objects: [
-    { sub: 'Neuro-stabiliser · box 5.1 × 5.1 × 9.8 cm + bottle Ø4.9 cm', flat: [{ label: 'Box dieline' }, { label: 'Bottle label' }], line: 'It does not heal; it resets you to standard settings.', linkLabel: 'VIEW IN 3D' },
-    { label: 'Transit Pass', sub: 'Travel ticket · 80 × 150 mm · double-sided', flat: [{ label: 'Front' }, { label: 'Back' }], line: 'Please do not fold this document.' },
-    { label: 'Staff Access Card', sub: 'ID card · 54 × 85 mm · double-sided', flat: [{ label: 'Front' }, { label: 'Back' }], line: 'There is no individual, only the system.' },
+    { sub: 'Neuro-stabiliser box 5.1 × 5.1 × 9.8 cm + bottle Ø4.9 cm', flat: [{ label: 'Box dieline' }, { label: 'Bottle label' }], line: 'It does not heal; it resets you to standard settings.', linkLabel: 'VIEW IN 3D' },
+    { label: 'Transit Pass', sub: 'Travel ticket 80 × 150 mm double-sided', flat: [{ label: 'Front' }, { label: 'Back' }], line: 'Please do not fold this document.' },
+    { label: 'Staff Access Card', sub: 'ID card 54 × 85 mm double-sided', flat: [{ label: 'Front' }, { label: 'Back' }], line: 'There is no individual, only the system.' },
     { label: 'SYNTEX-81 Ad Poster', sub: 'An advertising poster for a product of that era', flat: [{ label: 'Poster' }], line: 'Failing the standard diet leads to baseline deviation.' }
   ],
-  objectsNote: 'Each product shows the mockup first; swipe to see the flat print file. Tap an image to enlarge it. You can also view Nexus-X in 3D.',
+  objectsNote: '',
   inspiration: '[Film / book] — [Director / author], [Year]',
   theme: {
     ticker: '■ INTERLINKED CELLS PROTOCOL ACTIVE · TRANS-METRO ORBITAL NETWORKS · IST-34 / DZC-81 / ANK-06 · NEXUS-X DZ-99 · SYNTEX-81 DZ-21 · 88.4% · DATA_BLOCK [448-93-11-0] · SYS-CHK-99.8 · THERE IS NO INDIVIDUAL, ONLY THE SYSTEM ·',
-    kicker: ['CENTRAL INSPECTION AND CONTROL DIRECTORATE', 'DZC-81 · 2099'],
-    facts: [['NODE', 'DZC-81'], ['YEAR', '2099'], ['LINE', 'IST-34 / DZC-81 / ANK-06'], ['STATUS', 'STABLE · 0.0034']],
+    kicker: ['CENTRAL INSPECTION AND CONTROL DIRECTORATE', 'DZC-81 2099'],
+    facts: [['NODE', 'DZC-81'], ['YEAR', '2099'], ['LINE', 'IST-34 / DZC-81 / ANK-06'], ['STATUS', 'STABLE 0.0034']],
     arrival: ['DZC-81 TRANSIT AND CONTROL NODE', 'DZC-81', '> Keep your ID ready. Baseline test starting_'],
-    labels: { story: 'RECORD · WORLD', fonts: 'TYPEFACES IN THE SYSTEM', objects: 'SYSTEM OBJECTS', process: 'ARCHIVE · PROCESS', lost: 'CONFISCATED ITEM' }
+    labels: { story: 'RECORD WORLD', fonts: 'TYPEFACES IN THE SYSTEM', objects: 'SYSTEM OBJECTS', process: 'ARCHIVE PROCESS', lost: 'CONFISCATED ITEM' }
   } });
 
 /* ---------- yardımcılar ---------- */
@@ -1664,27 +1663,27 @@ function stationPage(p, i) {
     dw: V.dw, ds: V.ds, dst: V.dst, tt: V.tt, qf: V.qf, qw: V.qw, qs: V.qs, qtt: V.qtt, hfont: V.hfont };
   const vars = Object.entries(vmap).filter(([, v]) => v).map(([k, v]) => `--t-${k}:${v}`).join(';');
   const tick = T.ticker ? `<div class="tw-ticker" aria-hidden="true"><div><span>${esc(T.ticker)}</span><span>${esc(T.ticker)}</span></div></div>` : '';
-  let s = 0; const H = (label, small = '') => `<h2><span><em>${NUM(++s)}</em> — ${esc(label)}</span>${small ? `<small>${esc(small)}</small>` : ''}</h2>`;
+  let s = 0; const H = (label, small = '') => `<h2><span>${esc(label)}</span>${small ? `<small>${esc(small)}</small>` : ''}</h2>`;
   const story = (Array.isArray(p.story) ? p.story : [p.story]).map((t) => `<p>${esc(t)}</p>`).join('');
   const fonts = (p.fontList || []).map((f) => `<div class="tw-font"><div class="smp" style="${esc(f.style || faceCSS(p.face))}">${esc(f.sample)}</div>
       <div class="meta"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div></div>`).join('');
   const objPages = (o) => {
-    const one = (src, lab) => `<button type="button" class="tw-flat-i" data-zoom="${esc(src)}" aria-label="${esc(o.label)} · ${esc(lab)} ${tt('— büyüt', '— enlarge')}"><img src="${esc(src)}" alt="${esc(o.label)} · ${esc(lab)}" loading="lazy"><small>${esc(lab)}</small></button>`;
-    const mock = o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('mockup görselini büyüt', '— enlarge mockup')}"><span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)} · mockup" loading="lazy"></span></button>`
+    const one = (src, lab) => `<button type="button" class="tw-flat-i" data-zoom="${esc(src)}" aria-label="${esc(o.label)} ${esc(lab)} ${tt('— büyüt', '— enlarge')}"><img src="${esc(src)}" alt="${esc(o.label)} ${esc(lab)}" loading="lazy"><small>${esc(lab)}</small></button>`;
+    const mock = o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('mockup görselini büyüt', '— enlarge mockup')}"><span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)} mockup" loading="lazy"></span></button>`
       : `<div class="tw-pic empty"><span class="face">${tt('[Mockup]', '[Mockup]')}</span></div>`;
     const flat = o.flat.length ? `<div class="tw-flat n${Math.min(o.flat.length, 3)}">${o.flat.map((f) => one(f.src, f.label)).join('')}</div>`
       : `<div class="tw-flat none"><span>${tt('BASKI DOSYASI BEKLENİYOR', 'PRINT FILE PENDING')}</span></div>`;
     return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Mockup ve düz baskı dosyası', 'Mockup and flat print file')}"><div class="pgx">${mock}</div><div class="pgx">${flat}</div></div>
-      <div class="tw-ptabs" role="group"><button type="button" data-pg="0" aria-pressed="true">MOCKUP</button><button type="button" data-pg="1" aria-pressed="false">${tt('DÜZ DOSYA', 'FLAT FILE')}</button><span class="tw-pnote">${tt('kaydır', 'swipe')} ⇆</span></div>`;
+      <div class="tw-ptabs" role="group"><button type="button" data-pg="0" aria-pressed="true">MOCKUP</button><button type="button" data-pg="1" aria-pressed="false">${tt('DÜZ DOSYA', 'FLAT FILE')}</button></div>`;
   };
   const objs = p.objects.map((o, k) => `<div class="tw-obj${o.wide ? ' wide' : ''}" style="--oc:${esc(o.color || '')}">
-      <div class="bar"></div><div class="nm"><span>${esc(o.label)}</span><small>${NUM(k + 1)}</small></div>
+      <div class="bar"></div><div class="nm"><span>${esc(o.label)}</span></div>
       ${o.flat ? objPages(o) : o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
         <span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)}${o.back ? tt(', ön yüz', ', front') : ''}" loading="lazy"></span>
         ${o.back ? `<span class="face back"><img src="${esc(o.back)}" alt="${esc(o.label)}${tt(', arka yüz', ', back')}" loading="lazy"></span>` : ''}</button>`
       : `<div class="tw-pic empty"><span class="face">${tt('[Fotoğraf]', '[Photo]')}</span></div>`}
       <div class="sub">${esc(o.sub || '')}</div>${o.line ? `<div class="ln">${esc(o.line)}</div>` : ''}
-      ${o.ja && o.ja.length ? `<details class="tw-ja"><summary>${tt('Japonca ibareler', 'Japanese text')} <span>日本語 · ${o.ja.length}</span></summary><dl>${o.ja.map((j) => `<div><dt lang="ja">${esc(j.jp)}</dt>${j.ro ? `<dd class="ro">${esc(j.ro)}</dd>` : ''}<dd>${esc(tt(j.m[0], j.m[1]))}</dd></div>`).join('')}</dl></details>` : ''}
+      ${o.ja && o.ja.length ? `<details class="tw-ja"><summary>${tt('Japonca ibareler', 'Japanese text')} <span>日本語 ${o.ja.length}</span></summary><dl>${o.ja.map((j) => `<div><dt lang="ja">${esc(j.jp)}</dt>${j.ro ? `<dd class="ro">${esc(j.ro)}</dd>` : ''}<dd>${esc(tt(j.m[0], j.m[1]))}</dd></div>`).join('')}</dl></details>` : ''}
       ${o.back && !o.flat ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || tt('ARKA YÜZ', 'BACK'))} ⟲</button>` : ''}
       ${o.link ? `<a class="tw-live" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel || tt('CANLI ARAYÜZ', 'LIVE INTERFACE'))} ↗</a>` : ''}</div>`).join('');
   const procs = p.process.map((o) => o.image ? `<img src="${esc(o.image)}" alt="${esc(o.label)}" loading="lazy">` : `<div class="ph">[${esc(o.label)}]</div>`).join('');
@@ -1692,7 +1691,7 @@ function stationPage(p, i) {
   const facts = (T.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
   const audio = CONCEPT.audio ? `<div class="tw-audio-wrap"><section class="tw-sec"><div class="tw-audio">
       <button type="button" ${p.audio ? 'data-play' : 'disabled'} aria-label="${p.audio ? tt('Hattın sesini çal', 'Play the sound of this line') : tt('Ses kaydı henüz eklenmedi', 'No sound recording yet')}">▶</button>
-      <span><b>${tt('BU HATTIN SESİ', 'THE SOUND OF THIS LINE')}</b><small>${esc(p.audioNote || tt('[Ses kaydı · 0:30]', '[Sound recording · 0:30]'))}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
+      <span><b>${tt('BU HATTIN SESİ', 'THE SOUND OF THIS LINE')}</b><small>${esc(p.audioNote || tt('[Ses kaydı 0:30]', '[Sound recording 0:30]'))}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
   return `<div class="screen tw ${T.texture === 'scan' ? 'scan' : ''} ${T.cls || ''}" style="--c:${p.color};${vars}">
   ${CONCEPT.frame(p, i)}
   ${tick}
@@ -1701,7 +1700,7 @@ function stationPage(p, i) {
     <h1 class="tw-title">${esc(p.name)}</h1>
     ${T.vertical ? `<div class="tw-vert talt" aria-hidden="true">${esc(T.vertical)}</div>` : ''}
     <p class="tw-quote">${esc(p.quote)}</p>
-    <div class="tmono" style="font-size:12px;color:var(--t-mu);letter-spacing:.08em">${esc(p.designer)} · ${LABEL(p)}</div>
+    <div class="tmono" style="font-size:12px;color:var(--t-mu);letter-spacing:.08em">${esc(p.designer)} ${LABEL(p)}</div>
   </header>
   ${p.intro ? `<section class="tw-intro"><div class="k"><i aria-hidden="true"></i>${esc(p.intro.kicker)}</div><h2>${esc(p.intro.title)}</h2><p>${esc(p.intro.text)}</p>
     <a class="tw-cta" href="${esc(p.intro.url)}" target="_blank" rel="noopener"><span>${esc(p.intro.button)}</span><small>${esc(p.intro.small || '')} ↗</small></a></section>` : `<figure class="tw-hero">${p.hero ? `<img data-zoom="${esc(p.hero)}" src="${esc(p.hero)}" alt="${esc(p.heroCaption || p.name)}">` : `<div class="ph">${tt('[Ana görsel]', '[Main image]')}</div>`}${p.heroCaption ? `<figcaption>${esc(p.heroCaption)}</figcaption>` : ''}</figure>`}
@@ -1711,8 +1710,8 @@ function stationPage(p, i) {
       <section class="tw-sec"><div class="tw-facts">${facts}</div>${cta}</section>
     </div>
     <div><section class="tw-sec">${H(L.fonts || tt('Hattın yazıları', 'Typefaces of the line'))}${fonts}<p style="font-size:15px">${esc(p.fontWhy)}</p></section></div>
-    <section class="tw-sec tw-wide">${H(L.objects || tt('Objeler · yakından', 'Objects · up close'), p.objects.length + tt(' NESNE', ' OBJECTS'))}<div class="tw-objs">${objs}</div>
-      <div class="tw-cap" style="padding:0">${esc(p.objectsNote || tt('Sergide göremedikleriniz: arka yüzler, iç sayfalar, ayrıntılar.', 'What you can’t see in the exhibition: backs, inner pages, details.'))}</div></section>
+    <section class="tw-sec tw-wide">${H(L.objects || tt('Objeler yakından', 'Objects up close'), p.objects.length + tt(' NESNE', ' OBJECTS'))}<div class="tw-objs">${objs}</div>
+      ${p.objectsNote === '' ? '' : `<div class="tw-cap" style="padding:0">${esc(p.objectsNote || tt('Sergide göremedikleriniz: arka yüzler, iç sayfalar, ayrıntılar.', 'What you can’t see in the exhibition: backs, inner pages, details.'))}</div>`}</section>
     ${(CONCEPT.hide || []).includes('process') ? '' : `<section class="tw-sec">${H(L.process || 'Süreç')}<div class="tw-procs">${procs}</div></section>`}
     ${(CONCEPT.hide || []).includes('lost') ? '' : `<section class="tw-sec">${H(L.lost || 'Kayıp eşya')}<div class="tw-lost"><div class="w">${esc((T.lostMark || CONCEPT.lostMark || ['!'])[0])}<small>${esc((T.lostMark || CONCEPT.lostMark || [])[1] || '')}</small></div><div class="tx">${esc(p.lost)}</div></div></section>`}
   </div>
@@ -1720,7 +1719,6 @@ function stationPage(p, i) {
   <div class="tw-credits">
     <div><span>${tt('TASARIMCI', 'DESIGNER')}</span>${esc(p.designer)}</div>
     <div><span>${tt('KOD', 'CODE')}</span>${LABEL(p)}</div>
-    <div><span>${tt('ESİN KAYNAĞI', 'INSPIRATION')}</span>${esc(p.inspiration)}</div>
     <div><span>${tt('DERS', 'COURSE')}</span>${esc(EX('course'))}</div>
   </div>
   ${CONCEPT.out(p, i)}
@@ -1794,7 +1792,7 @@ function render(keepScroll) {
     const p = PROJECTS[i];
     if (CONCEPT.beforeStation) CONCEPT.beforeStation(p, i);
     app.innerHTML = stationPage(p, i);
-    document.title = `${p.name} · ${CONCEPT.title}`;
+    document.title = `${p.name} ${CONCEPT.title}`;
     if (!keepScroll) arrival(p, i);
   }
   if (!keepScroll) window.scrollTo(0, 0);
