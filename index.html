@@ -128,6 +128,7 @@ button{font:inherit;color:inherit}
 .tw-obj.wide .tw-pic{aspect-ratio:4/3}
 .tw-obj.wide .tw-pic .face{inset:0}
 .tw-obj.wide .tw-pic .face img{object-fit:cover}
+.tw-obj.fill .tw-pic{aspect-ratio:4/3}.tw-obj.fill .tw-flat{aspect-ratio:4/3}.tw-obj.fill .tw-pic .face img{object-fit:contain}
 @media (min-width:900px){.tw-obj.wide .tw-pic{aspect-ratio:16/9}}
 .tw-flip{align-self:flex-start;min-height:36px;padding:0 12px;background:transparent;border:1px solid var(--t-line);color:var(--t-fg);font-family:var(--t-mono),monospace;font-size:10px;letter-spacing:.12em;cursor:pointer}
 .tw-live{display:inline-flex;align-items:center;gap:6px;font-family:var(--t-mono),monospace;font-size:10px;letter-spacing:.12em;color:var(--oc,var(--t-acc))}
@@ -951,6 +952,26 @@ function stampSVG(p, o = {}) {
       <feComposite in="d" in2="m" operator="in"/></filter></defs>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${o.width || W}" role="img" aria-label="${xmlEsc(p.name)} vize damgası">${filt}<g ${ink ? `filter="url(#${fid})"` : ''} opacity="${ink ? 0.92 : 1}">${body}</g></svg>`;
 }
+/* Nesne ızgarası: geniş bir nesneden önce ya da sonda yarım kalan satırı, satırın son nesnesini genişleterek kapat (boşluk kalmasın) */
+function fixObjGrids() {
+  document.querySelectorAll('.tw-objs').forEach((g) => {
+    const items = [...g.children];
+    items.forEach((it) => { it.classList.remove('fill'); it.style.gridColumn = ''; });
+    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+    let pos = 0, prev = null;
+    const fill = (el, n) => { el.classList.add('fill'); el.style.gridColumn = 'span ' + n; };
+    for (const it of items) {
+      if (it.classList.contains('wide')) { if (pos && prev) fill(prev, cols - pos + 1); pos = 0; prev = null; continue; }
+      pos = (pos + 1) % cols; prev = pos ? it : null;
+    }
+    if (pos && prev) fill(prev, cols - pos + 1);
+  });
+}
+(() => {
+  let raf = 0; const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fixObjGrids); };
+  new MutationObserver(run).observe(document.getElementById('app'), { childList: true, subtree: true });
+  window.addEventListener('resize', run);
+})();
 const stampRot = (p) => ((hashCode(p.code) % 17) - 8);
 
 /* PASAPORT — her hattın kendi sınırı var. Ziyaretçi anonim bir pasaport taşır;
