@@ -819,6 +819,9 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .cfr.r{left:50%;border-radius:0 5px 5px 0;clip-path:inset(-80px -80px -80px 0)}
 .book.closed .sheet.l,.book.closed .spine{opacity:0;transition:none}
 @media (max-width:899px){.book{transition:none;flex:0 0 auto}.book-wrap{overflow:visible}}
+.pp-cache{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);opacity:.002;pointer-events:none;z-index:-5;overflow:hidden}
+.pp-cache .pc{position:absolute;inset:0;container-type:inline-size;display:flex}
+.pp-cache .pc>.pg{flex:1}
 </style>
 </head>
 <body class="c-pasaport">
@@ -1101,15 +1104,40 @@ const ppTicketHTML = () => `<div class="ticket" aria-hidden="true" inert>${ppBoa
 const ease = { io: (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), out: (k) => 1 - Math.pow(1 - k, 3) };
 function ppIdx(total, D) { let i = Number(ppSess('ph-pp-page') || 0); i = Math.max(0, Math.min(total - 1, i)); if (D) i -= i % 2; return i; }
 // telefonda da kitap iki sayfalık açılımdır; ekran bir sayfayı gösterir, kamera sol/sağ sayfaya kayar
+// sayfa düğümleri yeniden kullanılır: çevirme bitince alttaki sayfa yeniden çizilmez, olduğu gibi yerine taşınır
+function ppPool(book) {
+  const pool = new Map();
+  book.querySelectorAll('.pg').forEach((el) => { if (el._html) pool.set(el._html, el); });
+  return pool;
+}
+// komşu açılımların sayfaları görünmez bir katmanda önceden çizilir, çevirme başlar başlamaz hazır olur
+function ppWarm(book, pages, s0) {
+  const c = document.createElement('div'); c.className = 'pp-cache'; c.setAttribute('aria-hidden', 'true'); c.inert = true;
+  const pool = book._pool || new Map();
+  [s0 - 2, s0 - 1, s0 + 2, s0 + 3].forEach((k) => { const h = pages[k]; if (!h) return; const box = document.createElement('div'); box.className = 'pc'; ppPut(box, h, pool); c.appendChild(box); });
+  book._pool = null; book.appendChild(c);
+}
+function ppPut(box, html, pool) {
+  const old = html && pool && pool.get(html);
+  if (old) { pool.delete(html); box.appendChild(old); return; }
+  box.innerHTML = html || ''; const el = box.firstElementChild; if (el && el.classList.contains('pg')) el._html = html;
+}
 function ppLayout(book, left, right) {
-  book.innerHTML = `<div class="sheet l">${left}</div><div class="sheet r">${right}</div><i class="spine" aria-hidden="true"></i><i class="cast l" aria-hidden="true"></i><i class="cast r" aria-hidden="true"></i>`;
+  const pool = ppPool(book);
+  book.innerHTML = `<div class="sheet l"></div><div class="sheet r"></div><i class="spine" aria-hidden="true"></i><i class="cast l" aria-hidden="true"></i><i class="cast r" aria-hidden="true"></i>`;
+  ppPut(book.querySelector('.sheet.l'), left, pool); ppPut(book.querySelector('.sheet.r'), right, pool);
+  book._pool = pool;
 }
 const ppCamX = (idx) => (idx % 2 ? -25 : 25);
 const ppCam = (book, x) => { book.style.transform = `translateX(${x.toFixed(3)}%)`; };
 function ppLeaf(book, front, back) {
   const leaf = document.createElement('div'); leaf.className = 'leaf';
-  leaf.innerHTML = `<div class="face f">${front}<i class="sh"></i><i class="gl"></i></div><div class="face b">${back}<i class="sh"></i><i class="gl"></i></div>`;
-  book.appendChild(leaf); return leaf;
+  leaf.innerHTML = `<div class="face f"><i class="sh"></i><i class="gl"></i></div><div class="face b"><i class="sh"></i><i class="gl"></i></div>`;
+  const pool = book._pool || ppPool(book);
+  [[leaf.querySelector('.face.f'), front], [leaf.querySelector('.face.b'), back]].forEach(([face, html]) => {
+    const tmp = document.createElement('div'); ppPut(tmp, html, pool); while (tmp.firstChild) face.insertBefore(tmp.firstChild, face.firstChild);
+  });
+  book._pool = null; book.appendChild(leaf); return leaf;
 }
 function ppAngle(book, leaf, a, D) {
   const t = Math.max(0, Math.min(1, -a / 180)), lift = Math.sin(Math.PI * t);
@@ -1161,6 +1189,7 @@ function ppDraw() {
   const pages = ppPages(), D = ppDesk(), idx = ppIdx(pages.length, D), s0 = idx - (idx % 2);
   ppSess('ph-pp-page', String(idx));
   ppLayout(book, pages[s0] || PP_BLANK, pages[s0 + 1] || PP_BLANK);
+  ppWarm(book, pages, s0);
   book.classList.remove('to-back'); book._tb = null; book.style.transform = D ? '' : `translateX(${ppCamX(idx)}%)`;
   book.classList.toggle('backside', idx === pages.length - 1 && /back-cover/.test(pages[idx]));
   ppNav(idx, pages.length, D);
