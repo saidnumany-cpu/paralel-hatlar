@@ -812,6 +812,7 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .book.backside .sheet.r,.book.backside .spine,.book.backside .cast{visibility:hidden}
 .book.backside .sheet.l .pg{border-right:0;border-radius:3px 6px 6px 3px;box-shadow:0 26px 46px rgba(6,1,2,.62),0 6px 12px rgba(6,1,2,.4)}
 .book.backside{transform:translateX(25%)}
+.book.to-back{background-color:transparent !important;box-shadow:none !important;transition:none !important}
 </style>
 </head>
 <body class="c-pasaport">
@@ -1114,6 +1115,19 @@ function ppAngle(book, leaf, a, D) {
   if (cr) cr.style.opacity = (t < .5 ? lift * .9 : 0).toFixed(3);
   if (cl) cl.style.opacity = (t > .5 ? lift * .9 : 0).toFixed(3);
   if (!D) leaf.style.opacity = t > .72 ? ((1 - t) / .28).toFixed(3) : '1';
+  if (D && book.classList.contains('to-back')) ppBackFrame(book, t);
+}
+/* arka kapak kapanışı: son yaprak sola döner, sağdaki kitap gövdesi çekilir, kitap ortaya kayar */
+function ppBackFrame(book, t) {
+  const cl = (x) => Math.max(0, Math.min(1, x)), e = ease.io(t);
+  if (!book._tb) book._tb = [book.querySelector('.cfr.l'), book.querySelector('.cfr.r'), book.querySelector('.sheet.l'), book.querySelector('.spine')];
+  const [fl, fr, sl, sp] = book._tb;
+  book.style.transform = `translateX(${(25 * e).toFixed(3)}%)`;
+  const rOut = 1 - cl((t - .25) / .55), lOut = 1 - cl((t - .8) / .17);
+  if (fr) fr.style.opacity = rOut.toFixed(3);
+  if (sp) sp.style.opacity = rOut.toFixed(3);
+  if (fl) fl.style.opacity = lOut.toFixed(3);
+  if (sl) sl.style.opacity = lOut.toFixed(3);
 }
 function ppAnim(book, leaf, from, to, ms, fn, D, done) {
   const t0 = performance.now();
@@ -1139,6 +1153,7 @@ function ppDraw() {
   const pages = ppPages(), D = ppDesk(), idx = ppIdx(pages.length, D);
   ppSess('ph-pp-page', String(idx));
   ppLayout(book, pages[idx] || PP_BLANK, (D ? pages[idx + 1] : pages[idx]) || PP_BLANK, D);
+  book.classList.remove('to-back'); book._tb = null; book.style.transform = '';
   book.classList.toggle('backside', D && idx === pages.length - 1 && /back-cover/.test(pages[idx]));
   ppNav(idx, pages.length, D);
 }
@@ -1156,6 +1171,12 @@ function ppPrep(dir) {
     ppLayout(book, '', dir > 0 ? P(idx + 1) : P(idx), D); leaf = ppLeaf(book, dir > 0 ? P(idx) : P(idx - 1), PP_BACK);
   }
   book.classList.add('turning');
+  if (D && /back-cover/.test(pages[total - 1]) && (dir > 0 ? n : idx) === total - 1) {
+    book._tb = null; book.classList.add('to-back');
+    const fl = document.createElement('i'), fr = document.createElement('i');
+    fl.className = 'cfr l'; fr.className = 'cfr r'; fl.setAttribute('aria-hidden', 'true'); fr.setAttribute('aria-hidden', 'true');
+    book.prepend(fr); book.prepend(fl);
+  }
   const st = { book, leaf, D, n, a0: dir > 0 ? 0 : -180, a1: dir > 0 ? -180 : 0 };
   ppAngle(book, leaf, st.a0, D); return st;
 }
@@ -1164,7 +1185,7 @@ function ppGo(dir) {
   if (PP.busy || !document.getElementById('book') || document.querySelector('.book.closed')) return;
   if (reduceMotion()) { const D = ppDesk(), total = ppPages().length, n = ppIdx(total, D) + dir * (D ? 2 : 1); if (n >= 0 && n < total) { ppSess('ph-pp-page', String(n)); ppDraw(); } return; }
   const st = ppPrep(dir); if (!st) return; PP.busy = true;
-  ppAnim(st.book, st.leaf, st.a0, st.a1, st.D ? 950 : 820, ease.io, st.D, () => ppCommit(st));
+  ppAnim(st.book, st.leaf, st.a0, st.a1, st.book.classList.contains('to-back') ? 1300 : st.D ? 950 : 820, ease.io, st.D, () => ppCommit(st));
 }
 function ppBindDrag(book) {
   let d = null;
