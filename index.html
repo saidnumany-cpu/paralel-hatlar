@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://paralel-hatlar.vercel.app/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Anton&amp;family=Zilla+Slab:wght@700&amp;display=swap" rel="stylesheet">
 <style>
 :root{--sf:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro',Archivo,system-ui,sans-serif}
 /* ===== Ortak temel ===== */
@@ -597,6 +597,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
   linear-gradient(#8C7B6E,#8C7B6E) 0 100%/14px 1px,linear-gradient(#8C7B6E,#8C7B6E) 0 100%/1px 14px,linear-gradient(#8C7B6E,#8C7B6E) 100% 100%/14px 1px,linear-gradient(#8C7B6E,#8C7B6E) 100% 100%/1px 14px;background-repeat:no-repeat;opacity:.7}
 .tw.pp-visa .tw-hero{margin:14px}
 .tw.pp-visa .tw-sec h2{font-family:'Cinzel',serif;letter-spacing:.08em}
+.tw.pp-visa.nrs{background-color:#F1E4C8}.tw.pp-visa.nrs .tw-sec h2{font-family:'Courier Prime',monospace;letter-spacing:.04em}.tw.pp-visa.nrs .tw-title{letter-spacing:-.03em}
 @media (min-width:900px){.tw.pp-visa .tw-head{margin:24px 48px 0;padding:34px 40px 30px}.tw.pp-visa>.pp-vmark{right:110px;top:110px;max-width:250px}.tw.pp-visa .tw-hero{margin:20px 48px}}
 @media (prefers-reduced-motion:reduce){.tw.pp-visa .tw-head::before{animation:none}}
 
@@ -793,7 +794,7 @@ function ppState() {
   return s;
 }
 const ppSess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
-const STAMP_DEFAULTS = { 'ph-347-nmr': 'daire', 'ph-347-hmz': 'altigen' };
+const STAMP_DEFAULTS = { 'ph-347-nmr': 'daire', 'ph-347-hmz': 'altigen', 'ph-347-nrs': 'oval' };
 // İstanbul Medeniyet Üniversitesi simgesi (yazısız), orijinal logo koordinatlarında
 const IMU_MARK = 'M805 332H891V663H805Z M977 663V176H1150V0H1408V663H1322V86H1236V663H1150V262H1063V663Z M1494 155H1580V577H1667V332H1753V663H1494Z';
 const EMBLEM = (c = '#C9A45C', w = 2) => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="${c}" stroke-width="${w}"/><circle cx="60" cy="60" r="47" fill="none" stroke="${c}" stroke-width="${w / 2}"/><g fill="${c}" transform="translate(31 39.5) scale(.0612) translate(-805 0)"><path d="${IMU_MARK}"/></g></svg>`;
@@ -1683,7 +1684,95 @@ const PROJECTS = [
       lostMark: ['警告', 'EL KONULDU']
     }
   }),
-  placeholder('ph-347-kod3', '#1E6FD9', '[DÖNEM]', F_('Audiowide', 400)),
+  Object.assign(placeholder('ph-347-nrs', '#9E2A2B', '1962', F_('Courier Prime', 700)), {
+    name: 'The Nurse of ’62', designer: 'Rümeysa Aktaş', place: 'St. Jude University',
+    quote: '“Nereye gittiğimi bilmiyorum, ama neden gittiğimi biliyorum.”',
+    story: [
+      'Yıl 1962. Amerika’da, St. Jude Üniversitesi’nde hemşirelik eğitiminin son yılında olan Lisa, üniversitenin duyuru panosunda Vietnam’da görev alacak gönüllü hemşireler arandığını bildiren bir ilanla karşılaşır. İlk başta bu duyuru onun için yalnızca uzaktaki bir savaşın habercisidir. Ancak gazetelerde okuduğu haberler, Vietnam’daki çatışmaların giderek büyüdüğünü ve orada sağlık hizmetlerine duyulan ihtiyacın arttığını gösterir. Lisa, yaşananları uzaktan izlemek yerine kendi mesleki bilgisini insanlara yardım etmek için kullanmaya karar verir. 13 Ekim’de başlayacak başvurular için hazırlıklara koyulur.',
+      'Kararını verdikten sonra yolculuğu için gerekli eşyaları toplamaya başlar. Yanına ilaçlarını, hemşirelik saha el kitabını ve kimliğini alır. Bavuluna yalnızca mesleği için gerekli malzemeleri değil, geride bıraktığı hayatın izlerini ve bilinmeyene doğru atacağı ilk adımın ağırlığını da sığdırır. Lisa artık yalnızca bir hemşirelik öğrencisi değildir; hayatının yönünü değiştirecek bir yolculuğun eşiğindedir.',
+      'The Nurse of ’62, 1960’ların Amerika’sında, Vietnam Savaşı’nın giderek gündemde daha fazla yer kapladığı tarihsel atmosferde geçen kurgusal bir hikâyedir. Dönemin gazeteleri, daktiloyla yazılmış belgeleri, üniversite duyuruları, resmî başvuru evrakları ve kişisel eşyaları; hikâyenin dünyasını oluşturan temel unsurlardır.',
+      'Bu evrende her nesne, Lisa’nın karar verme sürecinden bir iz taşır. Bir gazete savaşın uzaktaki gerçekliğini, üniversite ilanı yeni bir ihtimali, ilaçlar ve hemşirelik el kitabı ise onu bekleyen görevin sorumluluğunu temsil eder. Bavul, Lisa’nın geçmişiyle geleceği arasında kurduğu bağı simgeler. Ziyaretçi, bu belgeleri ve eşyaları keşfettikçe Lisa’nın yolculuğuna tanıklık eder ve 1962 yılının atmosferine adım atar.'
+    ],
+    fontList: [
+      { name: 'Courier', role: 'Daktilo metinleri, başlıklar, ilaç etiketleri', sample: 'ST. JUDE 1962', style: "font-family:'Courier Prime',monospace;font-weight:700" },
+      { name: 'Times New Roman', role: 'Dönemin gazete metinleri', sample: 'Aa Ğğ Şş İı 1962', style: "font-family:'Times New Roman',Times,'Libre Baskerville',serif" },
+      { name: 'Impact', role: 'Dikkat çekici başlıklar, afişler', sample: 'VOLUNTEERS', style: "font-family:Impact,'Anton',sans-serif;letter-spacing:.01em" },
+      { name: 'Trade Gothic', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı 13 Ekim', style: "font-family:'Trade Gothic','Archivo',sans-serif;font-weight:500;font-stretch:85%" },
+      { name: 'Clarendon Book', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', style: "font-family:'Clarendon','Zilla Slab',serif;font-weight:700" },
+      { name: 'Baskerville', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', style: "font-family:Baskerville,'Libre Baskerville',serif" }
+    ],
+    fontWhy: 'Courier, daktilo görünümü oluşturmak amacıyla metinlerde, bazı başlıklarda ve ilaç şişelerinin etiketlerinde kullanılmıştır. Impact, kalın ve güçlü karakteri sayesinde dikkat çekici başlıklarda tercih edilirken Trade Gothic, Clarendon Book ve Baskerville farklı metin ve tasarım alanlarında destekleyici fontlar olarak kullanılmıştır. Times New Roman ise dönemin gazete estetiğini yansıtmak için tercih edilerek projenin 1962 atmosferini güçlendirmiştir.',
+    objects: [
+      { label: 'Amerikan Futbolu Afişi', sub: 'A4 (210 × 297 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
+      { label: 'Dans Afişi', sub: 'A4 (210 × 297 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
+      { label: 'Duyuru Afişi', sub: 'A3 (297 × 420 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
+      { label: 'Okul Evrakı', sub: 'A4 (210 × 297 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
+      { label: 'Tiyatro Afişi', sub: 'A4 (210 × 297 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
+      { label: 'Kitap Satış Duyurusu', sub: 'A5 (A4 baskıdan elle küçültülmüş) · 120 gr kâğıt · dijital baskı, elle yırtma', image: '', flat: [] },
+      { label: 'Kitap ve Kitap Kapağı', sub: 'A5 (148 × 210 mm, A4 baskıdan katlamalı) · 120 gr kâğıt · dijital baskı, kırım ve katlama', image: '', flat: [] },
+      { label: 'Kimlik Kartı', sub: '80 × 50 mm · 120 gr kâğıt (PVC kaplamasız) · dijital baskı', image: '', flat: [] },
+      { label: 'İlaç Şişesi ve Uyarı Etiketi', sub: 'Ana etiket 566 × 192, uyarı etiketi 119 × 153 · cam şişe üzeri sticker etiket · dijital baskı', image: '', flat: [] },
+      { label: 'Steril Gazlı Bez Kutusu', sub: '57 × 178 mm · 80 gr kâğıt · dijital baskı, özel kesim ve katlama', image: '', flat: [] },
+      { label: 'Hap Kutusu', sub: '112 × 189 mm · 300 gr karton · dijital baskı, özel kesim ve katlama', image: '', flat: [] },
+      { label: 'Enjeksiyonluk Çözelti Kutusu', sub: '178 × 99 mm · 300 gr karton ve cam şişe · dijital baskı, özel kesim ve katlama', image: '', flat: [] },
+      { label: 'Sargı Bandı Ambalajı', sub: '56 × 56 mm (daire) · 300 gr karton · dijital baskı, daire kesim', image: '', flat: [] },
+      { label: 'Hemşire Önlüğü', sub: 'Özel dikim · beyaz kumaş', image: '' },
+      { label: 'Hemşire Şapkası', sub: 'Özel dikim · beyaz kumaş', image: '' },
+      { label: 'Gazete', sub: '', image: '', flat: [] }
+    ],
+    objectsNote: '01–06 numaralı ürünler duyuru panosunda iğneyle, 07–15 numaralı ürünler özel dekore bavulun içinde sergileniyor.',
+    lost: '', inspiration: '11.22.63',
+    theme: {
+      vars: { bg: '#F1E4C8', fg: '#1A1918', mu: '#5E574D', line: '#D2C09C', panel: '#E9D9B7', acc: '#9E2A2B', acc2: '#9E2A2B', warn: '#9E2A2B',
+              display: "'Courier Prime'", body: "'Libre Baskerville'", mono: "'Courier Prime'", alt: "'Anton'",
+              dw: 700, ds: 'normal', dst: '100%', tt: 'none', qf: "'Libre Baskerville'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Courier Prime'" },
+      cls: 'pp-visa nrs',
+      ticker: '■ ST. JUDE UNIVERSITY · HEMŞİRELİK FAKÜLTESİ · VİETNAM İÇİN GÖNÜLLÜ HEMŞİRE ARANIYOR · BAŞVURULAR 13 EKİM · 1962 · NEREYE GİTTİĞİMİ BİLMİYORUM, AMA NEDEN GİTTİĞİMİ BİLİYORUM ·',
+      kicker: ['ST. JUDE UNIVERSITY HEMŞİRELİK FAKÜLTESİ', '1962'],
+      facts: [['DÖNEM', '1962'], ['KURGU YERİ', 'Amerika – Vietnam'], ['SINIR KAPISI', 'St. Jude University Hemşirelik Fakültesi'], ['VİZE NO', 'PH–347–NRS']],
+      arrival: ['ST. JUDE UNIVERSITY HEMŞİRELİK FAKÜLTESİ', '1962', '> Duyuru panosu: Vietnam için gönüllü hemşire aranıyor_'],
+      labels: { story: 'DOSYA: LİSA', fonts: 'DAKTİLODAKİ YAZILAR', objects: 'PANODA VE BAVULDA', process: 'SÜREÇ', lost: 'KAYIP BAGAJ' }
+    },
+    en: {
+      name: 'The Nurse of ’62', designer: 'Rümeysa Aktaş', place: 'St. Jude University', era: '1962',
+      quote: '“I don’t know where I’m going, but I know why I’m going.”',
+      story: [
+        'It is 1962. Lisa, a final-year nursing student at St. Jude University in America, comes across a notice on the university bulletin board calling for volunteer nurses to serve in Vietnam. At first the notice is only news of a distant war. But the papers she reads show the fighting in Vietnam growing and the need for medical care there rising. Instead of watching from afar, Lisa decides to use her training to help people, and starts preparing for the applications that open on 13 October.',
+        'Once she has decided, she begins packing for the journey: her medicines, her nursing field manual and her ID. Into her suitcase go not only the tools of her profession but traces of the life she is leaving and the weight of her first step into the unknown. Lisa is no longer just a nursing student; she is on the threshold of a journey that will change the course of her life.',
+        'The Nurse of ’62 is a fictional story set in 1960s America, as the Vietnam War takes up more and more of the news. Period newspapers, typewritten documents, university notices, official application papers and personal belongings make up the world of the story.',
+        'In this world every object carries a trace of Lisa’s decision. A newspaper stands for the distant reality of war, the university notice for a new possibility, the medicines and the field manual for the responsibility awaiting her. The suitcase links her past and her future. As visitors discover these papers and belongings, they witness Lisa’s journey and step into the atmosphere of 1962.'
+      ],
+      fontList: [{ role: 'Typewritten text, headings, medicine labels' }, { role: 'Period newspaper text' }, { role: 'Attention-grabbing headlines, posters' }, { role: 'Supporting text and design areas' }, { role: 'Supporting text and design areas' }, { role: 'Supporting text and design areas' }],
+      fontWhy: 'Courier gives the typewriter look in the texts, some headings and the medicine bottle labels. Impact, bold and forceful, is used for eye-catching headlines, while Trade Gothic, Clarendon Book and Baskerville support various text and design areas. Times New Roman recalls the newspaper aesthetic of the period and strengthens the project’s 1962 atmosphere.',
+      objects: [
+        { label: 'American Football Poster', sub: 'A4 (210 × 297 mm) · 120 gsm paper · digital print' },
+        { label: 'Dance Poster', sub: 'A4 (210 × 297 mm) · 120 gsm paper · digital print' },
+        { label: 'Notice Poster', sub: 'A3 (297 × 420 mm) · 120 gsm paper · digital print' },
+        { label: 'School Document', sub: 'A4 (210 × 297 mm) · 120 gsm paper · digital print' },
+        { label: 'Theatre Poster', sub: 'A4 (210 × 297 mm) · 120 gsm paper · digital print' },
+        { label: 'Book Sale Notice', sub: 'A5 (cut down by hand from A4) · 120 gsm paper · digital print, hand-torn' },
+        { label: 'Book and Book Cover', sub: 'A5 (148 × 210 mm, folded from A4) · 120 gsm paper · digital print, scored and folded' },
+        { label: 'ID Card', sub: '80 × 50 mm · 120 gsm paper (no PVC lamination) · digital print' },
+        { label: 'Medicine Bottle and Warning Label', sub: 'Main label 566 × 192, warning label 119 × 153 · sticker on glass bottle · digital print' },
+        { label: 'Sterile Gauze Box', sub: '57 × 178 mm · 80 gsm paper · digital print, die-cut and folded' },
+        { label: 'Pill Box', sub: '112 × 189 mm · 300 gsm board · digital print, die-cut and folded' },
+        { label: 'Injection Solution Box', sub: '178 × 99 mm · 300 gsm board and glass bottle · digital print, die-cut and folded' },
+        { label: 'Bandage Packaging', sub: '56 × 56 mm (round) · 300 gsm board · digital print, round cut' },
+        { label: 'Nurse’s Uniform', sub: 'Custom-sewn · white fabric' },
+        { label: 'Nurse’s Cap', sub: 'Custom-sewn · white fabric' },
+        { label: 'Newspaper', sub: '' }
+      ],
+      objectsNote: 'Items 01–06 are pinned to a notice board; items 07–15 are displayed inside a specially decorated suitcase.',
+      inspiration: '11.22.63',
+      theme: {
+        ticker: '■ ST. JUDE UNIVERSITY · SCHOOL OF NURSING · VOLUNTEER NURSES WANTED FOR VIETNAM · APPLICATIONS OPEN 13 OCTOBER · 1962 · I DON’T KNOW WHERE I’M GOING, BUT I KNOW WHY I’M GOING ·',
+        kicker: ['ST. JUDE UNIVERSITY SCHOOL OF NURSING', '1962'],
+        facts: [['PERIOD', '1962'], ['SETTING', 'America – Vietnam'], ['BORDER GATE', 'St. Jude University School of Nursing'], ['VISA NO', 'PH–347–NRS']],
+        arrival: ['ST. JUDE UNIVERSITY SCHOOL OF NURSING', '1962', '> Notice board: volunteer nurses wanted for Vietnam_'],
+        labels: { story: 'FILE: LISA', fonts: 'TYPEFACES ON THE TYPEWRITER', objects: 'ON THE BOARD AND IN THE SUITCASE', process: 'PROCESS', lost: 'LOST LUGGAGE' }
+      }
+    }
+  }),
   placeholder('ph-347-kod4', '#2E9E5B', 'ZAMANSIZ', F_('Sedgwick Ave', 400)),
   placeholder('ph-347-kod5', '#E8A200', '[YIL]', F_('VT323', 400)),
   placeholder('ph-347-kod6', '#8C4FD1', '[YIL]', F_('Archivo', 800, 'normal', '125%')),
