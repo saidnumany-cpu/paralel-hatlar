@@ -797,7 +797,11 @@ function stampSVG(p, o = {}) {
   const fs = Math.min(wide ? 40 : 34, (wide ? 200 : 136) / (nameLen * 0.56 * stretchK));
   const fid = `ink-${xmlEsc(p.code)}-${o.uid || 0}`;
   const nameT = `<text x="${cx}" y="${cy + fs * 0.34}" text-anchor="middle" font-family="${xmlEsc(f.family)}" font-weight="${f.weight}" font-style="${f.style}" font-stretch="${f.stretch}" font-size="${fs.toFixed(1)}" fill="${color}">${xmlEsc(p.name)}</text>`;
-  const small = (y, t, size = 10) => `<text x="${cx}" y="${y}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="${size}" letter-spacing="1.6" fill="${color}">${xmlEsc(t)}</text>`;
+  const small = (y, t, size = 10, maxW = 0) => {
+    // mono yazı genişliği tahmini: karakter başına 0,6 em + harf aralığı; sığmazsa ayrılan genişliğe sıkıştır
+    const est = String(t).length * (size * 0.6 + 1.6), fit = maxW && est > maxW;
+    return `<text x="${cx}" y="${y}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="600" font-size="${size}" letter-spacing="${fit ? 0.6 : 1.6}"${fit ? ` textLength="${maxW}" lengthAdjust="spacingAndGlyphs"` : ''} fill="${color}">${xmlEsc(t)}</text>`;
+  };
   let body = '';
   const sw = 'fill="none" stroke="' + color + '"';
   if (shape === 'daire') {
@@ -806,23 +810,23 @@ function stampSVG(p, o = {}) {
     body = `<circle cx="${cx}" cy="${cy}" r="100" ${sw} stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="72" ${sw} stroke-width="2"/>
       <path id="rp-${fid}" d="M ${cx - 86} ${cy} a 86 86 0 1 1 172 0 a 86 86 0 1 1 -172 0" fill="none"/>
       <text font-family="JetBrains Mono, monospace" font-weight="600" font-size="11.5" letter-spacing="2" fill="${color}"><textPath href="#rp-${fid}" startOffset="0" textLength="532" lengthAdjust="spacing">${xmlEsc(ring)}</textPath></text>
-      ${nameT}${small(cy - 30, xmlEsc(p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 38, date, 10)}
+      ${nameT}${small(cy - 30, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 118)}${small(cy + 38, date, 10)}
       <path d="M ${cx - 46} ${cy - 18} H ${cx + 46} M ${cx - 46} ${cy + 22} H ${cx + 46}" ${sw} stroke-width="1.5"/>`;
   } else if (shape === 'altigen') {
     const hex = (r) => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${hex(104)}" ${sw} stroke-width="6"/><polygon points="${hex(90)}" ${sw} stroke-width="2"/>
-      ${small(cy - 52, tt('GİRİŞ', 'ENTRY'))}${small(cy - 34, tt('VİZE ', 'VISA ') + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 52, date)}`;
+      ${small(cy - 52, tt('GİRİŞ', 'ENTRY'))}${small(cy - 34, tt('VİZE ', 'VISA ') + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 140)}${small(cy + 52, date)}`;
   } else if (shape === 'sekizgen') {
     const oct = (r) => [0, 1, 2, 3, 4, 5, 6, 7].map((k) => { const a = Math.PI / 4 * k + Math.PI / 8; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${oct(104)}" ${sw} stroke-width="6"/><polygon points="${oct(92)}" ${sw} stroke-width="2" stroke-dasharray="6 4"/>
-      ${small(cy - 48, tt('GİRİŞ', 'ENTRY'))}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9)}${small(cy + 50, tt('VİZE ', 'VISA ') + no + ' ' + date, 9)}`;
+      ${small(cy - 48, tt('GİRİŞ', 'ENTRY'))}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 140)}${small(cy + 50, tt('VİZE ', 'VISA ') + no + ' ' + date, 9)}`;
   } else if (shape === 'oval') {
     body = `<ellipse cx="${cx}" cy="${cy}" rx="134" ry="84" ${sw} stroke-width="6"/><ellipse cx="${cx}" cy="${cy}" rx="120" ry="70" ${sw} stroke-width="2"/>
-      ${small(cy - 40, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no)}${nameT}${small(cy + 36, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' ' + date, 10)}`;
+      ${small(cy - 40, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no, 10, 170)}${nameT}${small(cy + 31, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 186)}${small(cy + 47, date, 9, 140)}`;
   } else {
     body = `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" ${sw} stroke-width="6"/><rect x="16" y="16" width="${W - 32}" height="${H - 32}" ${sw} stroke-width="2"/>
       <path d="M16 46 H ${W - 16} M16 ${H - 46} H ${W - 16}" ${sw} stroke-width="2"/>
-      ${small(37, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' ' + date, 10)}`;
+      ${small(37, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' ' + date, 10, W - 50)}`;
   }
   const filt = ink ? `<defs><filter id="${fid}" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${seed}" result="n"/>
