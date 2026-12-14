@@ -597,7 +597,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
   linear-gradient(#8C7B6E,#8C7B6E) 0 100%/14px 1px,linear-gradient(#8C7B6E,#8C7B6E) 0 100%/1px 14px,linear-gradient(#8C7B6E,#8C7B6E) 100% 100%/14px 1px,linear-gradient(#8C7B6E,#8C7B6E) 100% 100%/1px 14px;background-repeat:no-repeat;opacity:.7}
 .tw.pp-visa .tw-hero{margin:14px}
 .tw.pp-visa .tw-sec h2{font-family:'Cinzel',serif;letter-spacing:.08em}
-.tw.pp-visa.nrs{background-color:#F1E4C8}.tw.pp-visa.nrs .tw-sec h2{font-family:'Courier Prime',monospace;letter-spacing:.04em}.tw.pp-visa.nrs .tw-title{letter-spacing:-.03em}.tw.pp-visa.nrs .tw-hero{max-width:420px}.tw.pp-visa.nrs .tw-hero img{aspect-ratio:1;object-fit:contain;padding:18px}
+.tw.pp-visa.nrs{background-color:#F1E4C8}.tw.pp-visa.nrs .tw-sec h2{font-family:'Courier Prime',monospace;letter-spacing:.04em}.tw.pp-visa.nrs .tw-title{letter-spacing:-.03em}.tw.pp-visa.nrs .tw-hero{max-width:420px}.tw.nrs .tw-obj.wide .tw-pic .face{inset:8px}.tw.nrs .tw-obj.wide .tw-pic .face img{object-fit:contain}.tw.pp-visa.nrs .tw-hero img{aspect-ratio:1;object-fit:contain;padding:18px}
 @media (min-width:900px){.tw.pp-visa .tw-head{margin:24px 48px 0;padding:34px 40px 30px}.tw.pp-visa>.pp-vmark{right:110px;top:110px;max-width:250px}.tw.pp-visa .tw-hero{margin:20px 48px}}
 @media (prefers-reduced-motion:reduce){.tw.pp-visa .tw-head::before{animation:none}}
 
@@ -1697,7 +1697,7 @@ const PROJECTS = [
       { name: 'Courier', role: 'Daktilo metinleri, başlıklar, ilaç etiketleri', sample: 'ST. JUDE 1962', style: "font-family:'Courier Prime',monospace;font-weight:700" },
       { name: 'Times New Roman', role: 'Dönemin gazete metinleri', sample: 'Aa Ğğ Şş İı 1962', style: "font-family:'Times New Roman',Times,'Libre Baskerville',serif" },
       { name: 'Impact', role: 'Dikkat çekici başlıklar, afişler', sample: 'VOLUNTEERS', style: "font-family:Impact,'Anton',sans-serif;letter-spacing:.01em" },
-      { name: 'Trade Gothic', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı 13 Ekim', style: "font-family:'Trade Gothic','Archivo',sans-serif;font-weight:500;font-stretch:85%" },
+      { name: 'Trade Gothic', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı 13 Ekim', style: "font-family:'Trade Gothic Bold Condensed No. 20','Trade Gothic','Archivo',sans-serif;font-weight:700;font-stretch:75%" },
       { name: 'Clarendon Book', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', style: "font-family:'Clarendon','Zilla Slab',serif;font-weight:700" },
       { name: 'Baskerville', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', style: "font-family:Baskerville,'Libre Baskerville',serif" }
     ],
@@ -1708,17 +1708,17 @@ const PROJECTS = [
       { label: 'Duyuru Afişi', sub: 'A3 (297 × 420 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
       { label: 'Okul Evrakı', sub: 'A4 (210 × 297 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
       { label: 'Tiyatro Afişi', sub: 'A4 (210 × 297 mm) · 120 gr kâğıt · dijital baskı', image: '', flat: [] },
-      { label: 'Kitap Satış Duyurusu', sub: 'A5 (A4 baskıdan elle küçültülmüş) · 120 gr kâğıt · dijital baskı, elle yırtma', image: '', flat: [] },
-      { label: 'Kitap ve Kitap Kapağı', sub: 'A5 (148 × 210 mm, A4 baskıdan katlamalı) · 120 gr kâğıt · dijital baskı, kırım ve katlama', image: '', flat: [] },
+      { label: 'Kitap Satış Duyurusu', sub: 'A5 (A4 baskıdan elle küçültülmüş) · 120 gr kâğıt · dijital baskı, elle yırtma', image: 'hatlar/nurse-of-62/06-kitap-satis.webp' },
+      { label: 'Kitap ve Kitap Kapağı', sub: 'A5 (148 × 210 mm, A4 baskıdan katlamalı) · 120 gr kâğıt · dijital baskı, kırım ve katlama', image: 'hatlar/nurse-of-62/07-kitap-kapak.webp', wide: true },
       { label: 'Kimlik Kartı', sub: '80 × 50 mm · 120 gr kâğıt (PVC kaplamasız) · dijital baskı', image: '', flat: [] },
-      { label: 'İlaç Şişesi ve Uyarı Etiketi', sub: 'Ana etiket 566 × 192, uyarı etiketi 119 × 153 · cam şişe üzeri sticker etiket · dijital baskı', image: '', flat: [] },
-      { label: 'Steril Gazlı Bez Kutusu', sub: '57 × 178 mm · 80 gr kâğıt · dijital baskı, özel kesim ve katlama', image: '', flat: [] },
-      { label: 'Hap Kutusu', sub: '112 × 189 mm · 300 gr karton · dijital baskı, özel kesim ve katlama', image: '', flat: [] },
-      { label: 'Enjeksiyonluk Çözelti Kutusu', sub: '178 × 99 mm · 300 gr karton ve cam şişe · dijital baskı, özel kesim ve katlama', image: '', flat: [] },
+      { label: 'İlaç Şişesi ve Uyarı Etiketi', sub: 'Ana etiket 566 × 192, uyarı etiketi 119 × 153 · cam şişe üzeri sticker etiket · dijital baskı', image: 'hatlar/nurse-of-62/09-ilac-mockup.webp', flat: [{ src: 'hatlar/nurse-of-62/09-ilac-etiket.webp', label: 'Ana etiket ve uyarı etiketi' }] },
+      { label: 'Steril Gazlı Bez Kutusu', sub: '57 × 178 mm · 80 gr kâğıt · dijital baskı, özel kesim ve katlama', image: 'hatlar/nurse-of-62/10-gazli-bez-mockup.webp', flat: [{ src: 'hatlar/nurse-of-62/10-gazli-bez-acilim.webp', label: 'Açılım' }] },
+      { label: 'Hap Kutusu', sub: '112 × 189 mm · 300 gr karton · dijital baskı, özel kesim ve katlama', image: 'hatlar/nurse-of-62/11-hap-kutusu-acilim.webp' },
+      { label: 'Enjeksiyonluk Çözelti Kutusu', sub: '178 × 99 mm · 300 gr karton ve cam şişe · dijital baskı, özel kesim ve katlama', image: 'hatlar/nurse-of-62/12-enjeksiyon-kutusu-acilim.webp' },
       { label: 'Sargı Bandı Ambalajı', sub: '56 × 56 mm (daire) · 300 gr karton · dijital baskı, daire kesim', image: '', flat: [] },
       { label: 'Hemşire Önlüğü', sub: 'Özel dikim · beyaz kumaş', image: '' },
       { label: 'Hemşire Şapkası', sub: 'Özel dikim · beyaz kumaş', image: '' },
-      { label: 'Gazete', sub: '', image: '', flat: [] }
+      { label: 'Gazete', sub: 'The American Herald · 4 sayfa · 19 Ekim 1962', image: '', pages: [1, 2, 3, 4].map((n) => ({ src: 'hatlar/nurse-of-62/17-gazete-' + n + '.webp', label: 'S. ' + n })) }
     ],
     objectsNote: '01–06 numaralı ürünler duyuru panosunda iğneyle, 07–15 numaralı ürünler özel dekore bavulun içinde sergileniyor.',
     hero: 'hatlar/nurse-of-62/amblem.webp', heroCaption: 'St. Jude University Hemşirelik Fakültesi amblemi',
@@ -1754,14 +1754,14 @@ const PROJECTS = [
         { label: 'Book Sale Notice', sub: 'A5 (cut down by hand from A4) · 120 gsm paper · digital print, hand-torn' },
         { label: 'Book and Book Cover', sub: 'A5 (148 × 210 mm, folded from A4) · 120 gsm paper · digital print, scored and folded' },
         { label: 'ID Card', sub: '80 × 50 mm · 120 gsm paper (no PVC lamination) · digital print' },
-        { label: 'Medicine Bottle and Warning Label', sub: 'Main label 566 × 192, warning label 119 × 153 · sticker on glass bottle · digital print' },
-        { label: 'Sterile Gauze Box', sub: '57 × 178 mm · 80 gsm paper · digital print, die-cut and folded' },
+        { label: 'Medicine Bottle and Warning Label', sub: 'Main label 566 × 192, warning label 119 × 153 · sticker on glass bottle · digital print', flat: [{ label: 'Main label and warning label' }] },
+        { label: 'Sterile Gauze Box', sub: '57 × 178 mm · 80 gsm paper · digital print, die-cut and folded', flat: [{ label: 'Dieline' }] },
         { label: 'Pill Box', sub: '112 × 189 mm · 300 gsm board · digital print, die-cut and folded' },
         { label: 'Injection Solution Box', sub: '178 × 99 mm · 300 gsm board and glass bottle · digital print, die-cut and folded' },
         { label: 'Bandage Packaging', sub: '56 × 56 mm (round) · 300 gsm board · digital print, round cut' },
         { label: 'Nurse’s Uniform', sub: 'Custom-sewn · white fabric' },
         { label: 'Nurse’s Cap', sub: 'Custom-sewn · white fabric' },
-        { label: 'Newspaper', sub: '' }
+        { label: 'Newspaper', sub: 'The American Herald · 4 pages · 19 October 1962', pages: [1, 2, 3, 4].map((n) => ({ src: 'hatlar/nurse-of-62/17-gazete-' + n + '.webp', label: 'P. ' + n })) }
       ],
       heroCaption: 'St. Jude University School of Nursing emblem',
       objectsNote: 'Items 01–06 are pinned to a notice board; items 07–15 are displayed inside a specially decorated suitcase.',
@@ -1832,6 +1832,11 @@ function stationPage(p, i) {
       <div class="meta"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div></div>`).join('');
   const sided = (o) => o.sides || (o.flat && o.flat.length === 2 && /^(ön|front)/i.test(o.flat[0].label || '') && /^(arka|back)/i.test(o.flat[1].label || ''));
   const objPages = (o) => {
+    if (o.pages) {
+      const pg = (f, k) => `<div class="pgx"><button type="button" class="tw-pic nofl" data-zoom="${esc(f.src)}" aria-label="${esc(o.label)} ${esc(f.label)} ${tt('— büyüt', '— enlarge')}"><span class="face front"><img src="${esc(f.src)}" alt="${esc(o.label)}, ${esc(f.label)}" loading="lazy"></span></button></div>`;
+      return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Sayfalar', 'Pages')}">${o.pages.map(pg).join('')}</div>
+      <div class="tw-ptabs" role="group">${o.pages.map((f, k) => `<button type="button" data-pg="${k}" aria-pressed="${k === 0}">${esc(f.label)}</button>`).join('')}</div>`;
+    }
     const one = (src, lab) => `<button type="button" class="tw-flat-i" data-zoom="${esc(src)}" aria-label="${esc(o.label)} ${esc(lab)} ${tt('— büyüt', '— enlarge')}"><img src="${esc(src)}" alt="${esc(o.label)} ${esc(lab)}" loading="lazy"><small>${esc(lab)}</small></button>`;
     const mock = o.image ? `<button type="button" class="tw-pic nofl" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('mockup görselini büyüt', '— enlarge mockup')}"><span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)} mockup" loading="lazy"></span></button>`
       : `<div class="tw-pic empty"><span class="face">${tt('[Mockup]', '[Mockup]')}</span></div>`;
@@ -1849,7 +1854,7 @@ function stationPage(p, i) {
       <a class="tw-cta" href="${esc(p.intro.url)}" target="_blank" rel="noopener"><span>${esc(p.intro.button)}</span><small>${esc(p.intro.small || '')} ↗</small></a></div>` : '';
   const objs = p.objects.map((o, k) => `<div class="tw-obj${o.wide ? ' wide' : ''}" style="--oc:${esc(o.color || '')}">
       <div class="bar"></div><div class="nm"><span>${esc(o.label)}</span></div>
-      ${o.flat ? objPages(o) : o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
+      ${o.flat || o.pages ? objPages(o) : o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
         <span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)}${o.back ? tt(', ön yüz', ', front') : ''}" loading="lazy"></span>
         ${o.back ? `<span class="face back"><img src="${esc(o.back)}" alt="${esc(o.label)}${tt(', arka yüz', ', back')}" loading="lazy"></span>` : ''}</button>`
       : `<div class="tw-pic empty"><span class="face">${tt('[Fotoğraf]', '[Photo]')}</span></div>`}
