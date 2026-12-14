@@ -686,7 +686,7 @@ html:lang(en) .tw.nrs .tw-pic.empty .face::after{content:"PHOTO PENDING"}
 .tw.kaa .tw-obj .nm span::before{content:counter(kaa,decimal-leading-zero) "  ";color:#C9A35C;letter-spacing:.1em}
 .tw.kaa .tw-obj .sub{font-family:'EB Garamond',serif;font-style:italic;font-size:15px;color:#A9A592}
 .tw.kaa .tw-pic{border:1px solid rgba(201,163,92,.35);background:#16334A;box-shadow:0 18px 30px -18px rgba(0,0,0,.7)}
-.tw.kaa .tw-obj.foto .tw-pic .face img{object-fit:contain}
+.tw.kaa .tw-obj .tw-pic{background:#EDE6D3}.tw.kaa .tw-obj .tw-pic .face{inset:12px}.tw.kaa .tw-obj .tw-pic .face img{object-fit:contain}.tw.kaa .tw-obj .tw-pic.empty{background:#16334A}.tw.kaa .tw-obj.beyaz .tw-pic{background:#fff}.tw.kaa .tw-obj.beyaz .tw-pic .face{inset:4px}
 .tw.kaa .tw-obj.foto:nth-child(odd) .tw-pic{transform:rotate(-1.3deg)}
 .tw.kaa .tw-obj.foto:nth-child(even) .tw-pic{transform:rotate(1.1deg)}
 .tw.kaa .tw-pic.empty .face{font-size:0;display:flex;align-items:center;justify-content:center}
@@ -1855,6 +1855,7 @@ const placeholder = (code, color, era, face) => ({
 const F_ = (family, w, s, st) => ({ family, weight: w || 700, style: s || 'normal', stretch: st || '100%' });
 
 const HMZ = 'hatlar/homeostaz/';
+const KAA = 'hatlar/kayip-anilarin-anahtari/';
 const PROJECTS = [
   Object.assign(placeholder('ph-347-nmr', '#D8342C', '1934', F_('Playfair Display', 700, 'italic')), {
     name: 'Numara 103', designer: 'Ezgi Baytar', place: '[Kurgu yeri]',
@@ -2022,20 +2023,20 @@ const PROJECTS = [
     ],
     fontWhy: 'Cinzel Decorative Regular, klasik serif yapısı ve dekoratif karakterleriyle hikâyenin gizemli, fantastik ve nostaljik atmosferini yansıtmak amacıyla ana başlık fontu olarak seçilmiştir. Garamond Regular, gövde metinlerinde geçmişe ait estetik anlayışı desteklemek ve okunabilirliği sağlamak; Times New Roman Regular ise resmî belgelerde ve bilgi satırlarında dönemsel gerçekçilik oluşturmak amacıyla tercih edilmiştir. Poster başlığı, klasik serif harf biçimleri temel alınarak yapay zekâ desteğiyle tasarlanmış özel bir tipografiyle yazıldı.',
     objects: [
-      { label: 'Anı Kutusu', sub: 'Anıların saklandığı kutu', image: '' },
-      { label: 'Anahtar', sub: '12 numaralı etiketiyle', image: '' },
-      { cls: 'kg', label: 'Aylin’in Babasına Yazdığı Mektup', sub: '', image: '', flat: [] },
-      { cls: 'kg', label: 'Zarf', sub: '', image: '', flat: [] },
-      { cls: 'kg', label: 'Aylin’in Doğum Günü Takvim Yaprağı', sub: '', image: '', flat: [] },
-      { cls: 'kg', label: 'Aylin’in Okul Karnesi', sub: 'Ön ve arka yüz', image: '', flat: [] },
-      { cls: 'kg', label: 'Aylin’in Çizdiği Resim', sub: '', image: '', flat: [] },
-      { label: 'Kurutulmuş Çiçek', sub: '', image: '' },
-      { cls: 'kg foto', label: 'Aylin’in Çocukluk Fotoğrafı', sub: '', image: '', flat: [] },
-      { cls: 'kg foto', label: 'Aylin’in Babasıyla Çocukluk Fotoğrafı', sub: '', image: '', flat: [] },
-      { cls: 'kg', label: 'Poster', sub: 'Başlık: yapay zekâ desteğiyle özel tipografi', image: '', flat: [] }
+      { cls: 'beyaz', label: 'Anı Kutusu', sub: 'Anıların saklandığı kutu', image: KAA + '01-ani-kutusu.webp' },
+      { cls: 'beyaz', label: 'Anahtar', sub: '12 numaralı etiketiyle', image: KAA + '02-anahtar.webp' },
+      { cls: 'kg', label: 'Aylin’in Babasına Yazdığı Mektup', sub: '', image: KAA + '03-mektup.webp' },
+      { cls: 'kg', label: 'Zarf', sub: '', image: KAA + '04-zarf.webp', wide: true },
+      { cls: 'kg', label: 'Aylin’in Doğum Günü Takvim Yaprağı', sub: '', image: KAA + '05-takvim-yapragi.webp' },
+      { cls: 'kg', label: 'Aylin’in Okul Karnesi', sub: 'Ön ve arka yüz', image: KAA + '06-karne-on.webp', back: KAA + '06-karne-arka.webp' },
+      { cls: 'kg', label: 'Aylin’in Çizdiği Resim', sub: '', image: KAA + '07-cizim.webp' },
+      { cls: 'beyaz', label: 'Kurutulmuş Çiçek', sub: '', image: KAA + '08-kurutulmus-cicek.webp' },
+      { cls: 'kg foto', label: 'Aylin’in Çocukluk Fotoğrafı', sub: '', image: KAA + '09-cocukluk-fotografi.webp' },
+      { cls: 'kg foto', label: 'Aylin’in Babasıyla Çocukluk Fotoğrafı', sub: '', image: KAA + '10-babasiyla-fotograf.webp' },
+      { cls: 'kg', label: 'Poster', sub: 'Başlık: yapay zekâ desteğiyle özel tipografi', image: '' }
     ],
     objectsNote: '',
-    hero: '', heroCaption: 'Büyülü kapı mührü',
+    hero: KAA + 'amblem.webp', heroCaption: 'Büyülü kapı mührü',
     lost: '', inspiration: 'Pan’ın Labirenti — Guillermo del Toro, 2006',
     theme: {
       vars: { bg: '#102A38', fg: '#E8DFC8', mu: '#A9A592', line: '#2B4655', panel: '#16334A', acc: '#C9A35C', acc2: '#C9A35C', warn: '#C9A35C',
