@@ -795,6 +795,23 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .endp .endp-logo{display:block;width:44%}
 .endp .endp-logo svg{width:100%}
 @media (prefers-reduced-motion:reduce){.in-logo .il,.in-logo .iu,.in-logo .id{animation:none;transform:none}}
+/* arka kapak: sırt sağda, kör baskı mühür */
+.pg.cover-pg.back-cover{justify-content:center;gap:0;padding:12cqi 12cqi 10cqi 9cqi;
+  background:radial-gradient(ellipse 90% 70% at 62% 30%,rgba(124,44,60,.32),rgba(124,44,60,0) 65%),
+    radial-gradient(ellipse 120% 110% at 45% 50%,rgba(16,3,6,0) 58%,rgba(16,3,6,.55)),
+    linear-gradient(270deg,rgba(16,3,6,.55),rgba(16,3,6,0) 6%,rgba(255,220,200,.05) 7.2%,rgba(16,3,6,0) 8.5%),
+    url(doku/pasaport-deri.webp) center/cover no-repeat,#4E1521 !important}
+.back-cover .bk-seal{display:block;width:56cqi;margin-top:auto;opacity:.78;filter:drop-shadow(0 .3cqi 0 rgba(255,214,190,.13)) drop-shadow(0 -.25cqi 0 rgba(8,1,3,.6))}
+.back-cover .bk-seal svg{width:100%;height:auto;display:block}
+.back-cover .bk-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2.2cqi}
+.back-cover .bk-logo{display:block;width:30cqi;--lg-a:url(#ppfoil);--lg-b:#A8823F;filter:drop-shadow(0 -.25cqi 0 rgba(10,2,4,.55)) drop-shadow(0 .25cqi 0 rgba(255,226,170,.14))}
+.back-cover .bk-logo .lg-b{opacity:.82}
+.back-cover .bk-u{font-family:var(--sf);font-weight:500;font-size:2.6cqi;letter-spacing:.2em}
+.back-cover .bk-c{font-family:var(--sf);font-weight:500;font-size:2.3cqi;letter-spacing:.18em;opacity:.8}
+.book.backside{background:transparent !important;box-shadow:none !important}
+.book.backside .sheet.r,.book.backside .spine,.book.backside .cast{visibility:hidden}
+.book.backside .sheet.l .pg{border-right:0;border-radius:3px 6px 6px 3px;box-shadow:0 26px 46px rgba(6,1,2,.62),0 6px 12px rgba(6,1,2,.4)}
+.book.backside{transform:translateX(25%)}
 </style>
 </head>
 <body class="c-pasaport">
@@ -1041,6 +1058,10 @@ function ppBuildPages() {
     : `<div class="done locked"><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
       <b>${tt(`${total - n} hat daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' ')}</span></div>`, pages.length, 'fin'));
   pages.push(pg(`<div class="endp"><img class="endp-imu" src="doku/imu-logo.webp" alt="${tt('İstanbul Medeniyet Üniversitesi', 'Istanbul Medeniyet University')}" width="1280" height="588" decoding="async"><p class="inst">${['faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join('<br>')}</p><span class="endp-logo">${PH_LOGO()}</span><span class="mono">${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
+  // arka kapak: deri, kör baskı PH mührü, altta varaklı logo
+  pages.push(`<div class="pg cover-pg back-cover" data-page="${pages.length}" role="img" aria-label="${tt('Pasaportun arka kapağı', 'Back cover of the passport')}">
+    <span class="bk-seal">${PH_SEAL('#1E0509', '#1E0509', .7)}</span>
+    <span class="bk-foot"><span class="bk-logo">${PH_LOGO('', '')}</span><span class="foil bk-u">${esc(EX('university').toLocaleUpperCase(tt('tr', 'en')))}</span><span class="foil bk-c">${esc(EXHIBITION.code)} · 2026–2027</span></span></div>`);
   return pages;
 }
 
@@ -1100,13 +1121,13 @@ function ppAnim(book, leaf, from, to, ms, fn, D, done) {
   requestAnimationFrame(step);
 }
 function ppNav(idx, total, D) {
-  const shown = D ? `${idx + 1}–${Math.min(idx + 2, total)}` : `${idx + 1}`;
+  const shown = D && idx + 1 < total ? `${idx + 1}–${idx + 2}` : `${idx + 1}`;
   const n = document.getElementById('pgnum'); if (n) n.textContent = `${tt('SAYFA', 'PAGE')} ${shown} / ${total}`;
   const pv = document.getElementById('prev'), nx = document.getElementById('next');
   if (pv) { pv.disabled = false; pv.classList.toggle('to-cover', idx === 0); pv.setAttribute('aria-label', idx === 0 ? tt('Kapağı kapat', 'Close cover') : tt('Önceki sayfa', 'Previous page')); } if (nx) nx.disabled = idx + (D ? 2 : 1) >= total;
   const sel = document.getElementById('pgsel');
   if (sel) {
-    const P = PROJECTS, lab = (k) => k === 0 ? tt('Kimlik sayfası', 'Identity page') : k === 1 ? tt('Giriş sayfası', 'Entry page') : k === total - 2 ? tt('Tamamlama sayfası', 'Completion page') : k === total - 1 ? tt('Arka kapak', 'Back cover') :
+    const P = PROJECTS, lab = (k) => k === 0 ? tt('Kimlik sayfası', 'Identity page') : k === 1 ? tt('Giriş sayfası', 'Entry page') : k === total - 3 ? tt('Tamamlama sayfası', 'Completion page') : k === total - 2 ? tt('Kurum sayfası', 'Institution page') : k === total - 1 ? tt('Arka kapak', 'Back cover') :
       `${[P[(k - 2) * 2], P[(k - 2) * 2 + 1]].filter(Boolean).map((p) => LP(p).name).join(' / ')}`;
     sel.innerHTML = Array.from({ length: total }, (_, k) => `<option value="${k}" ${k === idx || (D && k === idx + 1 && false) ? 'selected' : ''}>${k + 1} ${esc(lab(k))}</option>`).join('');
   }
@@ -1118,6 +1139,7 @@ function ppDraw() {
   const pages = ppPages(), D = ppDesk(), idx = ppIdx(pages.length, D);
   ppSess('ph-pp-page', String(idx));
   ppLayout(book, pages[idx] || PP_BLANK, (D ? pages[idx + 1] : pages[idx]) || PP_BLANK, D);
+  book.classList.toggle('backside', D && idx === pages.length - 1 && /back-cover/.test(pages[idx]));
   ppNav(idx, pages.length, D);
 }
 /* bir çevirme için sahneyi kurar: altta kalan sayfalar + dönen yaprak */
@@ -1125,6 +1147,7 @@ function ppPrep(dir) {
   const book = document.getElementById('book'); if (!book) return null;
   const pages = ppPages(), D = ppDesk(), step = D ? 2 : 1, total = pages.length, idx = ppIdx(total, D), n = idx + dir * step;
   if (n < 0 || n >= total) return null;
+  book.classList.remove('backside');
   const P = (k) => pages[k] || PP_BLANK; let leaf;
   if (D) {
     if (dir > 0) { ppLayout(book, P(idx), P(idx + 3), D); leaf = ppLeaf(book, P(idx + 1), P(idx + 2)); }
