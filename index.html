@@ -688,7 +688,7 @@ html:lang(en) .tw.nrs .tw-pic.empty .face::after{content:"PHOTO PENDING"}
 
 /* çevirme sırasında pahalı efektleri dondur */
 .turning .pg *{animation-play-state:paused !important}
-.leaf{backface-visibility:visible;contain:layout paint}
+.leaf{backface-visibility:visible;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
 .face{will-change:transform}
 .face .sh,.cast{will-change:opacity}
 .turning .sheet{contain:layout paint}
@@ -1107,7 +1107,8 @@ function ppIdx(total, D) { let i = Number(ppSess('ph-pp-page') || 0); i = Math.m
 // sayfa düğümleri yeniden kullanılır: çevirme bitince alttaki sayfa yeniden çizilmez, olduğu gibi yerine taşınır
 function ppPool(book) {
   const pool = new Map();
-  book.querySelectorAll('.pg').forEach((el) => { if (el._html) pool.set(el._html, el); });
+  // dönen yaprağın (3B katman) içindeki düğümler asla yeniden kullanılmaz: Safari onları aynalı/eğik bırakıyor
+  book.querySelectorAll('.pg').forEach((el) => { if (el._html && !el.closest('.leaf')) pool.set(el._html, el); });
   return pool;
 }
 // komşu açılımların sayfaları görünmez bir katmanda önceden çizilir, çevirme başlar başlamaz hazır olur
@@ -1134,8 +1135,12 @@ function ppLeaf(book, front, back) {
   const leaf = document.createElement('div'); leaf.className = 'leaf';
   leaf.innerHTML = `<div class="face f"><i class="sh"></i><i class="gl"></i></div><div class="face b"><i class="sh"></i><i class="gl"></i></div>`;
   const pool = book._pool || ppPool(book);
+  let cache = book.querySelector('.pp-cache');
+  if (!cache) { cache = document.createElement('div'); cache.className = 'pp-cache'; cache.setAttribute('aria-hidden', 'true'); cache.inert = true; book.appendChild(cache); }
+  // yaprağa kopya konur; asıl düğüm düz (2B) önbellekte kalır, çevirme bitince oradan yerine taşınır
   [[leaf.querySelector('.face.f'), front], [leaf.querySelector('.face.b'), back]].forEach(([face, html]) => {
-    const tmp = document.createElement('div'); ppPut(tmp, html, pool); while (tmp.firstChild) face.insertBefore(tmp.firstChild, face.firstChild);
+    const box = document.createElement('div'); box.className = 'pc'; ppPut(box, html, pool); cache.appendChild(box);
+    const el = box.firstElementChild; if (el) face.insertBefore(el.cloneNode(true), face.firstChild);
   });
   book._pool = null; book.appendChild(leaf); return leaf;
 }
