@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://paralel-hatlar.vercel.app/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Anton&amp;family=Zilla+Slab:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Anton&amp;family=Zilla+Slab:wght@700&amp;family=Cinzel+Decorative:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 <style>
 :root{--sf:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro',Archivo,system-ui,sans-serif}
 /* ===== Ortak temel ===== */
@@ -650,6 +650,55 @@ html:lang(en) .tw.nrs .tw-pic.empty .face::after{content:"PHOTO PENDING"}
 .tw.nrs .tw-flip{font-family:'Courier Prime',monospace;font-weight:700;border-color:#9E2A2B;color:#9E2A2B}
 @media (min-width:900px){.tw.nrs .tw-head{margin:60px 48px 0;padding:36px 40px 32px}.tw.nrs .tw-vert{right:40px;bottom:34px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.tw.nrs .tw-obj .tw-pic{transform:none}}
+/* ===== Kayıp Anıların Anahtarı (PH-347-KAA): gece mavisi, beyaz sis, altın anahtar deliği ===== */
+.tw.kaa{background-color:#102A38;background-image:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(232,223,200,.10),transparent 70%),radial-gradient(ellipse 55% 35% at 8% 48%,rgba(232,223,200,.06),transparent 70%),radial-gradient(ellipse 50% 30% at 96% 78%,rgba(201,163,92,.07),transparent 70%)}
+.tw.kaa::before{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 40% 22% at 30% 30%,rgba(232,223,200,.07),transparent 70%),radial-gradient(ellipse 45% 25% at 72% 62%,rgba(232,223,200,.06),transparent 70%);animation:kaaSis 26s ease-in-out infinite alternate}
+@keyframes kaaSis{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+.tw.kaa>*{position:relative;z-index:1}
+.tw.kaa .tw-ticker{background:#0A1E29;color:#C9A35C;border-color:rgba(201,163,92,.35);font-family:'Cinzel',serif;font-weight:600;letter-spacing:.16em}
+.tw.kaa .tw-head{margin:18px 14px 0;padding:30px 20px 26px;border:1px solid rgba(201,163,92,.55);outline:1px solid rgba(201,163,92,.25);outline-offset:5px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(22,51,74,.92),rgba(16,42,56,.92));overflow:visible;text-align:center}
+.tw.kaa .tw-head::after{content:"";position:absolute;left:50%;bottom:-17px;width:22px;height:34px;margin-left:-11px;background:#102A38;
+  -webkit-mask:radial-gradient(circle at 50% 9px,#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 100%/9px 20px no-repeat;mask:radial-gradient(circle at 50% 9px,#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 100%/9px 20px no-repeat;background-color:#C9A35C;filter:drop-shadow(0 0 8px rgba(201,163,92,.6))}
+.tw.kaa .tw-kick{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#A9A592;font-family:'Cinzel',serif;letter-spacing:.14em}
+.tw.kaa .tw-kick b{color:#C9A35C}
+.tw.kaa .tw-title{color:#E8DFC8;letter-spacing:.01em;line-height:1.02;font-size:clamp(40px,11vw,92px);text-shadow:0 0 28px rgba(232,223,200,.18)}
+.tw.kaa .tw-quote{margin-left:auto;margin-right:auto;font-size:21px;max-width:28ch;color:#E8DFC8}
+.tw.kaa .tw-head .tmono{font-family:'Cinzel',serif!important;letter-spacing:.14em!important}
+.tw.kaa .tw-vert{writing-mode:horizontal-tb;top:auto;bottom:14px;right:14px;padding:6px 9px 5px;border:1px solid #C9A35C;border-radius:3px;color:#C9A35C;background:rgba(201,163,92,.08);font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.08em;transform:rotate(6deg)}
+.tw.kaa .tw-sec>h2{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;color:#C9A35C;border-bottom:1px solid rgba(201,163,92,.4)}
+.tw.kaa .tw-sec>h2 small{color:#A9A592}
+.tw.kaa .tw-sec p{font-size:17px;line-height:1.75}
+.tw.kaa .tw-top>div:first-child>.tw-sec:first-child p:first-of-type::first-letter{float:left;font-family:'Cinzel Decorative',serif;font-weight:700;font-size:3.3em;line-height:.9;margin:.06em .1em 0 0;color:#C9A35C}
+.tw.kaa .tw-facts{border:0;background:none;gap:0 18px}
+.tw.kaa .tw-facts div{border:0;border-bottom:1px solid rgba(201,163,92,.3);padding:12px 0 8px}
+.tw.kaa .tw-facts span{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.12em;color:#C9A35C}
+.tw.kaa .tw-facts b{font-family:'EB Garamond',serif;font-weight:500;font-size:17px}
+.tw.kaa .tw-font{border-bottom:1px solid rgba(201,163,92,.22)}
+.tw.kaa .tw-hero{max-width:440px;margin:44px auto 0;border:0;display:flex;flex-direction:column;align-items:center}
+.tw.kaa .tw-hero img{width:min(80vw,400px);aspect-ratio:1;object-fit:contain;padding:0;filter:drop-shadow(0 0 26px rgba(232,223,200,.22))}
+.tw.kaa .tw-hero .ph{width:min(70vw,320px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(201,163,92,.5);color:#A9A592;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;letter-spacing:.12em}
+.tw.kaa .tw-hero figcaption{text-align:center;font-family:'Cinzel',serif;letter-spacing:.12em;color:#C9A35C}
+.tw.kaa .tw-objs{counter-reset:kaa}
+.tw.kaa .tw-obj{counter-increment:kaa}
+.tw.kaa .tw-obj .bar{display:none}
+.tw.kaa .tw-obj .nm{font-family:'Cinzel',serif;font-weight:600;font-size:14px;letter-spacing:.04em;color:#E8DFC8}
+.tw.kaa .tw-obj .nm span::before{content:counter(kaa,decimal-leading-zero) "  ";color:#C9A35C;letter-spacing:.1em}
+.tw.kaa .tw-obj .sub{font-family:'EB Garamond',serif;font-style:italic;font-size:15px;color:#A9A592}
+.tw.kaa .tw-pic{border:1px solid rgba(201,163,92,.35);background:#16334A;box-shadow:0 18px 30px -18px rgba(0,0,0,.7)}
+.tw.kaa .tw-obj.foto .tw-pic .face img{object-fit:contain}
+.tw.kaa .tw-obj.foto:nth-child(odd) .tw-pic{transform:rotate(-1.3deg)}
+.tw.kaa .tw-obj.foto:nth-child(even) .tw-pic{transform:rotate(1.1deg)}
+.tw.kaa .tw-pic.empty .face{font-size:0;display:flex;align-items:center;justify-content:center}
+.tw.kaa .tw-pic.empty .face::before{display:none}
+.tw.kaa .tw-pic.empty .face::after{content:"GÖRSEL BEKLENİYOR";font:600 10px 'Cinzel',serif;letter-spacing:.18em;color:#A9A592;padding:6px 10px;border:1px dashed rgba(201,163,92,.45)}
+html:lang(en) .tw.kaa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
+.tw.kaa .tw-flat.none span{font-family:'Cinzel',serif;letter-spacing:.14em;color:#A9A592}
+.tw.kaa .tw-ptabs button{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.08em;color:#E8DFC8;border-color:rgba(201,163,92,.4)}
+.tw.kaa .tw-ptabs button[aria-pressed=true]{border-color:#C9A35C;background:rgba(201,163,92,.16);color:#C9A35C}
+.tw.kaa .tw-flip,.tw.kaa .tw-flipb{font-family:'Cinzel',serif;font-weight:600;border-color:#C9A35C;color:#C9A35C}
+@media (min-width:900px){.tw.kaa .tw-head{margin:28px 48px 0;padding:44px 40px 38px}.tw.kaa .tw-vert{bottom:24px;right:28px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.tw.kaa::before{animation:none}.tw.kaa .tw-obj .tw-pic{transform:none}}
 
 
 .tw.pp-visa .tw-pic.empty .face::after{font-size:8px;letter-spacing:.14em;padding:5px 7px;max-width:78%;text-align:center;white-space:normal;line-height:1.4}
@@ -903,7 +952,7 @@ function ppState() {
   return s;
 }
 const ppSess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
-const STAMP_DEFAULTS = { 'ph-347-nmr': 'daire', 'ph-347-hmz': 'altigen', 'ph-347-nrs': 'oval' };
+const STAMP_DEFAULTS = { 'ph-347-nmr': 'daire', 'ph-347-hmz': 'altigen', 'ph-347-nrs': 'oval', 'ph-347-kaa': 'sekizgen' };
 // PH fligranı: logodaki P ve H harfleri (üst blok + alt italik), aralarından geçen ince hat
 const PH_MARK_A = '<g transform="translate(-10.98 0)"><path d="M30.4,5.38c-.59-2.97-2.71-5.31-7.21-5.38h-12.21v11.01h17.74C29,10.68,30.98,8.33,30.4,5.38ZM22.4,8.74h-5.14v-4.14h5.14c1.08.02,1.89.89,1.99,1.85C24.5,7.56,23.67,8.68,22.4,8.74Z"/></g><g transform="translate(4.77 -25.9)"><polygon points="17.15 36.91 17.15 25.9 23.74 25.9 23.74 33.68 32.67 33.68 32.67 25.9 39.23 25.9 39.23 36.91 17.15 36.91"/></g>';
 const PH_MARK_B = '<g transform="translate(-10.98 0)"><path d="M12.62,17.73c-.06.21-.17.43-.35.56-.16.11-.36.14-.56.15q-.38.03-.77.02v.29h6.59l1.74-7.63h-5.2L12.62,17.73Z"/></g><g transform="translate(4.77 -25.9)"><path d="M18.83,36.86q-.84,3.87-1.69,7.74h5.08q.82-3.87,1.65-7.74H18.83Z"/><path d="M33.58,36.86q-.84,3.87-1.69,7.74h5.08q.82-3.87,1.64-7.74H33.58Z"/></g>';
@@ -1959,7 +2008,80 @@ const PROJECTS = [
       }
     }
   }),
-  placeholder('ph-347-kod4', '#2E9E5B', 'ZAMANSIZ', F_('Sedgwick Ave', 400)),
+  Object.assign(placeholder('ph-347-kaa', '#C9A35C', '1991–2026', F_('Cinzel Decorative', 700)), {
+    name: 'Kayıp Anıların Anahtarı', designer: 'Bilgi Yavuz', place: 'Gebze Öğretmen Lojmanları',
+    quote: '“Bazı kapılar odalara değil, unutulmuş anılara açılır.”',
+    story: [
+      'On dört yaşındaki Duru, anne ve babasının ayrılmasının ardından annesi Aylin ile birlikte eski bir devlet lojmanına taşınır. Bir gün posta kutusunda üzerinde 12 numaralı bir etiket bulunan gizemli bir anahtar bulur. Gece uyandığında odasını beyaz bir sisin kapladığını ve kapısında ışıldayan, anahtar deliği biçiminde bir sembol belirdiğini fark eder. Anahtarı kullanarak kapıyı açan Duru, kendisini annesinin 1990’lı yıllardaki çocukluk odasında bulur. Burada keşfettiği eski bir anı kutusundaki mektuplar, fotoğraflar, çocuk çizimleri ve takvim yaprakları aracılığıyla annesinin geçmişine tanıklık eder.',
+      'Duru, bu anılar sayesinde annesinin çocuk yaşta babasından ayrı kalışını, gerçekleşmeyen umutlarını ve yıllarca içinde sakladığı özlemini öğrenir. Ertesi sabah kendi dünyasına döndüğünde anı kutusunun gerçekten var olduğunu keşfeder ve annesiyle geçmişi hakkında konuşmaya başlar. Duru’nun bu gizemli yolculuğu, anne ile kızının birbirlerini daha iyi anlamalarını ve aralarındaki bağın güçlenmesini sağlar. Fantastik öğelerle gerçek yaşamın iç içe geçtiği hikâye; aile bağları, çocukluk özlemleri, geçmişle yüzleşme ve anıların kuşaklar arasındaki birleştirici gücü üzerine kuruludur.'
+    ],
+    fontList: [
+      { name: 'Cinzel Decorative', role: 'Ana başlık', sample: 'Anahtar 12', style: "font-family:'Cinzel Decorative',serif;font-weight:700" },
+      { name: 'Garamond', role: 'Gövde metinleri', sample: 'Aa Ğğ Şş İı 1991', style: "font-family:'EB Garamond',Garamond,serif" },
+      { name: 'Times New Roman', role: 'Resmî belgeler, bilgi satırları', sample: 'Karne · 1991–1992', style: "font-family:'Times New Roman',Times,serif" }
+    ],
+    fontWhy: 'Cinzel Decorative Regular, klasik serif yapısı ve dekoratif karakterleriyle hikâyenin gizemli, fantastik ve nostaljik atmosferini yansıtmak amacıyla ana başlık fontu olarak seçilmiştir. Garamond Regular, gövde metinlerinde geçmişe ait estetik anlayışı desteklemek ve okunabilirliği sağlamak; Times New Roman Regular ise resmî belgelerde ve bilgi satırlarında dönemsel gerçekçilik oluşturmak amacıyla tercih edilmiştir. Poster başlığı, klasik serif harf biçimleri temel alınarak yapay zekâ desteğiyle tasarlanmış özel bir tipografiyle yazıldı.',
+    objects: [
+      { label: 'Anı Kutusu', sub: 'Anıların saklandığı kutu', image: '' },
+      { label: 'Anahtar', sub: '12 numaralı etiketiyle', image: '' },
+      { cls: 'kg', label: 'Aylin’in Babasına Yazdığı Mektup', sub: '', image: '', flat: [] },
+      { cls: 'kg', label: 'Zarf', sub: '', image: '', flat: [] },
+      { cls: 'kg', label: 'Aylin’in Doğum Günü Takvim Yaprağı', sub: '', image: '', flat: [] },
+      { cls: 'kg', label: 'Aylin’in Okul Karnesi', sub: 'Ön ve arka yüz', image: '', flat: [] },
+      { cls: 'kg', label: 'Aylin’in Çizdiği Resim', sub: '', image: '', flat: [] },
+      { label: 'Kurutulmuş Çiçek', sub: '', image: '' },
+      { cls: 'kg foto', label: 'Aylin’in Çocukluk Fotoğrafı', sub: '', image: '', flat: [] },
+      { cls: 'kg foto', label: 'Aylin’in Babasıyla Çocukluk Fotoğrafı', sub: '', image: '', flat: [] },
+      { cls: 'kg', label: 'Poster', sub: 'Başlık: yapay zekâ desteğiyle özel tipografi', image: '', flat: [] }
+    ],
+    objectsNote: '',
+    hero: '', heroCaption: 'Büyülü kapı mührü',
+    lost: '', inspiration: 'Pan’ın Labirenti — Guillermo del Toro, 2006',
+    theme: {
+      vars: { bg: '#102A38', fg: '#E8DFC8', mu: '#A9A592', line: '#2B4655', panel: '#16334A', acc: '#C9A35C', acc2: '#C9A35C', warn: '#C9A35C',
+              display: "'Cinzel Decorative'", body: "'EB Garamond'", mono: "'EB Garamond'", alt: "'Cinzel'",
+              dw: 700, ds: 'normal', dst: '100%', tt: 'none', qf: "'EB Garamond'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Cinzel Decorative'" },
+      cls: 'kaa',
+      vertical: 'Nº 12',
+      ticker: '✦ GEBZE ÖĞRETMEN LOJMANLARI · DAİRE 12 · POSTA KUTUSUNDA BİR ANAHTAR · 1991 – 2026 · BAZI KAPILAR ODALARA DEĞİL, UNUTULMUŞ ANILARA AÇILIR ·',
+      kicker: ['GEBZE ÖĞRETMEN LOJMANLARI · DAİRE 12', '1991 – 2026'],
+      facts: [['DÖNEM', '1991–2026'], ['KURGU YERİ', 'Gebze / Kocaeli'], ['SINIR KAPISI', 'Gebze Öğretmen Lojmanları'], ['ESİN KAYNAĞI', 'Pan’ın Labirenti — Guillermo del Toro, 2006'], ['VİZE NO', 'PH–347–KAA']],
+      arrival: ['GEBZE ÖĞRETMEN LOJMANLARI', '1991 – 2026', '> Kapıda anahtar deliği biçiminde bir ışık beliriyor_'],
+      labels: { story: 'KAPININ ARDINDA', fonts: 'ANILARIN YAZISI', objects: 'ANI KUTUSUNDAN ÇIKANLAR', process: 'SÜREÇ', lost: 'KAYIP ANI' }
+    },
+    en: {
+      name: 'The Key to Lost Memories', designer: 'Bilgi Yavuz', place: 'Gebze Teachers’ Housing', era: '1991–2026',
+      quote: '“Some doors open not onto rooms, but onto forgotten memories.”',
+      story: [
+        'After her parents separate, fourteen-year-old Duru moves with her mother Aylin into an old state housing block. One day she finds a mysterious key in the letterbox, tagged with the number 12. Waking in the night, she sees her room filled with white mist and a glowing keyhole-shaped sign appearing on her door. Opening the door with the key, Duru finds herself in her mother’s childhood bedroom in the 1990s. There, through the letters, photographs, children’s drawings and calendar pages in an old memory box, she witnesses her mother’s past.',
+        'Through these memories Duru learns how her mother was separated from her own father as a child, of her unfulfilled hopes and the longing she carried for years. When she returns to her own world the next morning, she discovers the memory box really exists, and begins to talk with her mother about the past. Duru’s mysterious journey helps mother and daughter understand each other better and strengthens the bond between them. Blending fantasy with everyday life, the story is about family ties, childhood longing, facing the past and the power of memories to bring generations together.'
+      ],
+      fontList: [{ role: 'Main title' }, { role: 'Body text' }, { role: 'Official documents, information lines' }],
+      fontWhy: 'Cinzel Decorative Regular was chosen as the main title face for its classical serif structure and decorative characters, which carry the story’s mysterious, fantastical and nostalgic mood. Garamond Regular supports a sense of the past in the body text while keeping it readable; Times New Roman Regular gives period realism to official documents and information lines. The poster title uses custom lettering designed with AI assistance, based on classical serif letterforms.',
+      objects: [
+        { label: 'Memory Box', sub: 'The box where the memories are kept' },
+        { label: 'Key', sub: 'With its number 12 tag' },
+        { label: 'Aylin’s Letter to Her Father', sub: '' },
+        { label: 'Envelope', sub: '' },
+        { label: 'Aylin’s Birthday Calendar Page', sub: '' },
+        { label: 'Aylin’s School Report Card', sub: 'Front and back' },
+        { label: 'Aylin’s Drawing', sub: '' },
+        { label: 'Dried Flower', sub: '' },
+        { label: 'Aylin’s Childhood Photograph', sub: '' },
+        { label: 'Aylin and Her Father as a Child', sub: '' },
+        { label: 'Poster', sub: 'Title: custom lettering made with AI assistance' }
+      ],
+      heroCaption: 'Enchanted door seal',
+      inspiration: 'Pan’s Labyrinth — Guillermo del Toro, 2006',
+      theme: {
+        ticker: '✦ GEBZE TEACHERS’ HOUSING · FLAT 12 · A KEY IN THE LETTERBOX · 1991 – 2026 · SOME DOORS OPEN NOT ONTO ROOMS, BUT ONTO FORGOTTEN MEMORIES ·',
+        kicker: ['GEBZE TEACHERS’ HOUSING · FLAT 12', '1991 – 2026'], vertical: 'Nº 12',
+        facts: [['PERIOD', '1991–2026'], ['SETTING', 'Gebze / Kocaeli'], ['BORDER GATE', 'Gebze Teachers’ Housing'], ['INSPIRATION', 'Pan’s Labyrinth — Guillermo del Toro, 2006'], ['VISA NO', 'PH–347–KAA']],
+        arrival: ['GEBZE TEACHERS’ HOUSING', '1991 – 2026', '> A keyhole of light appears on the door_'],
+        labels: { story: 'BEHIND THE DOOR', fonts: 'THE LETTERING OF MEMORY', objects: 'FROM THE MEMORY BOX', process: 'PROCESS', lost: 'LOST MEMORY' }
+      }
+    }
+  }),
   placeholder('ph-347-kod5', '#E8A200', '[YIL]', F_('VT323', 400)),
   placeholder('ph-347-kod6', '#8C4FD1', '[YIL]', F_('Archivo', 800, 'normal', '125%')),
   placeholder('ph-347-kod7', '#E46C1F', '[DÖNEM]', F_('IBM Plex Mono', 500)),
