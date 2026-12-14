@@ -222,7 +222,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .pp-home{min-height:100svh;display:flex;flex-direction:column}
 .pp-stage{position:relative;padding:14px 14px 6px;display:flex;justify-content:center;overflow-x:clip}
 .book-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.book-wrap{--bw:min(calc(100vw - 28px), calc((100svh - 250px) * .704 + 12px), 440px)}
+.book-wrap{--pw:min(calc(100vw - 28px), calc((100svh - 250px) * .704 + 12px), 440px);--bw:calc(var(--pw) * 2 - 12px)}
 .book{position:relative;width:var(--bw);display:flex;padding:6px;border-radius:5px;
   background:#16060A;perspective:1500px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
   box-shadow:0 0 0 1px #3E1019;transition:transform 1.05s cubic-bezier(.6,0,.25,1),background-color .5s,box-shadow .5s}
@@ -279,7 +279,7 @@ body{--outer:#1A070C;--bg:#2A0C12;--ink:#F3ECDD;--focus:#C9A45C}
 .cover-pg .cf i{width:.3cqi;height:7cqi;background:#A8823F;opacity:.8}
 .cover-pg .pno,.cover-pg .perf{display:none}
 /* biniş kartı: kapalıyken kapağın arkasından görünür */
-.book-wrap{position:relative;--cw:var(--bw)}
+.book-wrap{position:relative;--cw:var(--pw)}
 .ticket{position:absolute;z-index:0;top:0;left:0;width:0;height:0;cursor:pointer}
 .ticket>.bp-card{position:absolute;left:0;top:0;width:min(88vw,400px);transform-origin:0 0;transform:scale(var(--tks,.5)) rotate(4.5deg);transition:none;filter:drop-shadow(0 10px 18px rgba(6,1,2,.45));pointer-events:auto}
 .ticket .bp-pull,.ticket .bp-perf span{visibility:hidden}
@@ -813,6 +813,12 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .book.backside .sheet.l .pg{border-right:0;border-radius:3px 6px 6px 3px;box-shadow:0 26px 46px rgba(6,1,2,.62),0 6px 12px rgba(6,1,2,.4)}
 .book.backside{transform:translateX(25%)}
 .book.to-back{background-color:transparent !important;box-shadow:none !important;transition:none !important}
+/* telefon: iki sayfalık açılım, ekran bir sayfayı gösterir */
+.leaf{left:50%}
+.cast.r{left:50%}
+.cfr.r{left:50%;border-radius:0 5px 5px 0;clip-path:inset(-80px -80px -80px 0)}
+.book.closed .sheet.l,.book.closed .spine{opacity:0;transition:none}
+@media (max-width:899px){.book{transition:none;flex:0 0 auto}.book-wrap{overflow:visible}}
 </style>
 </head>
 <body class="c-pasaport">
@@ -1094,10 +1100,12 @@ const ppCoverHTML = () => `<div class="pg cover-pg">
 const ppTicketHTML = () => `<div class="ticket" aria-hidden="true" inert>${ppBoardCardHTML()}</div>`;
 const ease = { io: (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2), out: (k) => 1 - Math.pow(1 - k, 3) };
 function ppIdx(total, D) { let i = Number(ppSess('ph-pp-page') || 0); i = Math.max(0, Math.min(total - 1, i)); if (D) i -= i % 2; return i; }
-function ppLayout(book, left, right, D) {
-  book.innerHTML = D ? `<div class="sheet l">${left}</div><div class="sheet r">${right}</div><i class="spine" aria-hidden="true"></i><i class="cast l" aria-hidden="true"></i><i class="cast r" aria-hidden="true"></i>`
-    : `<div class="sheet one">${right}</div><i class="cast r" aria-hidden="true"></i>`;
+// telefonda da kitap iki sayfalık açılımdır; ekran bir sayfayı gösterir, kamera sol/sağ sayfaya kayar
+function ppLayout(book, left, right) {
+  book.innerHTML = `<div class="sheet l">${left}</div><div class="sheet r">${right}</div><i class="spine" aria-hidden="true"></i><i class="cast l" aria-hidden="true"></i><i class="cast r" aria-hidden="true"></i>`;
 }
+const ppCamX = (idx) => (idx % 2 ? -25 : 25);
+const ppCam = (book, x) => { book.style.transform = `translateX(${x.toFixed(3)}%)`; };
 function ppLeaf(book, front, back) {
   const leaf = document.createElement('div'); leaf.className = 'leaf';
   leaf.innerHTML = `<div class="face f">${front}<i class="sh"></i><i class="gl"></i></div><div class="face b">${back}<i class="sh"></i><i class="gl"></i></div>`;
@@ -1114,15 +1122,15 @@ function ppAngle(book, leaf, a, D) {
   gl.forEach((g) => { g.style.transform = `translate3d(${(gp * 100 - 50).toFixed(1)}%,0,0)`; g.style.opacity = go; });
   if (cr) cr.style.opacity = (t < .5 ? lift * .9 : 0).toFixed(3);
   if (cl) cl.style.opacity = (t > .5 ? lift * .9 : 0).toFixed(3);
-  if (!D) leaf.style.opacity = t > .72 ? ((1 - t) / .28).toFixed(3) : '1';
-  if (D && book.classList.contains('to-back')) ppBackFrame(book, t);
+  if (!D) ppCam(book, -25 + 50 * t);
+  if (book.classList.contains('to-back')) ppBackFrame(book, t, D);
 }
 /* arka kapak kapanışı: son yaprak sola döner, sağdaki kitap gövdesi çekilir, kitap ortaya kayar */
-function ppBackFrame(book, t) {
+function ppBackFrame(book, t, D) {
   const cl = (x) => Math.max(0, Math.min(1, x)), e = ease.io(t);
   if (!book._tb) book._tb = [book.querySelector('.cfr.l'), book.querySelector('.cfr.r'), book.querySelector('.sheet.l'), book.querySelector('.spine')];
   const [fl, fr, sl, sp] = book._tb;
-  book.style.transform = `translateX(${(25 * e).toFixed(3)}%)`;
+  if (D) book.style.transform = `translateX(${(25 * e).toFixed(3)}%)`;
   const rOut = 1 - cl((t - .25) / .55), lOut = 1 - cl((t - .8) / .17);
   if (fr) fr.style.opacity = rOut.toFixed(3);
   if (sp) sp.style.opacity = rOut.toFixed(3);
@@ -1150,11 +1158,11 @@ function ppNav(idx, total, D) {
 }
 function ppDraw() {
   const book = document.getElementById('book'); if (!book) return;
-  const pages = ppPages(), D = ppDesk(), idx = ppIdx(pages.length, D);
+  const pages = ppPages(), D = ppDesk(), idx = ppIdx(pages.length, D), s0 = idx - (idx % 2);
   ppSess('ph-pp-page', String(idx));
-  ppLayout(book, pages[idx] || PP_BLANK, (D ? pages[idx + 1] : pages[idx]) || PP_BLANK, D);
-  book.classList.remove('to-back'); book._tb = null; book.style.transform = '';
-  book.classList.toggle('backside', D && idx === pages.length - 1 && /back-cover/.test(pages[idx]));
+  ppLayout(book, pages[s0] || PP_BLANK, pages[s0 + 1] || PP_BLANK);
+  book.classList.remove('to-back'); book._tb = null; book.style.transform = D ? '' : `translateX(${ppCamX(idx)}%)`;
+  book.classList.toggle('backside', idx === pages.length - 1 && /back-cover/.test(pages[idx]));
   ppNav(idx, pages.length, D);
 }
 /* bir çevirme için sahneyi kurar: altta kalan sayfalar + dönen yaprak */
@@ -1162,16 +1170,14 @@ function ppPrep(dir) {
   const book = document.getElementById('book'); if (!book) return null;
   const pages = ppPages(), D = ppDesk(), step = D ? 2 : 1, total = pages.length, idx = ppIdx(total, D), n = idx + dir * step;
   if (n < 0 || n >= total) return null;
+  const P = (k) => pages[k] || PP_BLANK, s0 = idx - (idx % 2); let leaf;
+  // telefonda aynı açılımdaki sol→sağ sayfaya geçiş: yaprak dönmez, kamera kayar
+  if (!D && n - (n % 2) === s0) return { book, pan: true, D, n, x0: ppCamX(idx), x1: ppCamX(n) };
   book.classList.remove('backside');
-  const P = (k) => pages[k] || PP_BLANK; let leaf;
-  if (D) {
-    if (dir > 0) { ppLayout(book, P(idx), P(idx + 3), D); leaf = ppLeaf(book, P(idx + 1), P(idx + 2)); }
-    else { ppLayout(book, P(idx - 2), P(idx + 1), D); leaf = ppLeaf(book, P(idx - 1), P(idx)); }
-  } else {
-    ppLayout(book, '', dir > 0 ? P(idx + 1) : P(idx), D); leaf = ppLeaf(book, dir > 0 ? P(idx) : P(idx - 1), PP_BACK);
-  }
+  if (dir > 0) { ppLayout(book, P(s0), P(s0 + 3)); leaf = ppLeaf(book, P(s0 + 1), P(s0 + 2)); }
+  else { ppLayout(book, P(s0 - 2), P(s0 + 1)); leaf = ppLeaf(book, P(s0 - 1), P(s0)); }
   book.classList.add('turning');
-  if (D && /back-cover/.test(pages[total - 1]) && (dir > 0 ? n : idx) === total - 1) {
+  if (/back-cover/.test(pages[total - 1]) && (dir > 0 ? n : idx) === total - 1) {
     book._tb = null; book.classList.add('to-back');
     const fl = document.createElement('i'), fr = document.createElement('i');
     fl.className = 'cfr l'; fr.className = 'cfr r'; fl.setAttribute('aria-hidden', 'true'); fr.setAttribute('aria-hidden', 'true');
@@ -1180,12 +1186,18 @@ function ppPrep(dir) {
   const st = { book, leaf, D, n, a0: dir > 0 ? 0 : -180, a1: dir > 0 ? -180 : 0 };
   ppAngle(book, leaf, st.a0, D); return st;
 }
+function ppStep(st, p) { if (st.pan) ppCam(st.book, st.x0 + (st.x1 - st.x0) * p); else ppAngle(st.book, st.leaf, st.a0 + (st.a1 - st.a0) * p, st.D); }
+function ppRun(st, p0, p1, ms, fn, done) {
+  const t0 = performance.now();
+  const step = (now) => { const k = Math.min(1, (now - t0) / ms); ppStep(st, p0 + (p1 - p0) * fn(k)); if (k < 1) requestAnimationFrame(step); else done(); };
+  requestAnimationFrame(step);
+}
 function ppCommit(st) { ppSess('ph-pp-page', String(st.n)); ppDraw(); st.book.classList.remove('turning'); PP.busy = false; }
 function ppGo(dir) {
   if (PP.busy || !document.getElementById('book') || document.querySelector('.book.closed')) return;
   if (reduceMotion()) { const D = ppDesk(), total = ppPages().length, n = ppIdx(total, D) + dir * (D ? 2 : 1); if (n >= 0 && n < total) { ppSess('ph-pp-page', String(n)); ppDraw(); } return; }
   const st = ppPrep(dir); if (!st) return; PP.busy = true;
-  ppAnim(st.book, st.leaf, st.a0, st.a1, st.book.classList.contains('to-back') ? 1300 : st.D ? 950 : 820, ease.io, st.D, () => ppCommit(st));
+  ppRun(st, 0, 1, st.pan ? 560 : st.book.classList.contains('to-back') ? 1300 : st.D ? 950 : 1000, ease.io, () => ppCommit(st));
 }
 function ppBindDrag(book) {
   let d = null;
@@ -1198,16 +1210,16 @@ function ppBindDrag(book) {
       d.dir = dx < 0 ? 1 : -1; d.st = ppPrep(d.dir); if (!d.st) { d = null; return; }
       PP.busy = true; PP.dragged = true; try { book.setPointerCapture(e.pointerId); } catch (err) {}
     }
-    const W = book.clientWidth / (d.st.D ? 2 : 1);
+    const W = book.clientWidth / 2;
     d.p = Math.max(0, Math.min(1, (d.dir > 0 ? -dx : dx) / (W * 1.05)));
     const now = performance.now(); d.v = (e.clientX - d.lx) / Math.max(1, now - d.lt); d.lx = e.clientX; d.lt = now;
-    ppAngle(book, d.st.leaf, d.st.a0 + (d.st.a1 - d.st.a0) * d.p, d.st.D);
+    ppStep(d.st, d.p);
   });
   const end = () => {
     if (!d) return; const s = d; d = null; if (!s.st) return;
     const fling = (s.dir > 0 ? -s.v : s.v) > .45, done = s.p > .33 || fling;
-    const from = s.st.a0 + (s.st.a1 - s.st.a0) * s.p, to = done ? s.st.a1 : s.st.a0;
-    ppAnim(book, s.st.leaf, from, to, 160 + 520 * Math.abs(to - from) / 180, ease.out, s.st.D, () => { if (done) ppCommit(s.st); else { ppDraw(); book.classList.remove('turning'); PP.busy = false; } });
+    const to = done ? 1 : 0;
+    ppRun(s.st, s.p, to, 160 + 520 * Math.abs(to - s.p), ease.out, () => { if (done) ppCommit(s.st); else { ppDraw(); book.classList.remove('turning'); PP.busy = false; } });
   };
   book.addEventListener('pointerup', end); book.addEventListener('pointercancel', end);
   book.addEventListener('dragstart', (e) => e.preventDefault());
@@ -1216,7 +1228,7 @@ function ppBindDrag(book) {
 }
 function ppPlaceTicket() {
   const tk = document.querySelector('.ticket'), wrap = document.querySelector('.book-wrap'), book = document.getElementById('book'); if (!tk || !wrap || !book) return;
-  const cw = ppDesk() ? book.offsetWidth / 2 : book.offsetWidth, card = tk.firstElementChild, k = (cw * .64) / card.offsetWidth;
+  const cw = book.offsetWidth / 2, card = tk.firstElementChild, k = (cw * .64) / card.offsetWidth;
   tk.style.setProperty('--tks', k.toFixed(4));
   tk.style.left = `${wrap.offsetWidth / 2 - cw / 2 + cw * .28}px`; tk.style.top = '0px';
 }
@@ -1224,16 +1236,16 @@ window.addEventListener('resize', () => ppPlaceTicket());
 function ppShowCover(book) {
   const pages = ppPages(), D = ppDesk();
   ppSess('ph-pp-page', '0'); ppDraw();
-  book.classList.add('closed');
+  book.classList.add('closed'); if (!D) ppCam(book, -25);
   ppPlaceTicket();
-  const leaf = ppLeaf(book, ppCoverHTML(), D ? pages[0] : PP_ENDPAPER); leaf.classList.add('cover');
+  const leaf = ppLeaf(book, ppCoverHTML(), pages[0]); leaf.classList.add('cover');
   leaf.setAttribute('role', 'button'); leaf.setAttribute('tabindex', '0'); leaf.setAttribute('aria-label', tt('Pasaportu aç', 'Open passport'));
   ppAngle(book, leaf, 0, D);
   const open = (after) => {
     if (PP.busy) return; PP.busy = true; ppSess('ph-pp-open', '1');
     document.querySelector('.book-wrap').classList.remove('is-closed');
     const tk = document.querySelector('.ticket'); if (tk) { tk.classList.add('tuck'); setTimeout(() => tk.remove(), 700); }
-    if (reduceMotion()) { book.classList.remove('closed'); leaf.remove(); PP.busy = false; if (typeof after === 'function') after(); return; }
+    if (reduceMotion()) { book.classList.remove('closed'); leaf.remove(); ppDraw(); PP.busy = false; if (typeof after === 'function') after(); return; }
     book.classList.add('turning');
     requestAnimationFrame(() => book.classList.remove('closed'));
     ppAnim(book, leaf, 0, -180, D ? 1250 : 1050, ease.io, D, () => { leaf.remove(); ppDraw(); book.classList.remove('turning'); PP.busy = false; if (typeof after === 'function') after(); });
@@ -1262,15 +1274,15 @@ function ppCloseCover(book) {
   book.classList.add('closing');
   const frL = document.createElement('i'), frR = document.createElement('i');
   frL.className = 'cfr l'; frR.className = 'cfr r'; frL.setAttribute('aria-hidden', 'true'); frR.setAttribute('aria-hidden', 'true');
-  book.prepend(frR); if (D) book.prepend(frL);
-  const leaf = ppLeaf(book, ppCoverHTML(), D ? pages[0] : PP_ENDPAPER); leaf.classList.add('cover');
+  book.prepend(frR); book.prepend(frL);
+  const leaf = ppLeaf(book, ppCoverHTML(), pages[0]); leaf.classList.add('cover');
   const cl = (x) => Math.max(0, Math.min(1, x));
-  const under = book.querySelector(D ? '.sheet.r' : '.sheet.one');
+  const under = book.querySelector('.sheet.r');
   const frame = (e) => {
     // telefonda kapak sayfanın dışından değil, yandan süzülerek gelir
-    ppAngle(book, leaf, D ? -180 + 180 * e : -125 * (1 - e), D);
-    if (!D) leaf.style.opacity = cl(e / .14).toFixed(3);
-    if (D) { book.style.transform = `translateX(${(-25 * e).toFixed(3)}%)`; frL.style.opacity = (1 - cl(e / .35)).toFixed(3); }
+    ppAngle(book, leaf, -180 + 180 * e, D);
+    if (D) book.style.transform = `translateX(${(-25 * e).toFixed(3)}%)`;
+    frL.style.opacity = (1 - cl(e / .35)).toFixed(3);
     if (under) under.style.opacity = (1 - cl((e - .72) / .2)).toFixed(3);
     frR.style.opacity = (1 - cl((e - .72) / .28)).toFixed(3);
     wrap.style.height = `${(h0 + (h1 - h0) * e).toFixed(2)}px`;
@@ -1278,7 +1290,7 @@ function ppCloseCover(book) {
     fades.forEach((el) => { el.style.opacity = (1 - cl(e / .3)).toFixed(3); });
   };
   frame(0);
-  const ms = D ? 1300 : 1100, t0 = performance.now();
+  const ms = D ? 1300 : 1200, t0 = performance.now();
   const step = (now) => {
     const k = cl((now - t0) / ms); frame(ease.io(k));
     if (k < 1) { requestAnimationFrame(step); return; }
