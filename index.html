@@ -891,14 +891,27 @@ function stampSVG(p, o = {}) {
   const shape = (p.stamp && p.stamp.shape) || 'daire';
   const color = o.mono ? '#000' : ((p.stamp && p.stamp.color) || p.color || '#4E1521');
   const no = o.no || '00', date = o.date || '', ink = o.ink !== false, seed = hashCode(p.code) % 97 + 1;
-  const f = p.face || { family: 'Archivo', weight: 700, style: 'normal', stretch: '100%' };
+  const f = (p.stamp && p.stamp.face) || p.face || { family: 'Archivo', weight: 700, style: 'normal', stretch: '100%' };
   const nameLen = Math.max(4, String(p.name).length);
   const wide = shape === 'dikdortgen' || shape === 'oval';
   const W = wide ? 280 : 220, H = wide ? 180 : 220, cx = W / 2, cy = H / 2;
   const stretchK = parseFloat(f.stretch) > 100 ? parseFloat(f.stretch) / 100 : 1;
   const fs = Math.min(wide ? 40 : 34, (wide ? 200 : 136) / (nameLen * 0.56 * stretchK));
   const fid = `ink-${xmlEsc(p.code)}-${o.uid || 0}`;
-  const nameT = `<text x="${cx}" y="${cy + fs * 0.34}" text-anchor="middle" font-family="${xmlEsc(f.family)}" font-weight="${f.weight}" font-style="${f.style}" font-stretch="${f.stretch}" font-size="${fs.toFixed(1)}" fill="${color}">${xmlEsc(p.name)}</text>`;
+  // uzun adlar (dar damgalarda) iki satıra bölünür, böylece küçülüp okunmaz hale gelmez
+  const words = String(p.name).split(/\s+/);
+  let lines = [String(p.name)];
+  if (!wide && nameLen > 14 && words.length > 1) {
+    let best = null;
+    for (let k = 1; k < words.length; k++) { const l = [words.slice(0, k).join(' '), words.slice(k).join(' ')]; const m = Math.max(l[0].length, l[1].length); if (!best || m < best.m) best = { l, m }; }
+    lines = best.l;
+  }
+  const two = lines.length === 2;
+  const fs2 = two ? Math.min(24, 150 / (Math.max(lines[0].length, lines[1].length) * 0.6 * stretchK)) : fs;
+  const tAttr = `text-anchor="middle" font-family="${xmlEsc(f.family)}" font-weight="${f.weight}" font-style="${f.style}" font-stretch="${f.stretch}" font-size="${fs2.toFixed(1)}" fill="${color}"`;
+  const nameT = two
+    ? `<text x="${cx}" y="${(cy - fs2 * 0.12).toFixed(1)}" ${tAttr}>${xmlEsc(lines[0])}</text><text x="${cx}" y="${(cy + fs2 * 0.92).toFixed(1)}" ${tAttr}>${xmlEsc(lines[1])}</text>`
+    : `<text x="${cx}" y="${cy + fs * 0.34}" ${tAttr}>${xmlEsc(p.name)}</text>`;
   const small = (y, t, size = 10, maxW = 0) => {
     // mono yazı genişliği tahmini: karakter başına 0,6 em + harf aralığı; sığmazsa ayrılan genişliğe sıkıştır
     const est = String(t).length * (size * 0.6 + 1.6), fit = maxW && est > maxW;
@@ -1762,7 +1775,7 @@ const CONCEPT = {
     }
   },
   frame(p, i) {
-    const s = ppState(), n = Object.keys(s.stamps).length;
+    const s = ppState(), n = PROJECTS.filter((q) => s.stamps[q.code]).length;
     const d = s.stamps[p.code], own = !p.theme;
     const mark = own ? `<div class="pp-vmark ${d ? 'got' : ''}" aria-hidden="true">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'v' })}</span>` : PP_GHOST(p)}</div>
       <div class="pp-vholo" aria-hidden="true"></div>` : '';
@@ -1772,7 +1785,7 @@ const CONCEPT = {
   arrivalClass: 'a-pasaport', arrivalOut: '3s',
   arrival(p, i) {
     if (CONCEPT._fresh === null) return '';
-    const s = ppState(), n = Object.keys(s.stamps).length;
+    const s = ppState(), n = PROJECTS.filter((q) => s.stamps[q.code]).length;
     return `<div class="apg"><span class="mono k">${LABEL(p)}</span>
       <span class="vn" style="${faceCSS(p.face)}">${esc(p.name)}</span>
       <span class="slot"><i class="ashadow" aria-hidden="true"></i>
@@ -2011,6 +2024,7 @@ const PROJECTS = [
   }),
   Object.assign(placeholder('ph-347-kaa', '#C9A35C', '1991–2026', F_('Cinzel Decorative', 700)), {
     name: 'Kayıp Anıların Anahtarı', designer: 'Bilgi Yavuz', place: 'Gebze Öğretmen Lojmanları',
+    stamp: { shape: 'sekizgen', color: '#0F3550', face: F_('Cinzel', 700) },
     quote: '“Bazı kapılar odalara değil, unutulmuş anılara açılır.”',
     story: [
       'On dört yaşındaki Duru, anne ve babasının ayrılmasının ardından annesi Aylin ile birlikte eski bir devlet lojmanına taşınır. Bir gün posta kutusunda üzerinde 12 numaralı bir etiket bulunan gizemli bir anahtar bulur. Gece uyandığında odasını beyaz bir sisin kapladığını ve kapısında ışıldayan, anahtar deliği biçiminde bir sembol belirdiğini fark eder. Anahtarı kullanarak kapıyı açan Duru, kendisini annesinin 1990’lı yıllardaki çocukluk odasında bulur. Burada keşfettiği eski bir anı kutusundaki mektuplar, fotoğraflar, çocuk çizimleri ve takvim yaprakları aracılığıyla annesinin geçmişine tanıklık eder.',
