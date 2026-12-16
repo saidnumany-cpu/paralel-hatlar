@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://paralel-hatlar.vercel.app/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Anton&amp;family=Zilla+Slab:wght@700&amp;family=Cinzel+Decorative:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Caladea:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&amp;family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Tektur:wdth,wght@75..100,400..900&amp;family=Chakra+Petch:wght@400;500;600;700&amp;family=Kode+Mono:wght@400..700&amp;family=M+PLUS+1+Code:wght@400;700&amp;family=Audiowide&amp;family=Sedgwick+Ave&amp;family=VT323&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Anton&amp;family=Zilla+Slab:wght@700&amp;family=Cinzel+Decorative:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Caladea:ital,wght@0,400;0,700;1,400&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;display=swap" rel="stylesheet">
 <style>
 :root{--sf:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro',Archivo,system-ui,sans-serif}
 /* ===== Ortak temel ===== */
@@ -700,49 +700,52 @@ html:lang(en) .tw.kaa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
 .tw.kaa .tw-flip,.tw.kaa .tw-flipb{font-family:'Cinzel',serif;font-weight:600;border-color:#C9A35C;color:#C9A35C}
 @media (min-width:900px){.tw.kaa .tw-head{margin:28px 48px 0;padding:44px 40px 38px}.tw.kaa .tw-vert{bottom:24px;right:28px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.tw.kaa::before{animation:none}.tw.kaa .tw-obj .tw-pic{transform:none}}
-/* ===== Grand Opéra en Trois Actes (PH-347-OPR): beyaz kâğıt, siyah mürekkep, oymalı başlık, üç perde ===== */
-.tw.opr{background:#FFFFFF;color:#000}
-.tw.opr .tw-ticker{background:#000;color:#fff;border-color:#000;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.18em}
-.tw.opr .tw-head{margin:18px 14px 0;padding:34px 20px 30px;background:#fff;border:3px double #000;outline:1px solid #000;outline-offset:5px;text-align:center;overflow:visible}
-.tw.opr .tw-head::before,.tw.opr .tw-head::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;font:22px/1 'Caladea',serif;color:#000}
+/* ===== Grand Opéra en Trois Actes (PH-347-OPR): şampanya saten zemin, beyaz program kâğıdı, Didone başlık, üç perde ===== */
+.tw.opr{color:#000;background-color:#DCCFB0;background-image:
+  linear-gradient(115deg,rgba(255,250,235,0) 0%,rgba(255,250,235,.45) 12%,rgba(255,250,235,0) 24%,rgba(120,98,60,.18) 36%,rgba(255,250,235,.35) 50%,rgba(120,98,60,.14) 64%,rgba(255,250,235,.4) 78%,rgba(120,98,60,.16) 92%),
+  radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,248,230,.55),transparent 70%);background-attachment:fixed}
+.tw.opr .tw-ticker{background:#0E0C0A;color:#E9DDBF;border-color:#0E0C0A;font-family:'Bodoni Moda',serif;font-weight:600;letter-spacing:.2em}
+.tw.opr .tw-head{margin:18px 14px 0;padding:34px 20px 30px;background:#FFFEFB;border:3px double #000;outline:1px solid #000;outline-offset:5px;text-align:center;overflow:visible;box-shadow:0 0 0 12px #FFFEFB,0 26px 50px -18px rgba(60,44,18,.55)}
+.tw.opr .tw-head::before,.tw.opr .tw-head::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);background:#FFFEFB;padding:0 12px;font:22px/1 'Caladea',serif;color:#000}
 .tw.opr .tw-head::before{top:-14px}
 .tw.opr .tw-head::after{bottom:-14px;transform:translateX(-50%) rotate(180deg)}
-.tw.opr .tw-kick{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#5F5A55;font-family:'Cinzel',serif;letter-spacing:.2em}
-.tw.opr .tw-kick b{color:#000}
-.tw.opr .tw-title{color:#fff;-webkit-text-stroke:1.2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;letter-spacing:.03em;line-height:1.05;font-size:clamp(36px,9.5vw,84px)}
+.tw.opr .tw-kick{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#5F5A55;font-family:'Bodoni Moda',serif;font-weight:500;letter-spacing:.22em}
+.tw.opr .tw-kick b{color:#000;font-weight:700}
+.tw.opr .tw-title{font-family:'Bodoni Moda',serif!important;font-weight:800;font-optical-sizing:auto;text-transform:uppercase;color:#FFFEFB;-webkit-text-stroke:1.3px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;letter-spacing:.02em;line-height:1.02;font-size:clamp(34px,9vw,82px)}
 .tw.opr .tw-quote{margin-left:auto;margin-right:auto;font-size:20px;max-width:30ch;color:#000}
-.tw.opr .tw-head .tmono{font-family:'Cinzel',serif!important;letter-spacing:.16em!important}
-.tw.opr .tw-vert{position:static;display:inline-block;width:max-content;justify-self:center;align-self:center;margin:16px auto 0;writing-mode:horizontal-tb;padding:6px 10px 5px;border:1px dashed #000;border-radius:0;color:#000;background:#fff;font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.14em}
-.tw.opr .tw-sec>h2{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.18em;color:#000;border-bottom:0;padding-bottom:12px;background:linear-gradient(#000,#000) 0 100%/100% 1px no-repeat,linear-gradient(#000,#000) 0 calc(100% - 4px)/100% 1px no-repeat}
-.tw.opr .tw-sec>h2 small{color:#5F5A55}
+.tw.opr .tw-head .tmono{font-family:'Bodoni Moda',serif!important;letter-spacing:.16em!important}
+.tw.opr .tw-vert{position:static;display:inline-block;width:max-content;justify-self:center;align-self:center;margin:16px auto 0;writing-mode:horizontal-tb;padding:6px 10px 5px;border:1px dashed #000;border-radius:0;color:#000;background:#FFFEFB;font-family:'Bodoni Moda',serif;font-weight:700;font-size:12px;letter-spacing:.16em}
+.tw.opr .tw-sec>h2{font-family:'Bodoni Moda',serif;font-weight:700;letter-spacing:.2em;color:#000;border-bottom:0;padding-bottom:12px;background:linear-gradient(#000,#000) 0 100%/100% 1px no-repeat,linear-gradient(#000,#000) 0 calc(100% - 4px)/100% 1px no-repeat}
+.tw.opr .tw-sec>h2 small{color:#4E463A}
 .tw.opr .tw-sec p{font-size:17px;line-height:1.75}
-.tw.opr .tw-top>div:first-child>.tw-sec:first-child p:first-of-type::first-letter{float:left;font-family:'Cinzel Decorative',serif;font-weight:700;font-size:3.4em;line-height:.88;margin:.04em .1em 0 0;color:#000}
+.tw.opr .tw-top>div:first-child>.tw-sec:first-child p:first-of-type::first-letter{float:left;font-family:'Bodoni Moda',serif;font-weight:800;font-size:3.5em;line-height:.86;margin:.04em .1em 0 0;color:#000}
 .tw.opr .tw-facts{border:0;background:none;gap:0 18px}
 .tw.opr .tw-facts div{border:0;padding:12px 0 8px;background:radial-gradient(circle,#000 .7px,transparent 1px) 0 100%/5px 3px repeat-x}
-.tw.opr .tw-facts span{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.14em;color:#000}
+.tw.opr .tw-facts span{font-family:'Bodoni Moda',serif;font-weight:700;letter-spacing:.16em;color:#000}
 .tw.opr .tw-facts b{font-family:'Caladea',serif;font-weight:400;font-size:17px}
-.tw.opr .tw-font{border-bottom:1px solid #D9D4CC}
+.tw.opr .tw-font{border-bottom:1px solid rgba(0,0,0,.18)}
 .tw.opr .tw-hero{max-width:620px;margin:40px auto 0;border:0;display:flex;flex-direction:column;align-items:center}
 .tw.opr .tw-hero img{width:min(86vw,560px);aspect-ratio:auto;object-fit:contain;padding:0;background:transparent}
-.tw.opr .tw-hero .ph{width:min(80vw,420px);aspect-ratio:2/1;border:1px dashed #000;color:#5F5A55;font-family:'Cinzel',serif;letter-spacing:.14em}
-.tw.opr .tw-hero figcaption{text-align:center;font-family:'Cinzel',serif;letter-spacing:.16em;color:#000}
+.tw.opr .tw-hero .ph{width:min(80vw,420px);aspect-ratio:2/1;border:1px dashed #000;color:#4E463A;font-family:'Bodoni Moda',serif;letter-spacing:.14em}
+.tw.opr .tw-hero figcaption{text-align:center;font-family:'Bodoni Moda',serif;letter-spacing:.18em;color:#000}
 .tw.opr .tw-objs{counter-reset:opr}
 .tw.opr .tw-obj{counter-increment:opr}
 .tw.opr .tw-obj .bar{display:none}
-.tw.opr .tw-obj .nm{font-family:'Cinzel',serif;font-weight:700;font-size:14px;letter-spacing:.05em;color:#000}
-.tw.opr .tw-obj .nm span::before{content:counter(opr,decimal-leading-zero) " — ";color:#C2577A;letter-spacing:.06em}
-.tw.opr .tw-obj .sub{font-family:'Caladea',serif;font-style:italic;font-size:15px;color:#5F5A55}
-.tw.opr .tw-pic{border:1px solid #000;outline:1px solid #000;outline-offset:3px;background:#EFE7D3;box-shadow:none}
+.tw.opr .tw-obj .nm{font-family:'Bodoni Moda',serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#000}
+.tw.opr .tw-obj .nm span::before{content:counter(opr,decimal-leading-zero) " — ";color:#A8405F;letter-spacing:.06em}
+.tw.opr .tw-obj .sub{font-family:'Caladea',serif;font-style:italic;font-size:15px;color:#4E463A}
+.tw.opr .tw-pic{border:1px solid #000;outline:1px solid #000;outline-offset:3px;background:#E9DFC6;box-shadow:0 18px 30px -20px rgba(60,44,18,.6)}
 .tw.opr .tw-obj.saten .tw-pic .face img{object-fit:cover}
-.tw.opr .tw-obj.kagit .tw-pic{background:#fff}.tw.opr .tw-obj.kagit .tw-pic .face{inset:14px}.tw.opr .tw-obj.kagit .tw-pic .face img{object-fit:contain}
+.tw.opr .tw-obj .tw-flat .tw-pic .face img{object-fit:contain}.tw.opr .tw-flat .tw-pic{background:#FFFEFB}
+.tw.opr .tw-obj.kagit .tw-pic{background:#FFFEFB}.tw.opr .tw-obj.kagit .tw-pic .face{inset:14px}.tw.opr .tw-obj.kagit .tw-pic .face img{object-fit:contain}
 .tw.opr .tw-pic.empty .face{font-size:0;display:flex;align-items:center;justify-content:center}
 .tw.opr .tw-pic.empty .face::before{display:none}
-.tw.opr .tw-pic.empty .face::after{content:"GÖRSEL BEKLENİYOR";font:700 10px 'Cinzel',serif;letter-spacing:.18em;color:#5F5A55;padding:6px 10px;border:1px dashed #000}
+.tw.opr .tw-pic.empty .face::after{content:"GÖRSEL BEKLENİYOR";font:700 10px 'Bodoni Moda',serif;letter-spacing:.18em;color:#4E463A;padding:6px 10px;border:1px dashed #000}
 html:lang(en) .tw.opr .tw-pic.empty .face::after{content:"IMAGE PENDING"}
-.tw.opr .tw-flat.none span{font-family:'Cinzel',serif;letter-spacing:.14em;color:#5F5A55}
-.tw.opr .tw-ptabs button{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.08em;color:#000;border-color:#000}
-.tw.opr .tw-ptabs button[aria-pressed=true]{background:#000;color:#fff}
-.tw.opr .tw-flip,.tw.opr .tw-flipb{font-family:'Cinzel',serif;font-weight:700;border-color:#000;color:#000}
+.tw.opr .tw-flat.none span{font-family:'Bodoni Moda',serif;letter-spacing:.14em;color:#4E463A}
+.tw.opr .tw-ptabs button{font-family:'Bodoni Moda',serif;font-weight:700;letter-spacing:.08em;color:#000;border-color:#000;background:rgba(255,254,251,.5)}
+.tw.opr .tw-ptabs button[aria-pressed=true]{background:#000;color:#FFFEFB}
+.tw.opr .tw-flip,.tw.opr .tw-flipb{font-family:'Bodoni Moda',serif;font-weight:700;border-color:#000;color:#000}
 @media (min-width:900px){.tw.opr .tw-head{margin:34px 48px 0;padding:48px 40px 42px}.tw.opr .tw-vert{font-size:14px}}
 
 
@@ -2163,16 +2166,16 @@ const PROJECTS = [
       }
     }
   }),
-  Object.assign(placeholder('ph-347-opr', '#C2577A', '1919', F_('Cinzel Decorative', 700)), {
+  Object.assign(placeholder('ph-347-opr', '#C2577A', '1919', F_('Bodoni Moda', 800)), {
     name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier',
-    stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Cinzel Decorative', 700) },
+    stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Bodoni Moda', 800) },
     quote: '“Adımlarınız sizi nereye götürürse götürsün, bilin ki düşüncelerim her ölçüde sizinle.”',
     story: [
       'Savaş sonrası 1919 Paris’inde, Palais Garnier sahnesinde dans eden genç balerin Céleste, baş yıldız Eva’nın baskısı ve gölgesi altında başrole uzanan zorlu bir yolun tam ortasındadır. École de Ballet de Paris’teki ağır disiplin ve sahne gerilimiyle mücadele ederken en büyük dayanağı, orkestra çukurundaki kemancı Julien’in müziği ile Lyon’daki kız kardeşi Jeanne’ın sevgisidir.',
       '15 Kasım’daki büyük prömiyer ve Avrupa turnesi seçmelerinde tüm engellere rağmen sergilediği kusursuz Kuğu Gölü (Le Lac des Cygnes) yorumuyla başkoreograf Monsieur de Valois’yı kendine hayran bırakır. Eva’nın yerini sarsarak hem başrolü hem de Avrupa turnesi pasaportunu kazanan Céleste, sahnenin yeni yıldızı olmanın yanı sıra hayatını değiştirecek büyük bir yolculuğun da kapısını aralar.'
     ],
     fontList: [
-      { name: 'Algerian', role: 'Ana başlıklar, kurum isimleri', sample: 'OPÉRA DE PARIS', style: "font-family:'Cinzel Decorative',serif;font-weight:700;letter-spacing:.04em" },
+      { name: 'Algerian', role: 'Ana başlıklar, kurum isimleri', sample: 'OPÉRA DE PARIS', style: "font-family:'Bodoni Moda',serif;font-weight:800;letter-spacing:.03em" },
       { name: 'Cambria Math', role: 'Gövde metinleri, belgeler', sample: 'Aa Ğğ Şş İı 1919', style: "font-family:Cambria,'Caladea',serif" },
       { name: 'NotreDame de Paris', role: 'Afişin arkasındaki Notre-Dame silüeti', sample: 'Notre-Dame', style: "font-family:'Caladea',serif;font-style:italic" }
     ],
@@ -2183,16 +2186,16 @@ const PROJECTS = [
       { cls: 'saten', label: 'Kimlik Belgesi', sub: 'Carte d’identité · iki sayfa', image: OPR + '03-kimlik-mockup.webp', flat: [{ src: OPR + '03-kimlik-on.webp', label: 'Sol sayfa' }, { src: OPR + '03-kimlik-arka.webp', label: 'Sağ sayfa' }] },
       { cls: 'saten', label: 'Aşk Mektubu ve Zarfı', sub: 'Julien’den Céleste’e, el yazısı', image: OPR + '04-mektup-mockup.webp' },
       { cls: 'saten', label: 'Karşılıklı Dönem Kartpostalları', sub: '3 adet · Lyon’daki Jeanne ile yazışma', image: OPR + '05-kartpostal-mockup.webp', flat: [1, 2, 3].map((n) => ({ src: OPR + '05-kartpostal-' + n + '.webp', label: 'Kartpostal ' + n })) },
-      { cls: 'saten', label: 'Bale Bileti', sub: 'Billet d’entrée · Loge de face Nº 142 · ön ve arka yüz', image: OPR + '06-bilet-mockup.webp', flat: [{ src: OPR + '06-bilet-on.webp', label: 'Ön yüz' }, { src: OPR + '06-bilet-arka.webp', label: 'Arka yüz' }] },
+      { cls: 'saten', label: 'Bale Bileti', sub: 'Billet d’entrée · Loge de face Nº 142 · ön ve arka yüz', image: OPR + '06-bilet-mockup.webp', wide: true, flat: [{ src: OPR + '06-bilet-on.webp', label: 'Ön yüz' }, { src: OPR + '06-bilet-arka.webp', label: 'Arka yüz' }] },
       { cls: 'saten', label: 'Nota Sayfaları', sub: 'Pas de deux · Tchaïkovski', image: OPR + '07-nota-mockup.webp' }
     ],
     objectsNote: '',
     hero: OPR + 'amblem.webp', heroCaption: 'Paris posta damgası',
     lost: '', inspiration: 'The Phantom of the Opera — Joel Schumacher, 2004',
     theme: {
-      vars: { bg: '#FFFFFF', fg: '#000000', mu: '#5F5A55', line: '#1A1A1A', panel: '#F6F3EE', acc: '#000000', acc2: '#C2577A', warn: '#C2577A',
-              display: "'Cinzel Decorative'", body: "'Caladea'", mono: "'Cinzel'", alt: "'Cinzel'",
-              dw: 700, ds: 'normal', dst: '100%', tt: 'none', qf: "'Caladea'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Cinzel Decorative'" },
+      vars: { bg: '#DCCFB0', fg: '#000000', mu: '#4E463A', line: '#1A1A1A', panel: '#E9DFC6', acc: '#000000', acc2: '#A8405F', warn: '#A8405F',
+              display: "'Bodoni Moda'", body: "'Caladea'", mono: "'Bodoni Moda'", alt: "'Bodoni Moda'",
+              dw: 800, ds: 'normal', dst: '100%', tt: 'uppercase', qf: "'Caladea'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Bodoni Moda'" },
       cls: 'opr',
       vertical: 'LOGE Nº 142',
       ticker: '❦ PALAIS GARNIER · ÉCOLE DE BALLET DE PARIS · PREMIÈRE LE SAMEDI 15 NOVEMBRE 1919 · LE LAC DES CYGNES · DIRECTION D’ORCHESTRE M. JULIEN LAURENT · CHORÉGRAPHIE M. DE VALOIS ·',
