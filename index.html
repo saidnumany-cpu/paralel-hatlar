@@ -95,6 +95,7 @@ button{font:inherit;color:inherit}
 .tw-sec p{margin:0;font-size:16px;line-height:1.6;color:color-mix(in srgb,var(--t-fg) 88%,var(--t-bg))}
 .tw-font{display:grid;grid-template-columns:1fr;gap:6px;padding:14px 0;border-bottom:1px solid var(--t-line)}
 .tw-font .smp{font-size:40px;line-height:1.05;overflow-wrap:anywhere}
+.tw-font .smp-img{display:block;height:1.15em;width:auto;max-width:100%;object-fit:contain;object-position:left center}
 .tw-font .meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--t-mono),monospace;font-size:11px;color:var(--t-mu)}
 .tw-font .meta b{color:var(--t-fg);font-weight:600}
 .tw-objs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -2175,7 +2176,7 @@ const PROJECTS = [
       '15 Kasım’daki büyük prömiyer ve Avrupa turnesi seçmelerinde tüm engellere rağmen sergilediği kusursuz Kuğu Gölü (Le Lac des Cygnes) yorumuyla başkoreograf Monsieur de Valois’yı kendine hayran bırakır. Eva’nın yerini sarsarak hem başrolü hem de Avrupa turnesi pasaportunu kazanan Céleste, sahnenin yeni yıldızı olmanın yanı sıra hayatını değiştirecek büyük bir yolculuğun da kapısını aralar.'
     ],
     fontList: [
-      { name: 'Algerian', role: 'Ana başlıklar, kurum isimleri', sample: 'OPÉRA DE PARIS', style: "font-family:'Bodoni Moda',serif;font-weight:800;letter-spacing:.03em" },
+      { name: 'Algerian', role: 'Ana başlıklar, kurum isimleri', sample: 'OPÉRA DE PARIS', img: OPR + 'algerian-ornek.svg', style: "font-family:'Bodoni Moda',serif;font-weight:800;letter-spacing:.03em" },
       { name: 'Cambria Math', role: 'Gövde metinleri, belgeler', sample: 'Aa Ğğ Şş İı 1919', style: "font-family:Cambria,'Caladea',serif" },
       { name: 'NotreDame de Paris', role: 'Afişin arkasındaki Notre-Dame silüeti', sample: 'Notre-Dame', style: "font-family:'Caladea',serif;font-style:italic" }
     ],
@@ -2285,7 +2286,7 @@ function stationPage(p, i) {
   const tick = T.ticker ? `<div class="tw-ticker" aria-hidden="true"><div><span>${esc(T.ticker)}</span><span>${esc(T.ticker)}</span></div></div>` : '';
   let s = 0; const H = (label, small = '') => `<h2><span>${esc(label)}</span>${small ? `<small>${esc(small)}</small>` : ''}</h2>`;
   const story = (Array.isArray(p.story) ? p.story : [p.story]).map((t) => `<p>${esc(t)}</p>`).join('');
-  const fonts = (p.fontList || []).map((f) => `<div class="tw-font"><div class="smp" style="${esc(f.style || faceCSS(p.face))}">${esc(f.sample)}</div>
+  const fonts = (p.fontList || []).map((f) => `<div class="tw-font"><div class="smp" style="${esc(f.style || faceCSS(p.face))}">${f.img ? `<img class="smp-img" src="${esc(f.img)}" alt="${esc(f.sample)}">` : esc(f.sample)}</div>
       <div class="meta"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div></div>`).join('');
   const sided = (o) => o.sides || (o.flat && o.flat.length === 2 && /^(ön|front)/i.test(o.flat[0].label || '') && /^(arka|back)/i.test(o.flat[1].label || ''));
   const objPages = (o) => {
