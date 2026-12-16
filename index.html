@@ -712,6 +712,10 @@ html:lang(en) .tw.kaa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
 .tw.opr .tw-kick{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#5F5A55;font-family:'Bodoni Moda',serif;font-weight:500;letter-spacing:.22em}
 .tw.opr .tw-kick b{color:#000;font-weight:700}
 .tw.opr .tw-title{font-family:'Bodoni Moda',serif!important;font-weight:800;font-optical-sizing:auto;text-transform:uppercase;color:#0E0C0A;-webkit-text-stroke:0;text-shadow:none;letter-spacing:.015em;line-height:1.04;font-size:clamp(32px,8.6vw,80px)}
+.tw.opr .tw-title.tw-title-img{font-size:0;line-height:0;margin:6px auto 2px}
+.tw.opr .tw-title.tw-title-img{grid-column:1/-1;width:100%}
+.tw.opr .tw-title.tw-title-img img{display:block;margin:0 auto;width:min(100%,560px);height:auto}
+@media (min-width:900px){.tw.opr .tw-title.tw-title-img img{width:min(100%,780px)}}
 .tw.opr .tw-quote{margin-left:auto;margin-right:auto;font-size:20px;max-width:30ch;color:#000}
 .tw.opr .tw-head .tmono{font-family:'Bodoni Moda',serif!important;letter-spacing:.16em!important}
 .tw.opr .tw-vert{position:static;display:inline-block;width:max-content;justify-self:center;align-self:center;margin:16px auto 0;writing-mode:horizontal-tb;padding:6px 10px 5px;border:1px dashed #000;border-radius:0;color:#000;background:#FFFEFB;font-family:'Bodoni Moda',serif;font-weight:700;font-size:12px;letter-spacing:.16em}
@@ -2168,7 +2172,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-opr', '#C2577A', '1919', F_('Bodoni Moda', 800)), {
-    name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier', lang: 'fr',
+    name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier', lang: 'fr', titleImg: OPR + 'baslik-algerian.svg',
     stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Caladea', 700) },
     quote: '“Adımlarınız sizi nereye götürürse götürsün, bilin ki düşüncelerim her ölçüde sizinle.”',
     story: [
@@ -2331,7 +2335,7 @@ function stationPage(p, i) {
   ${tick}
   <header class="tw-head">
     <div class="tw-kick"><span>${esc((T.kicker || [])[0] || '')}</span><b>${esc((T.kicker || [])[1] || p.era)}</b></div>
-    <h1 class="tw-title"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${esc(p.name)}</h1>
+    <h1 class="tw-title${p.titleImg ? ' tw-title-img' : ''}"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${p.titleImg ? `<img src="${esc(p.titleImg)}" alt="${esc(p.name)}">` : esc(p.name)}</h1>
     ${T.vertical ? `<div class="tw-vert talt" aria-hidden="true">${esc(T.vertical)}</div>` : ''}
     <p class="tw-quote">${esc(p.quote)}</p>
     <div class="tmono" style="font-size:12px;color:var(--t-mu);letter-spacing:.08em">${esc(p.designer)} ${LABEL(p)}</div>
