@@ -701,17 +701,16 @@ html:lang(en) .tw.kaa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
 @media (min-width:900px){.tw.kaa .tw-head{margin:28px 48px 0;padding:44px 40px 38px}.tw.kaa .tw-vert{bottom:24px;right:28px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.tw.kaa::before{animation:none}.tw.kaa .tw-obj .tw-pic{transform:none}}
 /* ===== Grand Opéra en Trois Actes (PH-347-OPR): şampanya saten zemin, beyaz program kâğıdı, Didone başlık, üç perde ===== */
-.tw.opr{color:#000;background-color:#DCCFB0;background-image:
-  linear-gradient(115deg,rgba(255,250,235,0) 0%,rgba(255,250,235,.45) 12%,rgba(255,250,235,0) 24%,rgba(120,98,60,.18) 36%,rgba(255,250,235,.35) 50%,rgba(120,98,60,.14) 64%,rgba(255,250,235,.4) 78%,rgba(120,98,60,.16) 92%),
-  radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,248,230,.55),transparent 70%);background-attachment:fixed}
+.tw.opr{color:#0E0C0A;background-color:#EDE4D0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 120% 70% at 50% 0%,rgba(255,252,244,.75),transparent 60%),linear-gradient(90deg,rgba(94,72,38,.10),transparent 9%,transparent 91%,rgba(94,72,38,.10))}
+.tw.opr::after{content:'';position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(14,12,10,.55),inset 0 0 0 7px #EDE4D0,inset 0 0 0 8px rgba(14,12,10,.35);z-index:3}
 .tw.opr .tw-ticker{background:#0E0C0A;color:#E9DDBF;border-color:#0E0C0A;font-family:'Bodoni Moda',serif;font-weight:600;letter-spacing:.2em}
-.tw.opr .tw-head{margin:18px 14px 0;padding:34px 20px 30px;background:#FFFEFB;border:3px double #000;outline:1px solid #000;outline-offset:5px;text-align:center;overflow:visible;box-shadow:0 0 0 12px #FFFEFB,0 26px 50px -18px rgba(60,44,18,.55)}
-.tw.opr .tw-head::before,.tw.opr .tw-head::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);background:#FFFEFB;padding:0 12px;font:22px/1 'Caladea',serif;color:#000}
+.tw.opr .tw-head{margin:18px 14px 0;padding:34px 20px 30px;background:#FBF7EE;border:3px double #000;outline:1px solid #000;outline-offset:5px;text-align:center;overflow:visible;box-shadow:0 0 0 12px #FBF7EE,0 26px 50px -18px rgba(60,44,18,.55)}
+.tw.opr .tw-head::before,.tw.opr .tw-head::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);background:#FBF7EE;padding:0 12px;font:22px/1 'Caladea',serif;color:#000}
 .tw.opr .tw-head::before{top:-14px}
 .tw.opr .tw-head::after{bottom:-14px;transform:translateX(-50%) rotate(180deg)}
 .tw.opr .tw-kick{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#5F5A55;font-family:'Bodoni Moda',serif;font-weight:500;letter-spacing:.22em}
 .tw.opr .tw-kick b{color:#000;font-weight:700}
-.tw.opr .tw-title{font-family:'Bodoni Moda',serif!important;font-weight:800;font-optical-sizing:auto;text-transform:uppercase;color:#FFFEFB;-webkit-text-stroke:1.3px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;letter-spacing:.02em;line-height:1.02;font-size:clamp(34px,9vw,82px)}
+.tw.opr .tw-title{font-family:'Bodoni Moda',serif!important;font-weight:800;font-optical-sizing:auto;text-transform:uppercase;color:#0E0C0A;-webkit-text-stroke:0;text-shadow:none;letter-spacing:.015em;line-height:1.04;font-size:clamp(32px,8.6vw,80px)}
 .tw.opr .tw-quote{margin-left:auto;margin-right:auto;font-size:20px;max-width:30ch;color:#000}
 .tw.opr .tw-head .tmono{font-family:'Bodoni Moda',serif!important;letter-spacing:.16em!important}
 .tw.opr .tw-vert{position:static;display:inline-block;width:max-content;justify-self:center;align-self:center;margin:16px auto 0;writing-mode:horizontal-tb;padding:6px 10px 5px;border:1px dashed #000;border-radius:0;color:#000;background:#FFFEFB;font-family:'Bodoni Moda',serif;font-weight:700;font-size:12px;letter-spacing:.16em}
@@ -731,10 +730,10 @@ html:lang(en) .tw.kaa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
 .tw.opr .tw-objs{counter-reset:opr}
 .tw.opr .tw-obj{counter-increment:opr}
 .tw.opr .tw-obj .bar{display:none}
-.tw.opr .tw-obj .nm{font-family:'Bodoni Moda',serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#000}
+.tw.opr .tw-obj .nm{font-family:'Bodoni Moda',serif;font-weight:700;font-size:17px;letter-spacing:.005em;text-transform:none;color:#0E0C0A}
 .tw.opr .tw-obj .nm span::before{content:counter(opr,decimal-leading-zero) " — ";color:#A8405F;letter-spacing:.06em}
 .tw.opr .tw-obj .sub{font-family:'Caladea',serif;font-style:italic;font-size:15px;color:#4E463A}
-.tw.opr .tw-pic{border:1px solid #000;outline:1px solid #000;outline-offset:3px;background:#E9DFC6;box-shadow:0 18px 30px -20px rgba(60,44,18,.6)}
+.tw.opr .tw-pic{border:1px solid #000;outline:1px solid #000;outline-offset:3px;background:#E3D8BF;box-shadow:0 18px 30px -20px rgba(60,44,18,.6)}
 .tw.opr .tw-obj.saten .tw-pic .face img{object-fit:cover}
 .tw.opr .tw-obj .tw-flat .tw-pic .face img{object-fit:contain}.tw.opr .tw-flat .tw-pic{background:#FFFEFB}
 .tw.opr .tw-obj.kagit .tw-pic{background:#FFFEFB}.tw.opr .tw-obj.kagit .tw-pic .face{inset:14px}.tw.opr .tw-obj.kagit .tw-pic .face img{object-fit:contain}
@@ -949,13 +948,14 @@ function stampSVG(p, o = {}) {
   // uzun adlar (dar damgalarda) iki satıra bölünür, böylece küçülüp okunmaz hale gelmez
   const words = String(p.name).split(/\s+/);
   let lines = [String(p.name)];
-  if (!wide && nameLen > 14 && words.length > 1) {
+  const rect = shape === 'dikdortgen';
+  if ((!wide || rect) && nameLen > 14 && words.length > 1) {
     let best = null;
     for (let k = 1; k < words.length; k++) { const l = [words.slice(0, k).join(' '), words.slice(k).join(' ')]; const m = Math.max(l[0].length, l[1].length); if (!best || m < best.m) best = { l, m }; }
     lines = best.l;
   }
   const two = lines.length === 2;
-  const fs2 = two ? Math.min(24, 150 / (Math.max(lines[0].length, lines[1].length) * 0.6 * stretchK)) : fs;
+  const fs2 = two ? Math.min(rect ? 27 : 24, (rect ? 215 : 150) / (Math.max(lines[0].length, lines[1].length) * 0.6 * stretchK)) : fs;
   const tAttr = `text-anchor="middle" font-family="${xmlEsc(f.family)}" font-weight="${f.weight}" font-style="${f.style}" font-stretch="${f.stretch}" font-size="${fs2.toFixed(1)}" fill="${color}"`;
   const nameT = two
     ? `<text x="${cx}" y="${(cy - fs2 * 0.12).toFixed(1)}" ${tAttr}>${xmlEsc(lines[0])}</text><text x="${cx}" y="${(cy + fs2 * 0.92).toFixed(1)}" ${tAttr}>${xmlEsc(lines[1])}</text>`
@@ -973,23 +973,23 @@ function stampSVG(p, o = {}) {
     body = `<circle cx="${cx}" cy="${cy}" r="100" ${sw} stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="72" ${sw} stroke-width="2"/>
       <path id="rp-${fid}" d="M ${cx - 86} ${cy} a 86 86 0 1 1 172 0 a 86 86 0 1 1 -172 0" fill="none"/>
       <text font-family="JetBrains Mono, monospace" font-weight="600" font-size="11.5" letter-spacing="2" fill="${color}"><textPath href="#rp-${fid}" startOffset="0" textLength="532" lengthAdjust="spacing">${xmlEsc(ring)}</textPath></text>
-      ${nameT}${small(cy - 30, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 118)}${small(cy + 38, date, 10)}
+      ${nameT}${small(cy - 30, (p.place || '').toLocaleUpperCase(p.lang || tt('tr', 'en')), 9, 118)}${small(cy + 38, date, 10)}
       <path d="M ${cx - 46} ${cy - 18} H ${cx + 46} M ${cx - 46} ${cy + 22} H ${cx + 46}" ${sw} stroke-width="1.5"/>`;
   } else if (shape === 'altigen') {
     const hex = (r) => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${hex(104)}" ${sw} stroke-width="6"/><polygon points="${hex(90)}" ${sw} stroke-width="2"/>
-      ${small(cy - 52, tt('GİRİŞ', 'ENTRY'))}${small(cy - 34, tt('VİZE ', 'VISA ') + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 140)}${small(cy + 52, date)}`;
+      ${small(cy - 52, tt('GİRİŞ', 'ENTRY'))}${small(cy - 34, tt('VİZE ', 'VISA ') + no, 9)}${nameT}${small(cy + 34, (p.place || '').toLocaleUpperCase(p.lang || tt('tr', 'en')), 9, 140)}${small(cy + 52, date)}`;
   } else if (shape === 'sekizgen') {
     const oct = (r) => [0, 1, 2, 3, 4, 5, 6, 7].map((k) => { const a = Math.PI / 4 * k + Math.PI / 8; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
     body = `<polygon points="${oct(104)}" ${sw} stroke-width="6"/><polygon points="${oct(92)}" ${sw} stroke-width="2" stroke-dasharray="6 4"/>
-      ${small(cy - 48, tt('GİRİŞ', 'ENTRY'))}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 140)}${small(cy + 50, tt('VİZE ', 'VISA ') + no + ' ' + date, 9)}`;
+      ${small(cy - 48, tt('GİRİŞ', 'ENTRY'))}${nameT}${small(cy + 32, (p.place || '').toLocaleUpperCase(p.lang || tt('tr', 'en')), 9, 140)}${small(cy + 50, tt('VİZE ', 'VISA ') + no + ' ' + date, 9)}`;
   } else if (shape === 'oval') {
     body = `<ellipse cx="${cx}" cy="${cy}" rx="134" ry="84" ${sw} stroke-width="6"/><ellipse cx="${cx}" cy="${cy}" rx="120" ry="70" ${sw} stroke-width="2"/>
-      ${small(cy - 40, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no, 10, 170)}${nameT}${small(cy + 31, (p.place || '').toLocaleUpperCase(tt('tr', 'en')), 9, 186)}${small(cy + 47, date, 9, 140)}`;
+      ${small(cy - 40, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no, 10, 170)}${nameT}${small(cy + 31, (p.place || '').toLocaleUpperCase(p.lang || tt('tr', 'en')), 9, 186)}${small(cy + 47, date, 9, 140)}`;
   } else {
     body = `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" ${sw} stroke-width="6"/><rect x="16" y="16" width="${W - 32}" height="${H - 32}" ${sw} stroke-width="2"/>
       <path d="M16 46 H ${W - 16} M16 ${H - 46} H ${W - 16}" ${sw} stroke-width="2"/>
-      ${small(37, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase(tt('tr', 'en')) + ' ' + date, 10, W - 50)}`;
+      ${small(37, tt('GİRİŞ ENTRY VİZE ', 'ENTRY VISA ') + no)}${nameT}${small(H - 25, (p.place || '').toLocaleUpperCase(p.lang || tt('tr', 'en')) + ' ' + date, 10, W - 50)}`;
   }
   const filt = ink ? `<defs><filter id="${fid}" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${seed}" result="n"/>
@@ -2167,8 +2167,8 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-opr', '#C2577A', '1919', F_('Bodoni Moda', 800)), {
-    name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier',
-    stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Bodoni Moda', 800) },
+    name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier', lang: 'fr',
+    stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Caladea', 700) },
     quote: '“Adımlarınız sizi nereye götürürse götürsün, bilin ki düşüncelerim her ölçüde sizinle.”',
     story: [
       'Savaş sonrası 1919 Paris’inde, Palais Garnier sahnesinde dans eden genç balerin Céleste, baş yıldız Eva’nın baskısı ve gölgesi altında başrole uzanan zorlu bir yolun tam ortasındadır. École de Ballet de Paris’teki ağır disiplin ve sahne gerilimiyle mücadele ederken en büyük dayanağı, orkestra çukurundaki kemancı Julien’in müziği ile Lyon’daki kız kardeşi Jeanne’ın sevgisidir.',
@@ -2330,7 +2330,7 @@ function stationPage(p, i) {
   ${tick}
   <header class="tw-head">
     <div class="tw-kick"><span>${esc((T.kicker || [])[0] || '')}</span><b>${esc((T.kicker || [])[1] || p.era)}</b></div>
-    <h1 class="tw-title">${esc(p.name)}</h1>
+    <h1 class="tw-title"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${esc(p.name)}</h1>
     ${T.vertical ? `<div class="tw-vert talt" aria-hidden="true">${esc(T.vertical)}</div>` : ''}
     <p class="tw-quote">${esc(p.quote)}</p>
     <div class="tmono" style="font-size:12px;color:var(--t-mu);letter-spacing:.08em">${esc(p.designer)} ${LABEL(p)}</div>
