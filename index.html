@@ -664,7 +664,7 @@ html:lang(en) .tw.nrs .tw-pic.empty .face::after{content:"PHOTO PENDING"}
   -webkit-mask:radial-gradient(circle at 50% 9px,#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 100%/9px 20px no-repeat;mask:radial-gradient(circle at 50% 9px,#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 100%/9px 20px no-repeat;background-color:#C9A35C;filter:drop-shadow(0 0 8px rgba(201,163,92,.6))}
 .tw.kaa .tw-kick{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#A9A592;font-family:'Cinzel',serif;letter-spacing:.14em}
 .tw.kaa .tw-kick b{color:#C9A35C}
-.tw.kaa .tw-title{color:#E8DFC8;letter-spacing:.01em;line-height:1.02;font-size:clamp(40px,11vw,92px);text-shadow:0 0 28px rgba(232,223,200,.18)}
+.tw.kaa .tw-title{text-transform:uppercase;color:#E8DFC8;letter-spacing:.01em;line-height:1.02;font-size:clamp(40px,11vw,92px);text-shadow:0 0 28px rgba(232,223,200,.18)}
 .tw.kaa .tw-quote{margin-left:auto;margin-right:auto;font-size:21px;max-width:28ch;color:#E8DFC8}
 .tw.kaa .tw-head .tmono{font-family:'Cinzel',serif!important;letter-spacing:.14em!important}
 .tw.kaa .tw-vert{writing-mode:horizontal-tb;top:auto;bottom:14px;right:14px;padding:6px 9px 5px;border:1px solid #C9A35C;border-radius:3px;color:#C9A35C;background:rgba(201,163,92,.08);font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.08em;transform:rotate(6deg)}
@@ -703,7 +703,6 @@ html:lang(en) .tw.kaa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
 @media (prefers-reduced-motion:reduce){.tw.kaa::before{animation:none}.tw.kaa .tw-obj .tw-pic{transform:none}}
 /* ===== Grand Opéra en Trois Actes (PH-347-OPR): şampanya saten zemin, beyaz program kâğıdı, Didone başlık, üç perde ===== */
 .tw.opr{color:#0E0C0A;background-color:#EDE4D0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 120% 70% at 50% 0%,rgba(255,252,244,.75),transparent 60%),linear-gradient(90deg,rgba(94,72,38,.10),transparent 9%,transparent 91%,rgba(94,72,38,.10))}
-.tw.opr::after{content:'';position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(14,12,10,.55),inset 0 0 0 7px #EDE4D0,inset 0 0 0 8px rgba(14,12,10,.35);z-index:3}
 .tw.opr .tw-ticker{background:#0E0C0A;color:#E9DDBF;border-color:#0E0C0A;font-family:'Bodoni Moda',serif;font-weight:600;letter-spacing:.2em}
 .tw.opr .tw-head{margin:18px 14px 0;padding:34px 20px 30px;background:#FBF7EE;border:3px double #000;outline:1px solid #000;outline-offset:5px;text-align:center;overflow:visible;box-shadow:0 0 0 12px #FBF7EE,0 26px 50px -18px rgba(60,44,18,.55)}
 .tw.opr .tw-head::before,.tw.opr .tw-head::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);background:#FBF7EE;padding:0 12px;font:22px/1 'Caladea',serif;color:#000}
@@ -737,11 +736,12 @@ html:lang(en) .tw.kaa .tw-pic.empty .face::after{content:"IMAGE PENDING"}
 .tw.opr .tw-obj .bar{display:none}
 .tw.opr .tw-obj .nm{font-family:'Bodoni Moda',serif;font-weight:700;font-size:17px;letter-spacing:.005em;text-transform:none;color:#0E0C0A}
 .tw.opr .tw-obj .nm span::before{content:counter(opr,decimal-leading-zero) " — ";color:#A8405F;letter-spacing:.06em}
-.tw.opr .tw-obj .sub{font-family:'Caladea',serif;font-style:italic;font-size:15px;color:#4E463A}
-.tw.opr .tw-pic{border:1px solid #000;outline:1px solid #000;outline-offset:3px;background:#E3D8BF;box-shadow:0 18px 30px -20px rgba(60,44,18,.6)}
+.tw.opr .tw-obj .sub{font-family:'Caladea',serif;font-style:italic;font-size:15px;line-height:1.45;letter-spacing:0;color:#4E463A}
+.tw.opr .tw-pic{border:1px solid #0E0C0A;outline:0;background:#E3D8BF;box-shadow:inset 0 0 0 4px #E3D8BF,inset 0 0 0 5px #0E0C0A}
+.tw.opr .tw-pic .face{inset:10px}
 .tw.opr .tw-obj.saten .tw-pic .face img{object-fit:cover}
-.tw.opr .tw-obj .tw-flat .tw-pic .face img{object-fit:contain}.tw.opr .tw-flat .tw-pic{background:#FFFEFB}
-.tw.opr .tw-obj.kagit .tw-pic{background:#FFFEFB}.tw.opr .tw-obj.kagit .tw-pic .face{inset:14px}.tw.opr .tw-obj.kagit .tw-pic .face img{object-fit:contain}
+.tw.opr .tw-obj .tw-flat .tw-pic .face img{object-fit:contain}.tw.opr .tw-flat .tw-pic{background:#FBF7EE;box-shadow:inset 0 0 0 4px #FBF7EE,inset 0 0 0 5px #0E0C0A}
+.tw.opr .tw-obj.kagit .tw-pic .face img{object-fit:contain}
 .tw.opr .tw-pic.empty .face{font-size:0;display:flex;align-items:center;justify-content:center}
 .tw.opr .tw-pic.empty .face::before{display:none}
 .tw.opr .tw-pic.empty .face::after{content:"GÖRSEL BEKLENİYOR";font:700 10px 'Bodoni Moda',serif;letter-spacing:.18em;color:#4E463A;padding:6px 10px;border:1px dashed #000}
@@ -923,6 +923,74 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .pp-cache{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);opacity:.002;pointer-events:none;z-index:-5;overflow:hidden}
 .pp-cache .pc{position:absolute;inset:0;container-type:inline-size;display:flex}
 .pp-cache .pc>.pg{flex:1}
+
+/* Simetrik nesne ızgarası: aynı satırdaki kartların adı, görseli, düğmeleri ve açıklaması aynı hizada */
+.tw-objs{align-items:stretch}
+.tw-obj{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:8px;align-content:start}
+.tw-obj .nm{align-self:end}
+.tw-obj .tw-ctl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.tw-obj .tw-ctl:empty{display:block}
+.tw-obj .tw-ctl .tw-ptabs{margin-top:0;width:100%}
+.tw-obj .tw-meta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tw-obj .tw-media{min-width:0}
+@supports not (grid-template-rows:subgrid){.tw-obj{display:flex;flex-direction:column;gap:8px}}
+
+/* 7. sayfa: sergi sloganı · 8. sayfa: PH logosu üstte, İMÜ logosu altta */
+.done{gap:2.2cqi;justify-content:space-between;padding:2cqi 0 4cqi}
+.done .seal{width:34%}
+.done .seal.wax{width:44%}
+.done b{font-size:5.2cqi;text-transform:uppercase}
+.done p{font-size:3.5cqi}
+.done .fin-m{display:flex;flex-direction:column;align-items:center;gap:1.4cqi;margin-bottom:1cqi}
+.done .fin-logo{display:block;width:34%}.done .fin-logo svg{display:block;width:100%;height:auto}
+.done .fin-m i{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:4.1cqi;line-height:1.3;color:#3E2E2C;max-width:30ch}
+.done .fin-m small{font-size:3cqi;line-height:1.45;color:#6B5A55;max-width:32ch}
+.done .fin-end{font-family:'Playfair Display',serif;font-style:italic;font-size:3.5cqi;color:#8C2A3A;margin-top:1cqi}
+.endp{gap:3.2cqi}
+.endp .endp-logo{width:62%}
+.endp .endp-slogan{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.8cqi;color:#3E2E2C;margin-top:-1cqi}
+.endp .inst{line-height:1.55}
+.endp .endp-venue{font-size:2.9cqi;letter-spacing:.06em;color:#8C2A3A;line-height:1.4}
+.endp .endp-imu{width:34%;margin-top:3cqi;opacity:.85}
+
+/* manifesto */
+.pl-man{text-align:center;padding:6px 4px 20px;margin-bottom:16px;border-bottom:1px solid #C9B89B}
+.pl-man .pm-logo{display:block;width:150px;margin:2px auto 12px}.pl-man .pm-logo svg{display:block;width:100%;height:auto}
+.pl-man .pm-slogan{margin:0 auto;max-width:22ch;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.22;color:#2B1B1E}
+.pl-man .pm-lead{margin:10px auto 0;max-width:30ch;font-size:14px;line-height:1.5;color:#6B5A55}
+.pl-man .pm-more{margin:14px auto 0;max-width:60ch;text-align:left}
+.pl-man .pm-more summary{display:block;width:max-content;margin:0 auto;list-style:none;cursor:pointer;font-size:10px;letter-spacing:.18em;color:#8C2A3A;padding:10px 14px;border:1px solid #C9B89B;background:#FBF6EB}
+.pl-man .pm-more summary::-webkit-details-marker{display:none}
+.pl-man .pm-more[open] summary{margin-bottom:14px}
+.pl-man .pm-more p{margin:0 0 12px;font-size:15px;line-height:1.65;color:#3E2E2C}
+.pl-man .pm-exists{font-family:'Playfair Display',serif;font-style:italic;font-size:17px!important;text-align:center;color:#4E1521!important;margin-top:16px!important}
+.pl-man .pm-board{text-align:center;font-size:13px!important;letter-spacing:.06em;color:#8C2A3A!important}
+.pl-man .pm-cred{display:grid;gap:8px;margin:16px auto 0;max-width:60ch;text-align:left}
+.pl-man .pm-cred div{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:baseline}
+.pl-man .pm-cred dt{font-size:9px;letter-spacing:.16em;color:#8C7B6E}
+.pl-man .pm-cred dd{margin:0;font-size:13px;line-height:1.45;color:#2B1B1E}
+
+/* ===== Hat kimlikleri: her evrene özgü eşik katmanı ===== */
+/* Grand Opéra — başlık kartının arkasına sarkan kadife sahne perdesi */
+.tw.opr{position:relative}
+.tw.opr .tw-ticker{position:relative;z-index:2}
+.tw.opr .tw-curtain{display:block;height:86px;margin-bottom:-16px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2286%22 viewBox=%220 0 120 86%22%3E %3Cdefs%3E%3ClinearGradient id=%22v%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233E070F%22/%3E%3Cstop offset=%22.22%22 stop-color=%22%237A1222%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%239B1B2E%22/%3E%3Cstop offset=%22.78%22 stop-color=%22%237A1222%22/%3E%3Cstop offset=%221%22 stop-color=%22%233E070F%22/%3E%3C/linearGradient%3E %3ClinearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23000%22 stop-opacity=%22.35%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%22.28%22/%3E%3C/linearGradient%3E %3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23E9CB7E%22/%3E%3Cstop offset=%221%22 stop-color=%22%239C7A34%22/%3E%3C/linearGradient%3E%3C/defs%3E %3Cpath d=%22M0 0H120V52Q60 78 0 52Z%22 fill=%22url(%23v)%22/%3E%3Cpath d=%22M0 0H120V52Q60 78 0 52Z%22 fill=%22url(%23s)%22/%3E %3Cpath d=%22M0 52Q60 78 120 52%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%223%22/%3E %3Cg fill=%22url(%23g)%22%3E%3Cpath d=%22M58 64.5h4v6h-4z%22/%3E%3Cpath d=%22M56 70h8l2 14h-12z%22 opacity=%22.95%22/%3E%3C/g%3E %3Cg stroke=%22%239C7A34%22 stroke-width=%221%22 opacity=%22.75%22%3E%3Cpath d=%22M57 72v12M60 72v13M63 72v12%22/%3E%3C/g%3E %3C/svg%3E") 50% 0/120px 86px repeat-x;filter:drop-shadow(0 10px 12px rgba(40,10,10,.35));position:relative;z-index:0}
+.tw.opr .tw-head{position:relative;z-index:1}
+/* Homeostaz — CRT terminal: yoğun tarama çizgisi, köşe kararması, nadir titreme */
+.tw.scan::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse 110% 90% at 50% 50%,transparent 58%,rgba(0,0,0,.55) 100%);animation:crtFlicker 7s steps(1) infinite}
+@keyframes crtFlicker{0%,96%,100%{opacity:1}97%{opacity:.82}98%{opacity:.95}}
+/* Kayıp Anıların Anahtarı — sisin içinde süzülen toz zerreleri */
+.tw.kaa::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(circle,rgba(232,223,200,.9) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(201,163,92,.8) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(232,223,200,.6) 0 .8px,transparent 1.4px);background-size:170px 210px,260px 300px,120px 140px;background-position:10px 20px,80px 140px,40px 60px;animation:kaaDust 38s linear infinite}
+@keyframes kaaDust{to{background-position:40px -190px,40px -160px,70px -80px}}
+@media (prefers-reduced-motion:reduce){.tw.scan::after,.tw.kaa::after{animation:none}}
+
+/* Homeostaz başlığı telefonda bölünmesin */
+.tw.scan .tw-title{overflow-wrap:normal;word-break:keep-all;white-space:nowrap;font-size:clamp(40px,14.2vw,92px)}
+@media (min-width:900px){.tw.scan .tw-title{font-size:clamp(110px,12vw,210px)}}
+
+.tw-obj .tw-ja{min-width:0;max-width:100%}
+.tw-obj .tw-ja summary{white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere;row-gap:2px}
+.tw-obj .tw-ja dl{overflow-wrap:anywhere}
 </style>
 </head>
 <body class="c-pasaport">
@@ -951,6 +1019,7 @@ function stampSVG(p, o = {}) {
   const fs = Math.min(wide ? 40 : 34, (wide ? 200 : 136) / (nameLen * 0.56 * stretchK));
   const fid = `ink-${xmlEsc(p.code)}-${o.uid || 0}`;
   // uzun adlar (dar damgalarda) iki satıra bölünür, böylece küçülüp okunmaz hale gelmez
+  if (CAPS_ONLY(f)) p = Object.assign({}, p, { name: String(p.name).toLocaleUpperCase(tt('tr', 'en')) });
   const words = String(p.name).split(/\s+/);
   let lines = [String(p.name)];
   const rect = shape === 'dikdortgen';
@@ -1197,12 +1266,12 @@ function ppBuildPages() {
     pages.push(pg(`<span class="pt mono">${tt('VİZELER', 'VISAS')}</span>${slots}`, pages.length, 'visas'));
   }
   const missing = PROJECTS.filter((p) => !s.stamps[p.code]);
-  pages.push(pg(n === total ? `<div class="done"><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')}</span>
+  pages.push(pg(n === total ? `<div class="done"><div class="fin-m"><span class="fin-logo">${PH_LOGO()}</span><i>${esc(EX('slogan'))}</i><small>${esc(EX('never'))}</small></div><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')}</span>
       <span class="seal wax">${waxSeal('done', total)}</span>
-      <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} hattın tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} lines are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} ${ppToday()}</span></div>`
-    : `<div class="done locked"><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
-      <b>${tt(`${total - n} hat daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' ')}</span></div>`, pages.length, 'fin'));
-  pages.push(pg(`<div class="endp"><img class="endp-imu" src="doku/imu-logo.webp" alt="${tt('İstanbul Medeniyet Üniversitesi', 'Istanbul Medeniyet University')}" width="1280" height="588" decoding="async"><p class="inst">${['faculty', 'department', 'course', 'term'].map((k) => esc(EX(k))).join('<br>')}</p><span class="endp-logo">${PH_LOGO()}</span><span class="mono">${esc(EXHIBITION.code)}</span></div>`, pages.length, 'end'));
+      <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} hattın tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} lines are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} ${ppToday()}</span><p class="fin-end">${esc(EX('exists'))}</p></div>`
+    : `<div class="done locked"><div class="fin-m"><span class="fin-logo">${PH_LOGO()}</span><i>${esc(EX('slogan'))}</i><small>${esc(EX('never'))}</small></div><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
+      <b>${tt(`${total - n} hat daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' ')}</span><p class="fin-end">${esc(EX('exists'))}</p></div>`, pages.length, 'fin'));
+  pages.push(pg(`<div class="endp"><span class="endp-logo">${PH_LOGO()}</span><i class="endp-slogan">${esc(EX('slogan'))}</i><p class="inst">${esc(EX('faculty'))}<br>${esc(EX('department'))}<br>${esc(EXHIBITION.code)} ${esc(EX('course'))}<br>${esc(EX('term'))}</p><span class="endp-venue">${esc(EX('venue'))}</span><img class="endp-imu" src="doku/imu-logo.webp" alt="${tt('İstanbul Medeniyet Üniversitesi', 'Istanbul Medeniyet University')}" width="1280" height="588" decoding="async"></div>`, pages.length, 'end'));
   // arka kapak: deri, kör baskı PH mührü, altta varaklı logo
   pages.push(`<div class="pg cover-pg back-cover" data-page="${pages.length}" role="img" aria-label="${tt('Pasaportun arka kapağı', 'Back cover of the passport')}">
     <span class="bk-seal">${PH_SEAL('#1E0509', '#1E0509', .7)}</span>
@@ -1749,6 +1818,30 @@ const ppLangSwitch = () => `<span class="lang" role="group" aria-label="${tt('Di
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b && b.dataset.lang !== LANG) { e.preventDefault(); setLang(b.dataset.lang); } });
 
 /* ---------- liste görünümü: bütün hatlar ---------- */
+/* ---------- Sergi manifestosu (Tüm Hatlar görünümünün başında) ---------- */
+const MANIFESTO = {
+  tr: ['GİT 347 Yazı ve Tipografi dersinin öğrencileri, ilham aldıkları bir anlatıdan yola çıkarak kendi hikâyelerini kurguladı ve bu kurgunun içinde var olabilecek nesneleri tasarladı. Gazeteler, menüler, biletler, kimlik kartları, etiketler, ambalajlar; her biri hikâyenin atmosferine, mekânına ve karakterlerine göre seçilen yazıyüzleriyle biçimlendi. Kimi zaman elle çizilmiş tek bir harf bile, bir nesneyi o dünyanın parçası yapmaya yetti.',
+    '“Hat” bir çizgidir; yolculukta bir güzergâhı, geleneğimizde ise yazının kendisini anlatır. Paralel Hatlar’daki her proje, gerçek dünyanın yanından uzanan ayrı bir hat. Hepsi aynı derste, aynı soruyla başladı; her biri başka bir yere, başka bir zamana vardı.',
+    'Her künye bir bilet. Ziyaretçi künyedeki kodu okuttuğunda o hattın damgası dijital pasaportuna basılır ve bir sonraki hatta geçer. Kimi hat geçmişteki bir şehre, kimisi hiçbir zamana ait olmayan bir evrene açılır.'],
+  en: ['Students of the GİT 347 Typography and Lettering course each built a story of their own, starting from a narrative that inspired them, and designed the objects that could exist within that fiction. Newspapers, menus, tickets, ID cards, labels, packaging: each took shape in typefaces chosen for the story’s atmosphere, setting and characters. At times, a single hand-drawn letter was enough to make an object part of its world.',
+    'In Turkish, hat is a line; on a journey it is a route, and in our tradition it is the art of writing itself. Every project in Paralel Hatlar (Parallel Lines) is a separate line running alongside the real world. All of them began in the same course, with the same question; each arrived at a different place, a different time.',
+    'Every label is a ticket. When visitors scan its code, that line’s stamp is printed in their digital passport and they move on to the next line. Some lines lead to a city in the past, others to a world that belongs to no time at all.']
+};
+function manifestoHTML() {
+  const body = (LANG === 'en' ? MANIFESTO.en : MANIFESTO.tr).map((t) => `<p>${esc(t)}</p>`).join('');
+  return `<article class="pl-man" aria-label="${tt('Sergi manifestosu', 'Exhibition manifesto')}">
+    <span class="pm-logo">${PH_LOGO()}</span>
+    <h2 class="pm-slogan">${esc(EX('slogan'))}</h2>
+    <p class="pm-lead">${esc(EX('never'))}</p>
+    <details class="pm-more"><summary class="mono">${tt('MANİFESTOYU OKU', 'READ THE MANIFESTO')}</summary>${body}
+      <p class="pm-exists">${esc(EX('exists'))}</p><p class="pm-board">${tt('Biniş başladı. İyi yolculuklar.', 'Boarding has begun. Enjoy the journey.')}</p></details>
+    <dl class="pm-cred">
+      <div><dt class="mono">${tt('DÜZENLEYEN', 'ORGANISED BY')}</dt><dd>${esc(EX('university'))} · ${esc(EX('faculty'))} · ${esc(EX('department'))}</dd></div>
+      <div><dt class="mono">${tt('DERS', 'COURSE')}</dt><dd>${esc(EXHIBITION.code)} ${tt('Yazı ve Tipografi', 'Typography and Lettering')} · ${esc(EX('term'))}</dd></div>
+      <div><dt class="mono">${tt('KÜRATÖR', 'CURATOR')}</dt><dd>${esc(EX('curator'))}</dd></div>
+      <div><dt class="mono">${tt('TARİH VE YER', 'DATE AND VENUE')}</dt><dd>${esc(EX('venue'))}</dd></div>
+    </dl></article>`;
+}
 function ppListHTML(s) {
   const total = PROJECTS.length, n = PROJECTS.filter((p) => s.stamps[p.code]).length;
   const rows = PROJECTS.map((p, i) => {
@@ -1760,6 +1853,7 @@ function ppListHTML(s) {
       <span class="pl-go" aria-hidden="true">→</span></a></li>`;
   }).join('');
   return `<section class="pl" aria-label="${tt('Bütün hatlar', 'All lines')}">
+    ${manifestoHTML()}
     <div class="pl-head"><div><span class="mono">${tt('HATLAR DİZİNİ', 'INDEX OF LINES')}</span><b>${total} ${tt('hat', 'lines')}</b></div><span class="mono pl-cnt">${n} ${tt('DAMGALI', 'STAMPED')} ${total - n} ${tt('BEKLİYOR', 'TO GO')}</span></div>
     <label class="pl-search"><span class="mono">${tt('ARA', 'SEARCH')}</span><input id="plq" type="search" placeholder="${tt('Hat, öğrenci ya da kod', 'Line, student or code')}" autocomplete="off"></label>
     <ol class="pl-list">${rows}</ol><p class="pl-none mono" id="plnone" hidden>${tt('Eşleşen hat yok.', 'No matching line.')}</p>
@@ -1877,8 +1971,12 @@ const EXHIBITION = {
   department: 'Görsel İletişim Tasarımı Bölümü',
   course: 'Yazı ve Tipografi Dersi Öğrencileri',
   code: 'GİT 347',
-  term: '2026–2027 Eğitim Dönemi',
-  curator: 'Öğr. Gör. Dr. Serra Kızıltaş'
+  term: '2026–2027 Güz Dönemi',
+  curator: 'Öğr. Gör. Dr. Serra Kızıltaş',
+  venue: '23 Aralık 2026 · İMÜ Galeri, Göztepe Kuzey Kampüs',
+  slogan: 'Hiç var olmamış dünyalardan, gerçek yazılar.',
+  never: 'Bu biletler hiç kesilmedi. Ve bu hikâyeler hiç yaşanmadı.',
+  exists: 'Hiçbiri yaşanmadı ama hepsi, yazıldığı için var.'
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* ---------- dil: Türkçe / English ---------- */
@@ -1886,7 +1984,9 @@ let LANG = (() => { try { const v = localStorage.getItem('ph-lang'); if (v === '
 document.documentElement.lang = LANG;
 const tt = (tr, en) => (LANG === 'en' && en != null ? en : tr);
 const EXHIBITION_EN = { university: 'Istanbul Medeniyet University', faculty: 'Faculty of Art, Design and Architecture', department: 'Department of Visual Communication Design',
-  course: 'Typography and Lettering Course Students', term: '2026–2027 Academic Year', curator: 'Lect. Dr. Serra Kızıltaş' };
+  course: 'Typography and Lettering Course Students', term: 'Fall 2026–27', curator: 'Lect. Dr. Serra Kızıltaş',
+  venue: '23 December 2026 · İMÜ Gallery, Göztepe North Campus', slogan: 'Real type from worlds that never were.',
+  never: 'These tickets were never torn. And these stories were never lived.', exists: 'None of it happened, yet all of it exists, because it was written.' };
 const EX = (k) => tt(EXHIBITION[k], EXHIBITION_EN[k]);
 function setLang(l) { LANG = l; try { localStorage.setItem('ph-lang', l); } catch (e) {} document.documentElement.lang = l; if (typeof CONCEPT !== 'undefined' && CONCEPT.onLang) CONCEPT.onLang(); render(true); }
 // projenin İngilizce katmanı: p.en alanları (diziler eleman eleman) Türkçenin üstüne yazılır
@@ -2015,11 +2115,11 @@ const PROJECTS = [
     ],
     fontList: [
       { name: 'Courier', role: 'Daktilo metinleri, başlıklar, ilaç etiketleri', sample: 'ST. JUDE 1962', style: "font-family:'Courier Prime',monospace;font-weight:700" },
-      { name: 'Times New Roman', role: 'Dönemin gazete metinleri', sample: 'Aa Ğğ Şş İı 1962', style: "font-family:'Times New Roman',Times,'Libre Baskerville',serif" },
-      { name: 'Impact', role: 'Dikkat çekici başlıklar, afişler', sample: 'VOLUNTEERS', style: "font-family:Impact,'Anton',sans-serif;letter-spacing:.01em" },
-      { name: 'Trade Gothic', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı 13 Ekim', style: "font-family:'Trade Gothic Bold Condensed No. 20','Trade Gothic','Archivo',sans-serif;font-weight:700;font-stretch:75%" },
-      { name: 'Clarendon Book', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', style: "font-family:'Clarendon','Zilla Slab',serif;font-weight:700" },
-      { name: 'Baskerville', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', style: "font-family:Baskerville,'Libre Baskerville',serif" }
+      { name: 'Times New Roman', role: 'Dönemin gazete metinleri', sample: 'Aa Ğğ Şş İı 1962', img: 'hatlar/nurse-of-62/font-times.svg', style: "font-family:'Times New Roman',Times,'Libre Baskerville',serif" },
+      { name: 'Impact', role: 'Dikkat çekici başlıklar, afişler', sample: 'VOLUNTEERS', img: 'hatlar/nurse-of-62/font-impact.svg', style: "font-family:Impact,'Anton',sans-serif;letter-spacing:.01em" },
+      { name: 'Trade Gothic', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Bb Cc 13 Oct 1962', img: 'hatlar/nurse-of-62/font-tradegothic.svg', style: "font-family:'Trade Gothic Bold Condensed No. 20','Trade Gothic','Archivo',sans-serif;font-weight:700;font-stretch:75%" },
+      { name: 'Clarendon Book', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', img: 'hatlar/nurse-of-62/font-clarendon.svg', style: "font-family:'Clarendon','Zilla Slab',serif;font-weight:700" },
+      { name: 'Baskerville', role: 'Destekleyici metin ve tasarım alanları', sample: 'Aa Ğğ Şş İı', img: 'hatlar/nurse-of-62/font-baskerville.svg', style: "font-family:Baskerville,'Libre Baskerville',serif" }
     ],
     fontWhy: 'Courier, daktilo görünümü oluşturmak amacıyla metinlerde, bazı başlıklarda ve ilaç şişelerinin etiketlerinde kullanılmıştır. Impact, kalın ve güçlü karakteri sayesinde dikkat çekici başlıklarda tercih edilirken Trade Gothic, Clarendon Book ve Baskerville farklı metin ve tasarım alanlarında destekleyici fontlar olarak kullanılmıştır. Times New Roman ise dönemin gazete estetiğini yansıtmak için tercih edilerek projenin 1962 atmosferini güçlendirmiştir.',
     objects: [
@@ -2107,7 +2207,7 @@ const PROJECTS = [
     fontList: [
       { name: 'Cinzel Decorative', role: 'Ana başlık', sample: 'Anahtar 12', style: "font-family:'Cinzel Decorative',serif;font-weight:700" },
       { name: 'Garamond', role: 'Gövde metinleri', sample: 'Aa Ğğ Şş İı 1991', style: "font-family:'EB Garamond',Garamond,serif" },
-      { name: 'Times New Roman', role: 'Resmî belgeler, bilgi satırları', sample: 'Karne · 1991–1992', style: "font-family:'Times New Roman',Times,serif" }
+      { name: 'Times New Roman', role: 'Resmî belgeler, bilgi satırları', sample: 'Karne · 1991–1992', img: KAA + 'font-times.svg', style: "font-family:'Times New Roman',Times,serif" }
     ],
     fontWhy: 'Cinzel Decorative Regular, klasik serif yapısı ve dekoratif karakterleriyle hikâyenin gizemli, fantastik ve nostaljik atmosferini yansıtmak amacıyla ana başlık fontu olarak seçilmiştir. Garamond Regular, gövde metinlerinde geçmişe ait estetik anlayışı desteklemek ve okunabilirliği sağlamak; Times New Roman Regular ise resmî belgelerde ve bilgi satırlarında dönemsel gerçekçilik oluşturmak amacıyla tercih edilmiştir. Poster başlığı, klasik serif harf biçimleri temel alınarak yapay zekâ desteğiyle tasarlanmış özel bir tipografiyle yazıldı.',
     objects: [
@@ -2182,7 +2282,7 @@ const PROJECTS = [
     fontList: [
       { name: 'Algerian', role: 'Ana başlıklar, kurum isimleri', sample: 'OPÉRA DE PARIS', img: OPR + 'algerian-ornek.svg', style: "font-family:'Bodoni Moda',serif;font-weight:800;letter-spacing:.03em" },
       { name: 'Cambria Math', role: 'Gövde metinleri, belgeler', sample: 'Aa Ğğ Şş İı 1919', style: "font-family:Cambria,'Caladea',serif" },
-      { name: 'NotreDame de Paris', role: 'Afişin arkasındaki Notre-Dame silüeti', sample: 'Notre-Dame', style: "font-family:'Caladea',serif;font-style:italic" }
+      { name: 'NotreDame de Paris', role: 'Afişin arkasındaki Notre-Dame silüeti', sample: 'Notre-Dame', img: OPR + 'font-notredame.webp', imgH: 3.2, style: "font-family:'Caladea',serif;font-style:italic" }
     ],
     fontWhy: '1919 Paris’inin görkemli ve nostaljik opera atmosferini kurmak amacıyla ana başlıklarda ve kurum isimlerinde, dönemin tiyatro ve litografi afişlerini çağrıştıran oymalı ve dekoratif yapısıyla Algerian kullanıldı. Paris’in ikonik yapılarından Notre-Dame, NotreDame de Paris adlı yazı karakteriyle afişin arka planına yerleştirildi.',
     objects: [
@@ -2201,7 +2301,7 @@ const PROJECTS = [
       vars: { bg: '#DCCFB0', fg: '#000000', mu: '#4E463A', line: '#1A1A1A', panel: '#E9DFC6', acc: '#000000', acc2: '#A8405F', warn: '#A8405F',
               display: "'Bodoni Moda'", body: "'Caladea'", mono: "'Bodoni Moda'", alt: "'Bodoni Moda'",
               dw: 800, ds: 'normal', dst: '100%', tt: 'uppercase', qf: "'Caladea'", qw: 400, qs: 'italic', qtt: 'none', hfont: "'Bodoni Moda'" },
-      cls: 'opr',
+      cls: 'opr', curtain: true,
       vertical: 'LOGE Nº 142',
       ticker: '❦ PALAIS GARNIER · ÉCOLE DE BALLET DE PARIS · PREMIÈRE LE SAMEDI 15 NOVEMBRE 1919 · LE LAC DES CYGNES · DIRECTION D’ORCHESTRE M. JULIEN LAURENT · CHORÉGRAPHIE M. DE VALOIS ·',
       kicker: ['PALAIS GARNIER · OPÉRA DE PARIS', 'SAISON 1919'],
@@ -2276,7 +2376,9 @@ Object.assign(PROJECTS[1].en, { name: 'Homeostaz', designer: 'Said Numan Yücel'
 const NUM = (n) => String(n).padStart(2, '0');
 const SHORT = (p) => /kod\d*$/.test(p.code) ? '[KOD]' : p.code.split('-').pop().toUpperCase();
 const LABEL = (p) => SHORT(p) === '[KOD]' ? 'PH–347–[KOD]' : p.code.toUpperCase().replace(/-/g, '–');
-const faceCSS = (f) => f ? `font-family:'${f.family}',serif;font-weight:${f.weight};font-style:${f.style};font-stretch:${f.stretch}` : '';
+// Cinzel ailesinde küçük harfler küçük büyük harf olarak çizilir ve 'ı' yoktur: metni dilin kuralıyla büyük harfe çevir
+const CAPS_ONLY = (f) => !!f && /^Cinzel/.test(f.family);
+const faceCSS = (f) => f ? `font-family:'${f.family}',serif;font-weight:${f.weight};font-style:${f.style};font-stretch:${f.stretch}${CAPS_ONLY(f) ? ';text-transform:uppercase' : ''}` : '';
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const themeOf = (p, i) => p.theme || CONCEPT.defaultTheme(p, i);
 
@@ -2290,14 +2392,13 @@ function stationPage(p, i) {
   const tick = T.ticker ? `<div class="tw-ticker" aria-hidden="true"><div><span>${esc(T.ticker)}</span><span>${esc(T.ticker)}</span></div></div>` : '';
   let s = 0; const H = (label, small = '') => `<h2><span>${esc(label)}</span>${small ? `<small>${esc(small)}</small>` : ''}</h2>`;
   const story = (Array.isArray(p.story) ? p.story : [p.story]).map((t) => `<p>${esc(t)}</p>`).join('');
-  const fonts = (p.fontList || []).map((f) => `<div class="tw-font"><div class="smp" style="${esc(f.style || faceCSS(p.face))}">${f.img ? `<img class="smp-img" src="${esc(f.img)}" alt="${esc(f.sample)}">` : esc(f.sample)}</div>
+  const fonts = (p.fontList || []).map((f) => `<div class="tw-font"><div class="smp" style="${esc(f.style || faceCSS(p.face))}">${f.img ? `<img class="smp-img" src="${esc(f.img)}" alt="${esc(f.sample)}"${f.imgH ? ` style="height:${+f.imgH}em"` : ''}>` : esc(f.sample)}</div>
       <div class="meta"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div></div>`).join('');
   const sided = (o) => o.sides || (o.flat && o.flat.length === 2 && /^(ön|front)/i.test(o.flat[0].label || '') && /^(arka|back)/i.test(o.flat[1].label || ''));
   const objPages = (o) => {
     if (o.pages) {
       const pg = (f, k) => `<div class="pgx"><button type="button" class="tw-pic nofl" data-zoom="${esc(f.src)}" aria-label="${esc(o.label)} ${esc(f.label)} ${tt('— büyüt', '— enlarge')}"><span class="face front"><img src="${esc(f.src)}" alt="${esc(o.label)}, ${esc(f.label)}" loading="lazy"></span></button></div>`;
-      return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Sayfalar', 'Pages')}">${o.pages.map(pg).join('')}</div>
-      <div class="tw-ptabs" role="group">${o.pages.map((f, k) => `<button type="button" data-pg="${k}" aria-pressed="${k === 0}">${esc(f.label)}</button>`).join('')}</div>`;
+      return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Sayfalar', 'Pages')}">${o.pages.map(pg).join('')}</div><!--ctl--><div class="tw-ptabs" role="group">${o.pages.map((f, k) => `<button type="button" data-pg="${k}" aria-pressed="${k === 0}">${esc(f.label)}</button>`).join('')}</div>`;
     }
     const one = (src, lab) => `<button type="button" class="tw-flat-i" data-zoom="${esc(src)}" aria-label="${esc(o.label)} ${esc(lab)} ${tt('— büyüt', '— enlarge')}"><img src="${esc(src)}" alt="${esc(o.label)} ${esc(lab)}" loading="lazy"><small>${esc(lab)}</small></button>`;
     const mock = o.image ? `<button type="button" class="tw-pic nofl" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('mockup görselini büyüt', '— enlarge mockup')}"><span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)} mockup" loading="lazy"></span></button>`
@@ -2307,8 +2408,7 @@ function stationPage(p, i) {
         <span class="face back"><img src="${esc(o.flat[1].src)}" alt="${esc(o.label)}, ${esc(o.flat[1].label)}" loading="lazy"></span></button></div>`
       : o.flat.length ? `<div class="tw-flat n${Math.min(o.flat.length, 3)}">${o.flat.map((f) => one(f.src, f.label)).join('')}</div>`
       : `<div class="tw-flat none"><span>${tt('BASKI DOSYASI BEKLENİYOR', 'PRINT FILE PENDING')}</span></div>`;
-    return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Mockup ve düz baskı dosyası', 'Mockup and flat print file')}"><div class="pgx">${mock}</div><div class="pgx">${flat}</div></div>
-      <div class="tw-ptabs" role="group"><button type="button" data-pg="0" aria-pressed="true">MOCKUP</button><button type="button" data-pg="1" aria-pressed="false">${tt('DÜZ DOSYA', 'FLAT FILE')}</button>${sided(o) ? `<button type="button" class="tw-flipb" data-flip aria-pressed="false">${tt('ARKA YÜZ', 'BACK')} ⟲</button>` : ''}</div>`;
+    return `<div class="tw-pages" data-pages tabindex="0" aria-label="${tt('Mockup ve düz baskı dosyası', 'Mockup and flat print file')}"><div class="pgx">${mock}</div><div class="pgx">${flat}</div></div><!--ctl--><div class="tw-ptabs" role="group"><button type="button" data-pg="0" aria-pressed="true">MOCKUP</button><button type="button" data-pg="1" aria-pressed="false">${tt('DÜZ DOSYA', 'FLAT FILE')}</button>${sided(o) ? `<button type="button" class="tw-flipb" data-flip aria-pressed="false">${tt('ARKA YÜZ', 'BACK')} ⟲</button>` : ''}</div>`;
   };
   const termCard = p.intro ? `<div class="tw-obj tw-term">
       <div class="bar"></div><div class="nm"><span>${esc(p.intro.kicker)}</span></div>
@@ -2316,14 +2416,16 @@ function stationPage(p, i) {
       <a class="tw-cta" href="${esc(p.intro.url)}" target="_blank" rel="noopener"><span>${esc(p.intro.button)}</span><small>${esc(p.intro.small || '')} ↗</small></a></div>` : '';
   const objs = p.objects.map((o, k) => `<div class="tw-obj${o.wide ? ' wide' : ''}${o.cls ? ' ' + esc(o.cls) : ''}" style="--oc:${esc(o.color || '')}">
       <div class="bar"></div><div class="nm"><span>${esc(o.label)}</span></div>
-      ${o.flat || o.pages ? objPages(o) : o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
+      ${(() => { const pp = o.flat || o.pages ? objPages(o).split('<!--ctl-->') : null;
+        const media = pp ? pp[0] : o.image ? `<button type="button" class="tw-pic" data-zoom="${esc(o.image)}" aria-label="${esc(o.label)} ${tt('görselini büyüt', '— enlarge image')}">
         <span class="face front"><img src="${esc(o.image)}" alt="${esc(o.label)}${o.back ? tt(', ön yüz', ', front') : ''}" loading="lazy"></span>
         ${o.back ? `<span class="face back"><img src="${esc(o.back)}" alt="${esc(o.label)}${tt(', arka yüz', ', back')}" loading="lazy"></span>` : ''}</button>`
-      : `<div class="tw-pic empty"><span class="face">${tt('[Fotoğraf]', '[Photo]')}</span></div>`}
-      <div class="sub">${esc(o.sub || '')}</div>${o.line ? `<div class="ln">${esc(o.line)}</div>` : ''}
-      ${o.ja && o.ja.length ? `<details class="tw-ja"><summary>${tt('Japonca ibareler', 'Japanese text')} <span>日本語 ${o.ja.length}</span></summary><dl>${o.ja.map((j) => `<div><dt lang="ja">${esc(j.jp)}</dt>${j.ro ? `<dd class="ro">${esc(j.ro)}</dd>` : ''}<dd>${esc(tt(j.m[0], j.m[1]))}</dd></div>`).join('')}</dl></details>` : ''}
-      ${o.back && !o.flat ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || tt('ARKA YÜZ', 'BACK'))} ⟲</button>` : ''}
-      ${o.link ? `<a class="tw-live" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel || tt('CANLI ARAYÜZ', 'LIVE INTERFACE'))} ↗</a>` : ''}</div>`).join('') + termCard;
+        : `<div class="tw-pic empty"><span class="face">${tt('[Fotoğraf]', '[Photo]')}</span></div>`;
+        const ctl = pp ? pp[1] : o.back ? `<button type="button" class="tw-flip" data-flip aria-pressed="false">${esc(o.backLabel || tt('ARKA YÜZ', 'BACK'))} ⟲</button>` : '';
+        return `<div class="tw-media">${media}</div><div class="tw-ctl">${ctl}</div>`; })()}
+      <div class="tw-meta"><div class="sub">${esc(o.sub || '')}</div>${o.line ? `<div class="ln">${esc(o.line)}</div>` : ''}
+      ${o.ja && o.ja.length ? `<details class="tw-ja"><summary>${tt('Japonca ibareler', 'Japanese text')} <span>日本語 ${o.ja.length}</span></summary><dl>${o.ja.map((j) => `<div><dt lang="ja">${esc(j.jp)}</dt>${j.ro ? `<dd class="ro">${esc(j.ro)}</dd>` : ''}<dd>${esc(tt(j.m[0], j.m[1]))}</dd></div>`).join('')}</dl></details>` : ''}
+      ${o.link ? `<a class="tw-live" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.linkLabel || tt('CANLI ARAYÜZ', 'LIVE INTERFACE'))} ↗</a>` : ''}</div></div>`).join('') + termCard;
   const procs = p.process.map((o) => o.image ? `<img src="${esc(o.image)}" alt="${esc(o.label)}" loading="lazy">` : `<div class="ph">[${esc(o.label)}]</div>`).join('');
   const cta = T.cta ? `<a class="tw-cta" href="${esc(T.cta.url)}" target="_blank" rel="noopener"><span>${esc(T.cta.label)}</span><small>${esc(T.cta.small || '')} ↗</small></a>` : '';
   const facts = (T.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
@@ -2332,7 +2434,7 @@ function stationPage(p, i) {
       <span><b>${tt('BU HATTIN SESİ', 'THE SOUND OF THIS LINE')}</b><small>${esc(p.audioNote || tt('[Ses kaydı 0:30]', '[Sound recording 0:30]'))}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
   return `<div class="screen tw ${T.texture === 'scan' ? 'scan' : ''} ${T.cls || ''}" style="--c:${p.color};${vars}">
   ${CONCEPT.frame(p, i)}
-  ${tick}
+  ${tick}${T.curtain ? '<div class="tw-curtain" aria-hidden="true"></div>' : ''}
   <header class="tw-head">
     <div class="tw-kick"><span>${esc((T.kicker || [])[0] || '')}</span><b>${esc((T.kicker || [])[1] || p.era)}</b></div>
     <h1 class="tw-title${p.titleImg ? ' tw-title-img' : ''}"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${p.titleImg ? `<img src="${esc(p.titleImg)}" alt="${esc(p.name)}">` : esc(p.name)}</h1>
