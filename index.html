@@ -149,8 +149,6 @@ button{font:inherit;color:inherit}
 @keyframes audRing{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.25);opacity:0}}
 .tw-aud-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-family:var(--t-mono),monospace}
 .tw-aud-txt b{font-size:12px;letter-spacing:.1em;color:var(--t-acc)}
-.tw-aud-txt b::after{content:" →"}
-.tw-audio[aria-pressed="true"] .tw-aud-txt b::after{content:""}
 .tw-aud-txt small{font-size:12px;color:var(--t-mu);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tw-aud-eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
 .tw-aud-eq i{width:3px;height:30%;background:var(--t-acc);opacity:.45;border-radius:1px}
@@ -2212,7 +2210,7 @@ const PROJECTS = [
   }),
 
   Object.assign(placeholder('ph-347-hmz', '#1FA7BC', '2099', F_('Tektur', 900, 'normal', '75%')), {
-    audio: 'hatlar/homeostaz/muzik.mp3', audioTitle: 'Monitored Calm', audioLen: '3:39',
+    audio: 'hatlar/homeostaz/muzik.mp3', audioTitle: 'Temel Çizgi', audioLen: '3:39',
     name: 'Homeostaz', designer: 'Said Numan Yücel', place: 'DZC-81',
     quote: '“Birey yok, yalnızca sistem var.”',
     story: [
@@ -2267,7 +2265,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-nrs', '#9E2A2B', '1962', F_('Courier Prime', 700)), {
-    audio: 'hatlar/nurse-of-62/muzik.mp3', audioTitle: 'THE NURSE OF 62', audioLen: '3:04',
+    audio: 'hatlar/nurse-of-62/muzik.mp3', audioTitle: 'Letters from St. Jude', audioLen: '3:04',
     name: 'The Nurse of ’62', designer: 'Rümeysa Aktaş', place: 'St. Jude University',
     quote: '“Nereye gittiğimi bilmiyorum, ama neden gittiğimi biliyorum.”',
     story: [
@@ -2360,7 +2358,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-kaa', '#C9A35C', '1991–2026', F_('Cinzel Decorative', 700)), {
-    audio: 'hatlar/kayip-anilarin-anahtari/muzik.mp3', audioTitle: 'Kayıp Anıların Anahtarı', audioLen: '2:00',
+    audio: 'hatlar/kayip-anilarin-anahtari/muzik.mp3', audioTitle: '12 Numaralı Kapı', audioLen: '2:00',
     name: 'Kayıp Anıların Anahtarı', designer: 'Bilgi Yavuz', place: 'Gebze Öğretmen Lojmanları',
     stamp: { shape: 'sekizgen', color: '#0F3550', face: F_('Cinzel', 700) },
     quote: '“Bazı kapılar odalara değil, unutulmuş anılara açılır.”',
@@ -2436,7 +2434,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-opr', '#C2577A', '1919', F_('Bodoni Moda', 800)), {
-    audio: 'hatlar/grand-opera/muzik.mp3', audioTitle: 'Grand Opéra en Trois Actes', audioLen: '2:55',
+    audio: 'hatlar/grand-opera/muzik.mp3', audioTitle: 'Valse pour Céleste', audioLen: '2:55',
     name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier', lang: 'fr', titleImg: OPR + 'baslik-algerian.svg',
     stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Caladea', 700) },
     quote: '“Adımlarınız sizi nereye götürürse götürsün, bilin ki düşüncelerim her ölçüde sizinle.”',
@@ -2505,7 +2503,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-ygd', '#9C86B0', '1400’ler', F_('Uncial Antiqua', 400)), {
-    audio: 'hatlar/yedi-gelgit-denizi/muzik.mp3', audioTitle: 'Yedi Gelgit Denizi', audioLen: '3:45',
+    audio: 'hatlar/yedi-gelgit-denizi/muzik.mp3', audioTitle: 'Haritaların Bittiği Yer', audioLen: '3:45',
     name: 'Yedi Gelgit Denizi', designer: 'Pelin Kırkaya', place: 'Gümüşiskele Limanı', titleImg: YGD + 'baslik.svg',
     stamp: { shape: 'daire', color: '#3E3350', face: F_('Uncial Antiqua', 400), wk: 1.3 },
     quote: '“Haritaların bittiği yerde canavarlar başlar; efsaneler ise o suları yeniden çizenlerle yazılır.”',
@@ -2574,7 +2572,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-sbk', '#713039', '1968', F_('Bodoni Moda', 500)), {
-    audio: 'hatlar/son-baski/muzik.mp3', audioTitle: 'The Last Edition', audioLen: '2:00',
+    audio: 'hatlar/son-baski/muzik.mp3', audioTitle: 'Café Saint-Paul', audioLen: '2:00',
     name: 'The Last Edition', designer: 'Eda Yüzer', place: 'Paris', lang: 'en',
     stamp: { shape: 'oval', color: '#713039', face: F_('Bodoni Moda', 600) },
     quote: '“Bazen insanın söyleyemediği şeyler, yazdıklarında kalır.”',
@@ -2646,7 +2644,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-erl', '#8C2B28', '1990', F_('Grenze', 800)), {
-    audio: 'hatlar/erlikin-golgesi/muzik.mp3', audioTitle: 'erlikin gölgesi', audioLen: '3:50',
+    audio: 'hatlar/erlikin-golgesi/muzik.mp3', audioTitle: 'Mühürler Çözülürken', audioLen: '3:50',
     name: 'Erlik’in Gölgesi', designer: 'Deniz Aydın', place: 'Vorakh',
     stamp: { shape: 'altigen', color: '#8C2B28', face: F_('Grenze', 700) },
     quote: '“Bazı masallar çocukları korkutmak için değil, avcılara karanlıkta neyi öldüreceğini öğretmek için anlatılır.”',
