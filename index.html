@@ -140,11 +140,24 @@ button{font:inherit;color:inherit}
 .tw-lost .w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;min-width:92px;background:var(--t-acc2);color:var(--t-bg);font-family:var(--t-alt),monospace;font-weight:700;font-size:26px;line-height:1;text-align:center}
 .tw-lost .w small{font-family:var(--t-mono),monospace;font-size:9px;letter-spacing:.1em}
 .tw-lost .tx{padding:14px 16px;font-family:var(--t-mono),monospace;font-size:12px;line-height:1.7;color:var(--t-fg);white-space:pre-line}
-.tw-audio{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--t-acc);background:var(--t-panel)}
-.tw-audio button{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:var(--t-acc);color:var(--t-bg);font-size:16px;cursor:pointer}
-.tw-audio button:disabled{opacity:.5;cursor:default}
-.tw-audio span{display:flex;flex-direction:column;gap:4px;font-family:var(--t-mono),monospace;font-size:12px;letter-spacing:.08em}
-.tw-audio small{font-size:11px;color:var(--t-mu);letter-spacing:.04em}
+.tw-audio{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:14px 18px 14px 14px;border:1px solid var(--t-acc);background:var(--t-panel);color:var(--t-fg);font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.tw-audio:hover{background:color-mix(in srgb,var(--t-acc) 12%,var(--t-panel))}
+.tw-audio:focus-visible{outline:2px solid var(--t-acc);outline-offset:3px}
+.tw-aud-btn{position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--t-acc);color:var(--t-bg);font-size:17px;line-height:1}
+.tw-aud-btn::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--t-acc);opacity:0;animation:audRing 2.2s ease-out infinite}
+.tw-audio[aria-pressed="true"] .tw-aud-btn::after{animation:none}
+@keyframes audRing{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.tw-aud-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-family:var(--t-mono),monospace}
+.tw-aud-txt b{font-size:12px;letter-spacing:.1em;color:var(--t-acc)}
+.tw-aud-txt b::after{content:" →"}
+.tw-audio[aria-pressed="true"] .tw-aud-txt b::after{content:""}
+.tw-aud-txt small{font-size:12px;color:var(--t-mu);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw-aud-eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
+.tw-aud-eq i{width:3px;height:30%;background:var(--t-acc);opacity:.45;border-radius:1px}
+.tw-audio[aria-pressed="true"] .tw-aud-eq i{opacity:1;animation:audEq .9s ease-in-out infinite alternate}
+.tw-audio[aria-pressed="true"] .tw-aud-eq i:nth-child(2){animation-delay:-.3s}.tw-audio[aria-pressed="true"] .tw-aud-eq i:nth-child(3){animation-delay:-.6s}.tw-audio[aria-pressed="true"] .tw-aud-eq i:nth-child(4){animation-delay:-.15s}
+@keyframes audEq{0%{height:20%}100%{height:100%}}
+@media (prefers-reduced-motion:reduce){.tw-aud-btn::after{animation:none}.tw-audio[aria-pressed="true"] .tw-aud-eq i{animation:none;height:70%}}
 .tw-credits{margin:40px 0 0;padding:12px 20px;border-top:1px solid var(--t-line);border-bottom:1px solid var(--t-line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;font-size:12px;line-height:1.4}
 .tw-credits div{display:flex;align-items:baseline;gap:8px;min-width:0}
 .tw-credits span{display:inline;font-family:var(--t-mono),monospace;font-size:10px;letter-spacing:.14em;color:var(--t-warn)}
@@ -2199,7 +2212,7 @@ const PROJECTS = [
   }),
 
   Object.assign(placeholder('ph-347-hmz', '#1FA7BC', '2099', F_('Tektur', 900, 'normal', '75%')), {
-    audio: 'hatlar/homeostaz/muzik.mp3', audioLen: '3:39',
+    audio: 'hatlar/homeostaz/muzik.mp3', audioTitle: 'Monitored Calm', audioLen: '3:39',
     name: 'Homeostaz', designer: 'Said Numan Yücel', place: 'DZC-81',
     quote: '“Birey yok, yalnızca sistem var.”',
     story: [
@@ -2254,7 +2267,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-nrs', '#9E2A2B', '1962', F_('Courier Prime', 700)), {
-    audio: 'hatlar/nurse-of-62/muzik.mp3', audioLen: '3:04',
+    audio: 'hatlar/nurse-of-62/muzik.mp3', audioTitle: 'THE NURSE OF 62', audioLen: '3:04',
     name: 'The Nurse of ’62', designer: 'Rümeysa Aktaş', place: 'St. Jude University',
     quote: '“Nereye gittiğimi bilmiyorum, ama neden gittiğimi biliyorum.”',
     story: [
@@ -2347,7 +2360,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-kaa', '#C9A35C', '1991–2026', F_('Cinzel Decorative', 700)), {
-    audio: 'hatlar/kayip-anilarin-anahtari/muzik.mp3', audioLen: '2:00',
+    audio: 'hatlar/kayip-anilarin-anahtari/muzik.mp3', audioTitle: 'Kayıp Anıların Anahtarı', audioLen: '2:00',
     name: 'Kayıp Anıların Anahtarı', designer: 'Bilgi Yavuz', place: 'Gebze Öğretmen Lojmanları',
     stamp: { shape: 'sekizgen', color: '#0F3550', face: F_('Cinzel', 700) },
     quote: '“Bazı kapılar odalara değil, unutulmuş anılara açılır.”',
@@ -2423,7 +2436,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-opr', '#C2577A', '1919', F_('Bodoni Moda', 800)), {
-    audio: 'hatlar/grand-opera/muzik.mp3', audioLen: '2:55',
+    audio: 'hatlar/grand-opera/muzik.mp3', audioTitle: 'Grand Opéra en Trois Actes', audioLen: '2:55',
     name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier', lang: 'fr', titleImg: OPR + 'baslik-algerian.svg',
     stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Caladea', 700) },
     quote: '“Adımlarınız sizi nereye götürürse götürsün, bilin ki düşüncelerim her ölçüde sizinle.”',
@@ -2783,9 +2796,10 @@ function stationPage(p, i) {
   const procs = p.process.map((o) => o.image ? `<img src="${esc(o.image)}" alt="${esc(o.label)}" loading="lazy">` : `<div class="ph">[${esc(o.label)}]</div>`).join('');
   const cta = T.cta ? `<a class="tw-cta" href="${esc(T.cta.url)}" target="_blank" rel="noopener"><span>${esc(T.cta.label)}</span><small>${esc(T.cta.small || '')} ↗</small></a>` : '';
   const facts = (T.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
-  const audio = p.audio ? `<div class="tw-audio-wrap"><section class="tw-sec"><div class="tw-audio">
-      <button type="button" data-play aria-pressed="false" aria-label="${tt('Hattın müziğini çal', 'Play the music of this line')}">▶</button>
-      <span><b>${tt('BU HATTIN SESİ', 'THE SOUND OF THIS LINE')}</b><small>${esc(p.audioNote || (tt('Hattın müziği', 'Music of this line') + (p.audioLen ? ' · ' + p.audioLen : '')))}</small></span><audio src="${esc(p.audio)}" preload="none" loop></audio></div></section></div>` : '';
+  const audio = p.audio ? `<div class="tw-audio-wrap"><section class="tw-sec"><button type="button" class="tw-audio" data-play aria-pressed="false">
+      <span class="tw-aud-btn" aria-hidden="true">▶</span>
+      <span class="tw-aud-txt"><b data-cta>${tt('BU HATTIN MÜZİĞİNİ DİNLEMEK İÇİN TIKLA', 'CLICK TO HEAR THE MUSIC OF THIS LINE')}</b><small>♪ ${esc(p.audioTitle || p.name)}${p.audioLen ? ' · ' + p.audioLen : ''}</small></span>
+      <span class="tw-aud-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><audio src="${esc(p.audio)}" preload="none" loop></audio></section></div>` : '';
   return `<div class="screen tw ${T.texture === 'scan' ? 'scan' : ''} ${T.cls || ''}" style="--c:${p.color};${vars}">
   ${CONCEPT.frame(p, i)}
   ${tick}${T.curtain ? '<div class="tw-curtain" aria-hidden="true"></div>' : ''}
@@ -2852,7 +2866,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   const play = e.target.closest('[data-play]');
-  if (play) { const a = play.parentElement.querySelector('audio'); if (a) { const set = (on) => { play.textContent = on ? '❚❚' : '▶'; play.setAttribute('aria-pressed', String(on)); play.setAttribute('aria-label', on ? tt('Müziği durdur', 'Pause the music') : tt('Hattın müziğini çal', 'Play the music of this line')); }; if (a.paused) { a.volume = .7; const pr = a.play(); set(true); if (pr && pr.catch) pr.catch(() => set(false)); } else { a.pause(); set(false); } } return; }
+  if (play) { const a = play.parentElement.querySelector('audio'); if (a) { const ic = play.querySelector('.tw-aud-btn'), cta = play.querySelector('[data-cta]'); const set = (on) => { ic.textContent = on ? '❚❚' : '▶'; play.setAttribute('aria-pressed', String(on)); cta.textContent = on ? tt('ŞU AN ÇALIYOR · DURDURMAK İÇİN TIKLA', 'NOW PLAYING · CLICK TO PAUSE') : tt('BU HATTIN MÜZİĞİNİ DİNLEMEK İÇİN TIKLA', 'CLICK TO HEAR THE MUSIC OF THIS LINE'); }; if (a.paused) { a.volume = .7; const pr = a.play(); set(true); if (pr && pr.catch) pr.catch(() => set(false)); } else { a.pause(); set(false); } } return; }
   const pic = e.target.closest('[data-zoom]');
   if (pic) {
     const card = pic.closest('.tw-obj'); const back = card && !pic.classList.contains('nofl') && card.classList.contains('flipped') && card.querySelector('.back img');
