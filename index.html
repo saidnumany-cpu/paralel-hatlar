@@ -1524,6 +1524,17 @@ html:lang(tr) .tw.kzh .tw-facts::before{content:"ÖĞRENCİ KİMLİK KARTI\A KYR
 .tw.kzh .tw-body{width:100%;box-sizing:border-box}
 .tw.kzh .dpi+.dpi::before,.tw.kzh .tw-ticker span>x-d:last-child::after{width:1.2em;height:3px;opacity:.9;vertical-align:.25em}
 @media (min-width:900px){.tw.kzh .tw-head{margin:40px 48px 0;padding:44px 60px 48px}.tw.kzh .tw-title.tw-title-img img{width:min(100%,700px)}.tw.kzh .tw-quote{font-size:23px}.tw.kzh .tw-vert{right:44px;font-size:15px}.tw.kzh .tw-facts span{width:9em}}
+
+/* telefonda objeler tek sütun: görseller ekran genişliğinde */
+@media (max-width:699px){
+  .tw .tw-objs{grid-template-columns:minmax(0,1fr);gap:40px}
+  .tw .tw-obj{gap:10px}
+  .tw .tw-obj .nm{font-size:clamp(18px,5.4vw,22px)}
+  .tw .tw-ptabs button{min-height:36px;padding:0 12px;font-size:10px}
+  .tw .tw-obj .sub{font-size:12.5px}
+  .tw.nmr .tw-obj .sub,.tw.kzh .tw-obj .sub{font-size:14px}
+  .tw.nmr .tw-obj.tut .tw-media,.tw.nmr .tw-obj.tut .tw-meta{max-width:none}
+}
 </style>
 </head>
 <body class="c-pasaport">
