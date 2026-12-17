@@ -2199,6 +2199,7 @@ const PROJECTS = [
   }),
 
   Object.assign(placeholder('ph-347-hmz', '#1FA7BC', '2099', F_('Tektur', 900, 'normal', '75%')), {
+    audio: 'hatlar/homeostaz/muzik.mp3', audioLen: '3:39',
     name: 'Homeostaz', designer: 'Said Numan Yücel', place: 'DZC-81',
     quote: '“Birey yok, yalnızca sistem var.”',
     story: [
@@ -2239,7 +2240,6 @@ const PROJECTS = [
     objectsNote: '',
     lost: 'KAYIT #0447 · ŞERİT B · 17:48\nYOLCU: DZC-0416-MAA\nTEMEL ÇİZGİ SAPMASI: 0.0362 / EŞİK 0.0400\nUYGULANAN: NEXUS-X DZ-99\nÜZERİNDEN ÇIKAN: el yazısı not, 1 adet\nİÇERİK: «Bugün pencereden deniz göründü.»\nDURUM: İMHA EDİLDİ',
     inspiration: '[Yapım] — [Yönetmen / Yazar], [Yıl]',
-    audioNote: 'DZC-81 kontrol düğümü anonsu 0:30 — [ses kaydı eklenecek]',
     theme: {
       vars: { bg: '#08090B', fg: '#E8E6E1', mu: '#9AA0A6', line: '#262A30', panel: '#0C0E12', acc: '#5CCFE0', acc2: '#F4703F', warn: '#E8202A',
               display: "'Tektur'", body: "'Chakra Petch'", mono: "'Kode Mono'", alt: "'M PLUS 1 Code'" },
@@ -2254,6 +2254,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-nrs', '#9E2A2B', '1962', F_('Courier Prime', 700)), {
+    audio: 'hatlar/nurse-of-62/muzik.mp3', audioLen: '3:04',
     name: 'The Nurse of ’62', designer: 'Rümeysa Aktaş', place: 'St. Jude University',
     quote: '“Nereye gittiğimi bilmiyorum, ama neden gittiğimi biliyorum.”',
     story: [
@@ -2346,6 +2347,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-kaa', '#C9A35C', '1991–2026', F_('Cinzel Decorative', 700)), {
+    audio: 'hatlar/kayip-anilarin-anahtari/muzik.mp3', audioLen: '2:00',
     name: 'Kayıp Anıların Anahtarı', designer: 'Bilgi Yavuz', place: 'Gebze Öğretmen Lojmanları',
     stamp: { shape: 'sekizgen', color: '#0F3550', face: F_('Cinzel', 700) },
     quote: '“Bazı kapılar odalara değil, unutulmuş anılara açılır.”',
@@ -2421,6 +2423,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-opr', '#C2577A', '1919', F_('Bodoni Moda', 800)), {
+    audio: 'hatlar/grand-opera/muzik.mp3', audioLen: '2:55',
     name: 'Grand Opéra en Trois Actes', designer: 'Selin Kırkaya', place: 'Palais Garnier', lang: 'fr', titleImg: OPR + 'baslik-algerian.svg',
     stamp: { shape: 'dikdortgen', color: '#1A1A1A', face: F_('Caladea', 700) },
     quote: '“Adımlarınız sizi nereye götürürse götürsün, bilin ki düşüncelerim her ölçüde sizinle.”',
@@ -2780,9 +2783,9 @@ function stationPage(p, i) {
   const procs = p.process.map((o) => o.image ? `<img src="${esc(o.image)}" alt="${esc(o.label)}" loading="lazy">` : `<div class="ph">[${esc(o.label)}]</div>`).join('');
   const cta = T.cta ? `<a class="tw-cta" href="${esc(T.cta.url)}" target="_blank" rel="noopener"><span>${esc(T.cta.label)}</span><small>${esc(T.cta.small || '')} ↗</small></a>` : '';
   const facts = (T.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
-  const audio = CONCEPT.audio ? `<div class="tw-audio-wrap"><section class="tw-sec"><div class="tw-audio">
-      <button type="button" ${p.audio ? 'data-play' : 'disabled'} aria-label="${p.audio ? tt('Hattın sesini çal', 'Play the sound of this line') : tt('Ses kaydı henüz eklenmedi', 'No sound recording yet')}">▶</button>
-      <span><b>${tt('BU HATTIN SESİ', 'THE SOUND OF THIS LINE')}</b><small>${esc(p.audioNote || tt('[Ses kaydı 0:30]', '[Sound recording 0:30]'))}</small></span>${p.audio ? `<audio src="${esc(p.audio)}" preload="none"></audio>` : ''}</div></section></div>` : '';
+  const audio = p.audio ? `<div class="tw-audio-wrap"><section class="tw-sec"><div class="tw-audio">
+      <button type="button" data-play aria-pressed="false" aria-label="${tt('Hattın müziğini çal', 'Play the music of this line')}">▶</button>
+      <span><b>${tt('BU HATTIN SESİ', 'THE SOUND OF THIS LINE')}</b><small>${esc(p.audioNote || (tt('Hattın müziği', 'Music of this line') + (p.audioLen ? ' · ' + p.audioLen : '')))}</small></span><audio src="${esc(p.audio)}" preload="none" loop></audio></div></section></div>` : '';
   return `<div class="screen tw ${T.texture === 'scan' ? 'scan' : ''} ${T.cls || ''}" style="--c:${p.color};${vars}">
   ${CONCEPT.frame(p, i)}
   ${tick}${T.curtain ? '<div class="tw-curtain" aria-hidden="true"></div>' : ''}
@@ -2793,6 +2796,7 @@ function stationPage(p, i) {
     <p class="tw-quote">${esc(p.quote)}</p>
     <div class="tmono" style="font-size:12px;color:var(--t-mu);letter-spacing:.08em">${esc(p.designer)} ${LABEL(p)}</div>
   </header>
+  ${audio}
   <div class="tw-body tw-top">
     <div>
       <section class="tw-sec">${H(L.story || tt('Hikâye', 'Story'))}${story}</section>
@@ -2807,7 +2811,6 @@ function stationPage(p, i) {
     ${(CONCEPT.hide || []).includes('process') ? '' : `<section class="tw-sec">${H(L.process || 'Süreç')}<div class="tw-procs">${procs}</div></section>`}
     ${(CONCEPT.hide || []).includes('lost') && !p.lostShow ? '' : `<section class="tw-sec">${H(L.lost || 'Kayıp eşya')}<div class="tw-lost"><div class="w">${esc((T.lostMark || CONCEPT.lostMark || ['!'])[0])}<small>${esc((T.lostMark || CONCEPT.lostMark || [])[1] || '')}</small></div><div class="tx">${esc(p.lost)}</div></div></section>`}
   </div>
-  ${audio}
   <div class="tw-credits">
     <div><span>${tt('TASARIMCI', 'DESIGNER')}</span>${esc(p.designer)}</div>
     <div><span>${tt('KOD', 'CODE')}</span>${LABEL(p)}</div>
@@ -2849,7 +2852,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   const play = e.target.closest('[data-play]');
-  if (play) { const a = play.parentElement.querySelector('audio'); if (a) { if (a.paused) { a.play(); play.textContent = '❚❚'; } else { a.pause(); play.textContent = '▶'; } } return; }
+  if (play) { const a = play.parentElement.querySelector('audio'); if (a) { const set = (on) => { play.textContent = on ? '❚❚' : '▶'; play.setAttribute('aria-pressed', String(on)); play.setAttribute('aria-label', on ? tt('Müziği durdur', 'Pause the music') : tt('Hattın müziğini çal', 'Play the music of this line')); }; if (a.paused) { a.volume = .7; const pr = a.play(); set(true); if (pr && pr.catch) pr.catch(() => set(false)); } else { a.pause(); set(false); } } return; }
   const pic = e.target.closest('[data-zoom]');
   if (pic) {
     const card = pic.closest('.tw-obj'); const back = card && !pic.classList.contains('nofl') && card.classList.contains('flipped') && card.querySelector('.back img');
@@ -2875,6 +2878,7 @@ function loadThemeFonts() {
 const app = document.getElementById('app');
 const desktop = window.matchMedia('(min-width: 900px)');
 function render(keepScroll) {
+  app.querySelectorAll('audio').forEach((a) => a.pause());
   const code = decodeURIComponent(location.hash.replace(/^#\/?/, '')).toLowerCase();
   const i = PROJECTS.findIndex((p) => p.code === code);
   if (i < 0 && /^ph-347-[a-z0-9-]+$/.test(code)) {
