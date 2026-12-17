@@ -675,7 +675,8 @@ html:lang(en) .tw.nrs .tw-pic.empty .face::after{content:"PHOTO PENDING"}
   -webkit-mask:radial-gradient(circle at 50% 9px,#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 100%/9px 20px no-repeat;mask:radial-gradient(circle at 50% 9px,#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 100%/9px 20px no-repeat;background-color:#C9A35C;filter:drop-shadow(0 0 8px rgba(201,163,92,.6))}
 .tw.kaa .tw-kick{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#A9A592;font-family:'Cinzel',serif;letter-spacing:.14em}
 .tw.kaa .tw-kick b{color:#C9A35C}
-.tw.kaa .tw-title{text-transform:uppercase;color:#E8DFC8;letter-spacing:.01em;line-height:1.02;font-size:clamp(40px,11vw,92px);text-shadow:0 0 28px rgba(232,223,200,.18)}
+.tw.kaa .tw-title{text-transform:none;color:#E8DFC8;letter-spacing:.01em;line-height:1.02;font-size:clamp(40px,11vw,92px);text-shadow:0 0 28px rgba(232,223,200,.18)}
+.sr-t{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tw.kaa .tw-quote{margin-left:auto;margin-right:auto;font-size:21px;max-width:28ch;color:#E8DFC8}
 .tw.kaa .tw-head .tmono{font-family:'Cinzel',serif!important;letter-spacing:.14em!important}
 .tw.kaa .tw-vert{writing-mode:horizontal-tb;top:auto;bottom:14px;right:14px;padding:6px 9px 5px;border:1px solid #C9A35C;border-radius:3px;color:#C9A35C;background:rgba(201,163,92,.08);font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.08em;transform:rotate(6deg)}
@@ -2389,6 +2390,7 @@ const PROJECTS = [
   }),
   Object.assign(placeholder('ph-347-kaa', '#C9A35C', '1991–2026', F_('Cinzel Decorative', 700)), {
     audio: 'hatlar/kayip-anilarin-anahtari/muzik.mp3', audioTitle: '12 Numaralı Kapı', audioLen: '2:00',
+    titleScI: true, // Cinzel'de küçük harfler small caps; 'ı' glifi gerçek küçük harf kaldığı için başlıkta small-cap 'i' gösterilir
     name: 'Kayıp Anıların Anahtarı', designer: 'Bilgi Yavuz', place: 'Gebze Öğretmen Lojmanları',
     stamp: { shape: 'sekizgen', color: '#0F3550', face: F_('Cinzel', 700) },
     quote: '“Bazı kapılar odalara değil, unutulmuş anılara açılır.”',
@@ -2836,7 +2838,7 @@ function stationPage(p, i) {
   ${tick}${T.curtain ? '<div class="tw-curtain" aria-hidden="true"></div>' : ''}
   <header class="tw-head">
     <div class="tw-kick"><span>${esc((T.kicker || [])[0] || '')}</span><b>${esc((T.kicker || [])[1] || p.era)}</b></div>
-    <h1 class="tw-title${p.titleImg ? ' tw-title-img' : ''}"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${p.titleImg ? `<img src="${esc(p.titleImg)}" alt="${esc(p.name)}">` : esc(p.name)}</h1>
+    <h1 class="tw-title${p.titleImg ? ' tw-title-img' : ''}"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${p.titleImg ? `<img src="${esc(p.titleImg)}" alt="${esc(p.name)}">` : p.titleScI && /ı/.test(p.name) ? `<span class="sr-t">${esc(p.name)}</span><span aria-hidden="true">${esc(p.name.replace(/ı/g, 'i'))}</span>` : esc(p.name)}</h1>
     ${T.vertical ? `<div class="tw-vert talt" aria-hidden="true">${esc(T.vertical)}</div>` : ''}
     <p class="tw-quote">${esc(p.quote)}</p>
     <div class="tmono" style="font-size:12px;color:var(--t-mu);letter-spacing:.08em">${esc(p.designer)} ${LABEL(p)}</div>
