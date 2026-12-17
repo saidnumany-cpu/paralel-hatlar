@@ -962,7 +962,7 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .done.locked .fin-h{font-family:'Cinzel',serif;font-weight:700;font-size:6.4cqi;letter-spacing:.06em;line-height:1.1;color:#8C2A3A;padding-bottom:2cqi;border-bottom:1.5px solid #8C2A3A;margin-bottom:1cqi}
 .done.locked .fin-seal{position:relative;width:46%;aspect-ratio:1;display:grid;place-items:center;margin:auto 0 0}
 .done.locked .fin-seal .seal{position:absolute;inset:0;width:100%;height:100%}
-.done.locked .fin-seal .fin-note{position:relative;max-width:78%;text-align:center!important;font-size:3.2cqi}
+.done.locked .fin-seal .fin-note{position:relative;max-width:66%;text-align:center!important;font-size:3cqi}
 .done.locked b{font-size:5.6cqi;color:#4A3936}
 .done.locked .fin-one{max-width:none;white-space:nowrap;font-size:3.3cqi;color:#3E2E2C}
 .done.locked .fin-note{width:100%;max-width:none;margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.6cqi;line-height:1.35;color:#8C2A3A}
@@ -1447,8 +1447,8 @@ function ppBuildPages() {
       <span class="seal wax">${waxSeal('done', total)}</span>
       <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} hattın tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} lines are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} ${ppToday()}</span><p class="fin-end">${esc(EX('exists'))}</p></div>`
     : (() => {
-      // "biletler kesilmedi" ve "hiçbiri yaşanmadı" satırları her açılışta rastgele bir boşluğa, hafif eğik düşer
-      const slots = ['top', 'seal', 'mid', 'foot'].sort(() => Math.random() - .5);
+      // "biletler kesilmedi" hep başlığın altında; "hiçbiri yaşanmadı" her açılışta rastgele bir boşluğa düşer
+      const slots = ['top', ...['seal', 'mid', 'foot'].sort(() => Math.random() - .5)];
       const al = ['left', 'center', 'right'];
       const note = (txt, cls) => `<p class="fin-note ${cls}" style="text-align:${al[Math.floor(Math.random() * 3)]}">${esc(txt)}</p>`;
       const at = { [slots[0]]: note(EX('never'), 'nv'), [slots[1]]: note(EX('exists'), 'ex') };
