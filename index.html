@@ -957,12 +957,32 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .done .fin-m i{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:4.1cqi;line-height:1.3;color:#3E2E2C;max-width:30ch}
 .done .fin-m small{font-size:3cqi;line-height:1.45;color:#6B5A55;max-width:32ch}
 .done .fin-end{font-family:'Playfair Display',serif;font-style:italic;font-size:3.5cqi;color:#8C2A3A;margin-top:1cqi}
-.endp{gap:3.2cqi}
-.endp .endp-logo{width:62%}
-.endp .endp-slogan{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.8cqi;color:#3E2E2C;margin-top:-1cqi}
-.endp .inst{line-height:1.55}
-.endp .endp-venue{font-size:2.9cqi;letter-spacing:.06em;color:#8C2A3A;line-height:1.4}
-.endp .endp-imu{width:34%;margin-top:3cqi;opacity:.85}
+/* kilitli tamamlama sayfası */
+.done.locked{justify-content:flex-start;gap:2.6cqi;padding:3cqi 0 3cqi}
+.done.locked .fin-h{font-family:'Cinzel',serif;font-weight:700;font-size:6.4cqi;letter-spacing:.06em;line-height:1.1;color:#8C2A3A;padding-bottom:2cqi;border-bottom:1.5px solid #8C2A3A;margin-bottom:1cqi}
+.done.locked .fin-seal{position:relative;width:46%;aspect-ratio:1;display:grid;place-items:center;margin:auto 0 0}
+.done.locked .fin-seal .seal{position:absolute;inset:0;width:100%;height:100%}
+.done.locked .fin-seal .fin-note{position:relative;max-width:78%;text-align:center!important;font-size:3.2cqi}
+.done.locked b{font-size:5.6cqi;color:#4A3936}
+.done.locked .fin-one{max-width:none;white-space:nowrap;font-size:3.3cqi;color:#3E2E2C}
+.done.locked .fin-note{width:100%;max-width:none;margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.6cqi;line-height:1.35;color:#8C2A3A;transform:rotate(var(--r))}
+.done.locked .fin-note.nv{color:#6B5A55}
+.done.locked .fin-miss{width:100%;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2cqi;padding:3cqi 3cqi 3.4cqi;border:1.5px dashed #C9B89B;border-radius:1.2cqi;background:rgba(140,42,58,.035)}
+.done.locked .fin-miss>span{font-size:2.8cqi;font-weight:600;letter-spacing:.2em;color:#8C2A3A}
+.done.locked .fin-miss ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:max-content;gap:1.4cqi 5cqi;width:max-content;max-width:100%}
+.done.locked .fin-miss ol.two{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;width:100%;gap:1.4cqi 3cqi}
+.done.locked .fin-miss ol.two li{font-size:3.1cqi;white-space:normal;line-height:1.2}
+.done.locked .fin-miss li{display:flex;align-items:center;gap:1.6cqi;min-width:0;font-size:3.4cqi;font-weight:600;color:#2B1B1E;white-space:nowrap;text-align:left}
+.done.locked .fin-miss li i{flex:none;width:2.6cqi;height:2.6cqi;border:1.5px dashed #8C2A3A;border-radius:50%}
+
+.endp{gap:3.2cqi;justify-content:flex-start;padding:2cqi 0 1cqi}
+.endp .endp-logo{width:56%}
+.endp .endp-slogan{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.6cqi;color:#3E2E2C;margin-top:-1.4cqi}
+.endp .inst{line-height:1.75;margin-top:auto}
+.endp .endp-venue{display:flex;flex-direction:column;align-items:center;gap:.8cqi;letter-spacing:.04em;color:#8C2A3A;line-height:1.25;margin-top:2cqi}
+.endp .endp-venue .v-date{font-family:'Cinzel',serif;font-weight:700;font-size:4.8cqi;letter-spacing:.06em;color:#8C2A3A}
+.endp .endp-venue .v-place{font-weight:600;font-size:3.4cqi;letter-spacing:.06em;color:#8C2A3A}
+.endp .endp-imu{width:34%;margin-top:auto;margin-bottom:2cqi;opacity:.85}
 
 /* manifesto */
 .pl-man{text-align:center;padding:6px 4px 20px;margin-bottom:16px;border-bottom:1px solid #C9B89B}
@@ -1423,12 +1443,22 @@ function ppBuildPages() {
     pages.push(pg(`<span class="pt mono">${tt('VİZELER', 'VISAS')}</span>${slots}`, pages.length, 'visas'));
   }
   const missing = PROJECTS.filter((p) => !s.stamps[p.code]);
-  pages.push(pg(n === total ? `<div class="done"><div class="fin-m"><span class="fin-logo">${PH_LOGO()}</span><i>${esc(EX('slogan'))}</i><small>${esc(EX('never'))}</small></div><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')}</span>
+  pages.push(pg(n === total ? `<div class="done"><div class="fin-m"><i>${esc(EX('slogan'))}</i><small>${esc(EX('never'))}</small></div><span class="mono">${tt('TAMAMLANDI', 'COMPLETED')}</span>
       <span class="seal wax">${waxSeal('done', total)}</span>
       <b>${tt('Bütün hatları gezdin.', 'You travelled every line.')}</b><p>${tt(`${total} hattın tamamı bu pasaportta. Adını yaz, sana özel hatıra kartını al.`, `All ${total} lines are in this passport. Write your name and get your own souvenir card.`)}</p><button type="button" class="sv-open" data-souvenir>${tt('HATIRA KARTINI OLUŞTUR', 'CREATE SOUVENIR CARD')}</button><span class="mono">${s.no} ${ppToday()}</span><p class="fin-end">${esc(EX('exists'))}</p></div>`
-    : `<div class="done locked"><div class="fin-m"><span class="fin-logo">${PH_LOGO()}</span><i>${esc(EX('slogan'))}</i><small>${esc(EX('never'))}</small></div><span class="mono">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>
-      <b>${tt(`${total - n} hat daha.`, `${total - n} more to go.`)}</b><p>${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p><span class="mono miss">${missing.slice(0, 6).map((p) => esc(LP(p).name)).join(' ')}</span><p class="fin-end">${esc(EX('exists'))}</p></div>`, pages.length, 'fin'));
-  pages.push(pg(`<div class="endp"><span class="endp-logo">${PH_LOGO()}</span><i class="endp-slogan">${esc(EX('slogan'))}</i><p class="inst">${esc(EX('faculty'))}<br>${esc(EX('department'))}<br>${esc(EXHIBITION.code)} ${esc(EX('course'))}<br>${esc(EX('term'))}</p><span class="endp-venue">${esc(EX('venue'))}</span><img class="endp-imu" src="doku/imu-logo.webp" alt="${tt('İstanbul Medeniyet Üniversitesi', 'Istanbul Medeniyet University')}" width="1280" height="588" decoding="async"></div>`, pages.length, 'end'));
+    : (() => {
+      // "biletler kesilmedi" ve "hiçbiri yaşanmadı" satırları her açılışta rastgele bir boşluğa, hafif eğik düşer
+      const slots = ['top', 'seal', 'mid', 'foot'].sort(() => Math.random() - .5);
+      const al = ['left', 'center', 'right'];
+      const note = (txt, cls) => `<p class="fin-note ${cls}" style="--r:${(Math.random() * 6 - 3).toFixed(1)}deg;text-align:${al[Math.floor(Math.random() * 3)]}">${esc(txt)}</p>`;
+      const at = { [slots[0]]: note(EX('never'), 'nv'), [slots[1]]: note(EX('exists'), 'ex') };
+      const S = (k) => at[k] || '';
+      return `<div class="done locked"><span class="fin-h">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span>${S('top')}
+      <div class="fin-seal"><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#B9A88E" stroke-width="2" stroke-dasharray="6 6"/></svg>${S('seal')}</div>
+      <b>${tt(`${total - n} hat daha kaldı.`, `${total - n} more to go.`)}</b><p class="fin-one">${tt('Bu sayfa bütün damgalar toplanınca açılır.', 'This page opens once every stamp is collected.')}</p>${S('mid')}
+      <div class="fin-miss"><span class="mono">${tt('KALAN DAMGALAR', 'STAMPS LEFT')}</span><ol class="${missing.length > 3 ? 'two' : ''}" style="--rows:${Math.ceil(missing.length / 2)}">${missing.map((p) => `<li><i aria-hidden="true"></i>${esc(LP(p).name)}</li>`).join('')}</ol></div>${S('foot')}</div>`;
+    })(), pages.length, 'fin'));
+  pages.push(pg(`<div class="endp"><span class="endp-logo">${PH_LOGO()}</span><i class="endp-slogan">${esc(EX('slogan'))}</i><p class="inst">${esc(EX('faculty'))}<br>${esc(EX('department'))}<br>${esc(EXHIBITION.code)} ${esc(EX('course'))}<br>${esc(EX('term'))}</p><span class="endp-venue">${EX('venue').split(' · ').map((x, j) => `<span class="${j ? 'v-place' : 'v-date'}">${esc(x)}</span>`).join('')}</span><img class="endp-imu" src="doku/imu-logo.webp" alt="${tt('İstanbul Medeniyet Üniversitesi', 'Istanbul Medeniyet University')}" width="1280" height="588" decoding="async"></div>`, pages.length, 'end'));
   // arka kapak: deri, kör baskı PH mührü, altta varaklı logo
   pages.push(`<div class="pg cover-pg back-cover" data-page="${pages.length}" role="img" aria-label="${tt('Pasaportun arka kapağı', 'Back cover of the passport')}">
     <span class="bk-seal">${PH_SEAL('#1E0509', '#1E0509', .7)}</span>
