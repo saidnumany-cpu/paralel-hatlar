@@ -1437,7 +1437,7 @@ function ppBuildPages() {
       const d = s.stamps[p.code];
       return `<a class="visa ${d ? 'got' : ''}" href="#/${p.code}" data-code="${p.code}">
         <span class="vh mono"><span>${LABEL(p)}</span></span>
-        <span class="vn" style="${faceCSS(p.face)}">${esc(LP(p).name)}</span>
+        <span class="vn" style="${faceCSS(p.face)}">${FACE_NAME(p.face, LP(p).name)}</span>
         <span class="vbox">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'h' })}</span>`
           : `${PP_GHOST(p)}<span class="hint mono">${tt('DAMGA ALANI', 'STAMP AREA')}<br><b>${tt('QR’I OKUT', 'SCAN THE QR')}</b></span>`}</span></a>`;
     }).join('');
@@ -2037,7 +2037,7 @@ function ppListHTML(s) {
     return `<li class="pl-row ${d ? 'got' : ''}" data-q="${esc(q)}"><a href="#/${p.code}">
       <span class="pl-no mono">${NUM(i + 1)}</span>
       <span class="pl-st">${d ? `<span class="ink" style="transform:rotate(${stampRot(p)}deg)">${stampSVG(p, { no: NUM(i + 1), date: d, uid: 'l' + i })}</span>` : `<span class="pl-empty mono">QR</span>`}</span>
-      <span class="pl-tx"><b style="${faceCSS(p.face)}">${esc(lp.name)}</b><span>${esc(lp.designer)} ${esc(lp.era)}</span><small class="mono">${esc(LABEL(p))} ${d ? tt('DAMGALANDI ', 'STAMPED ') + esc(d) : tt('DAMGA ALINMADI', 'NOT STAMPED')}</small></span>
+      <span class="pl-tx"><b style="${faceCSS(p.face)}">${FACE_NAME(p.face, lp.name)}</b><span>${esc(lp.designer)} ${esc(lp.era)}</span><small class="mono">${esc(LABEL(p))} ${d ? tt('DAMGALANDI ', 'STAMPED ') + esc(d) : tt('DAMGA ALINMADI', 'NOT STAMPED')}</small></span>
       <span class="pl-go" aria-hidden="true">→</span></a></li>`;
   }).join('');
   return `<section class="pl" aria-label="${tt('Bütün hatlar', 'All lines')}">
@@ -2142,7 +2142,7 @@ const CONCEPT = {
     if (CONCEPT._fresh === null) return '';
     const s = ppState(), n = PROJECTS.filter((q) => s.stamps[q.code]).length;
     return `<div class="apg"><span class="mono k">${LABEL(p)}</span>
-      <span class="vn" style="${faceCSS(p.face)}">${esc(p.name)}</span>
+      <span class="vn" style="${faceCSS(p.face)}">${FACE_NAME(p.face, p.name)}</span>
       <span class="slot"><i class="ashadow" aria-hidden="true"></i>
         <span class="ink drop" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'a' })}</span>
         <span class="bleed" style="--r:${stampRot(p)}deg">${stampSVG(p, { no: NUM(i + 1), date: s.stamps[p.code] || ppToday(), uid: 'b' })}</span></span>
@@ -2778,7 +2778,9 @@ const SHORT = (p) => /kod\d*$/.test(p.code) ? '[KOD]' : p.code.split('-').pop().
 const LABEL = (p) => SHORT(p) === '[KOD]' ? 'PH–347–[KOD]' : p.code.toUpperCase().replace(/-/g, '–');
 // Cinzel ailesinde küçük harfler küçük büyük harf olarak çizilir ve 'ı' yoktur: metni dilin kuralıyla büyük harfe çevir
 const CAPS_ONLY = (f) => !!f && /^Cinzel/.test(f.family);
-const faceCSS = (f) => f ? `font-family:'${f.family}',serif;font-weight:${f.weight};font-style:${f.style};font-stretch:${f.stretch}${CAPS_ONLY(f) ? ';text-transform:uppercase' : ''}` : '';
+const faceCSS = (f) => f ? `font-family:'${f.family}',serif;font-weight:${f.weight};font-style:${f.style};font-stretch:${f.stretch}` : '';
+// Cinzel'de küçük harfler small caps; 'ı' glifi gerçek küçük harf kaldığı için görünümde small-cap 'i' kullanılır, doğru yazım ekran okuyucuya gider
+const FACE_NAME = (f, name) => CAPS_ONLY(f) && /ı/.test(name) ? `<span class="sr-t">${esc(name)}</span><span aria-hidden="true">${esc(String(name).replace(/ı/g, 'i'))}</span>` : esc(name);
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const themeOf = (p, i) => p.theme || CONCEPT.defaultTheme(p, i);
 
