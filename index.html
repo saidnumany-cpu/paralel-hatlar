@@ -2094,7 +2094,7 @@ const CONCEPT = {
     const s = ppState();
     if (s.last && open) {
       const el = document.querySelector(`.visa[data-code="${s.last}"] .ink`);
-      if (el && !reduceMotion()) el.classList.add('pressed');
+      if (el && !reduceMotion()) { el.classList.add('pressed'); stampSound(480); }
       s.last = null; ppSave(s);
     }
   },
@@ -2836,6 +2836,40 @@ function stationPage(p, i) {
 }
 
 /* ---------- varış geçişi ---------- */
+/* ---------- damga sesi: lastik damganın kâğıda inişi (Web Audio ile sentezlenir, dosya yok) ---------- */
+let PH_AC = null;
+function phAudio() {
+  try { if (!PH_AC) PH_AC = new (window.AudioContext || window.webkitAudioContext)(); if (PH_AC.state === 'suspended') PH_AC.resume(); } catch (e) { PH_AC = null; }
+  return PH_AC;
+}
+// tarayıcılar sesi ilk dokunuşa kadar kilitler: ilk dokunuşta ses motorunu aç
+['pointerdown', 'touchend', 'keydown'].forEach((ev) => addEventListener(ev, function unlock() { phAudio(); removeEventListener(ev, unlock, true); }, { capture: true, passive: true }));
+function stampSound(delayMs = 0) {
+  setTimeout(() => {
+    const ac = phAudio(); if (!ac || ac.state !== 'running') return;
+    try {
+      const t = ac.currentTime, out = ac.createGain(); out.gain.value = .85; out.connect(ac.destination);
+      // gövde: kısa, derin tok ses
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(46, t + .13);
+      og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.9, t + .004); og.gain.exponentialRampToValueAtTime(.0001, t + .24);
+      o.connect(og).connect(out); o.start(t); o.stop(t + .26);
+      // kâğıt şaplağı: filtrelenmiş gürültü patlaması
+      const len = Math.floor(ac.sampleRate * .11), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const n = ac.createBufferSource(), lp = ac.createBiquadFilter(), ng = ac.createGain();
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(500, t + .1); ng.gain.value = .55;
+      n.buffer = buf; n.connect(lp).connect(ng).connect(out); n.start(t);
+      // tahta sapın tıkırtısı
+      const c = ac.createOscillator(), cg = ac.createGain();
+      c.type = 'triangle'; c.frequency.setValueAtTime(1100, t); c.frequency.exponentialRampToValueAtTime(380, t + .03);
+      cg.gain.setValueAtTime(.18, t); cg.gain.exponentialRampToValueAtTime(.0001, t + .045);
+      c.connect(cg).connect(out); c.start(t); c.stop(t + .05);
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+  }, delayMs);
+}
+
 function arrival(p, i) {
   if (reduceMotion() || !CONCEPT.arrival) return;
   p = LP(p);
@@ -2847,6 +2881,7 @@ function arrival(p, i) {
   const html = CONCEPT.arrival(p, i, T); if (!html) return;
   el.innerHTML = html;
   document.body.appendChild(el);
+  if (el.querySelector('.ink.drop')) stampSound(1080);
   setTimeout(() => el.remove(), (parseFloat(CONCEPT.arrivalOut) || 1.2) * 1000 + 600);
 }
 
