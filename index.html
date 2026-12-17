@@ -965,7 +965,7 @@ html:lang(en) .tw.pp-visa .tw-head::after{content:"VISA PARALEL HATLAR VISA�
 .done.locked .fin-seal .fin-note{position:relative;max-width:78%;text-align:center!important;font-size:3.2cqi}
 .done.locked b{font-size:5.6cqi;color:#4A3936}
 .done.locked .fin-one{max-width:none;white-space:nowrap;font-size:3.3cqi;color:#3E2E2C}
-.done.locked .fin-note{width:100%;max-width:none;margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.6cqi;line-height:1.35;color:#8C2A3A;transform:rotate(var(--r))}
+.done.locked .fin-note{width:100%;max-width:none;margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:3.6cqi;line-height:1.35;color:#8C2A3A}
 .done.locked .fin-note.nv{color:#6B5A55}
 .done.locked .fin-miss{width:100%;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2cqi;padding:3cqi 3cqi 3.4cqi;border:1.5px dashed #C9B89B;border-radius:1.2cqi;background:rgba(140,42,58,.035)}
 .done.locked .fin-miss>span{font-size:2.8cqi;font-weight:600;letter-spacing:.2em;color:#8C2A3A}
@@ -1450,7 +1450,7 @@ function ppBuildPages() {
       // "biletler kesilmedi" ve "hiçbiri yaşanmadı" satırları her açılışta rastgele bir boşluğa, hafif eğik düşer
       const slots = ['top', 'seal', 'mid', 'foot'].sort(() => Math.random() - .5);
       const al = ['left', 'center', 'right'];
-      const note = (txt, cls) => `<p class="fin-note ${cls}" style="--r:${(Math.random() * 6 - 3).toFixed(1)}deg;text-align:${al[Math.floor(Math.random() * 3)]}">${esc(txt)}</p>`;
+      const note = (txt, cls) => `<p class="fin-note ${cls}" style="text-align:${al[Math.floor(Math.random() * 3)]}">${esc(txt)}</p>`;
       const at = { [slots[0]]: note(EX('never'), 'nv'), [slots[1]]: note(EX('exists'), 'ex') };
       const S = (k) => at[k] || '';
       return `<div class="done locked"><span class="fin-h">${tt('TAMAMLAMA SAYFASI', 'COMPLETION PAGE')}</span>${S('top')}
