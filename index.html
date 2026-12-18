@@ -1652,6 +1652,13 @@ html:lang(tr) .tw.obs .tw-obj .nm span::before{content:"DELİL No. " counter(obs
 .tw.obs .tw-pic.empty::after{content:"GÖRSEL BEKLENİYOR";font:700 12px/1 'Arvo',serif;letter-spacing:.16em;color:#5A161C;padding:8px 12px;border:1px solid #5A161C;background:#FBF8F2}
 html:lang(en) .tw.obs .tw-pic.empty::after{content:"IMAGE PENDING"}
 .tw.wos .tw-pic,.tw.wos .tw-flat{aspect-ratio:4/5}
+
+/* masaüstü: objeler 2 sütun, büyük görseller; obje bölümü ve notlar ortalı */
+@media (min-width:900px){
+  .tw .tw-objs{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+  .tw .tw-body>.tw-sec.tw-wide:has(.tw-objs){width:100%;max-width:1120px;justify-self:center;box-sizing:border-box}
+  .tw .tw-body>.tw-sec:has(.tw-lost){grid-column:1/-1;justify-self:center;width:100%;max-width:720px}
+}
 </style>
 </head>
 <body class="c-pasaport">
@@ -1747,7 +1754,9 @@ function fixObjGrids() {
     let row = [];
     const flush = () => {
       if (!row.length) return;
-      const k = row.length, span = k === cols ? 2 : (cols * 2) % k === 0 ? (cols * 2) / k : 2;
+      const k = row.length;
+      if (k === 1 && cols === 2) { row[0].style.gridColumn = '2 / span 2'; row = []; return; }
+      const span = k === cols ? 2 : (cols * 2) % k === 0 ? (cols * 2) / k : 2;
       row.forEach((it) => { it.style.gridColumn = 'span ' + span; if (k < cols) it.classList.add(k === 1 ? 'fill' : 'half'); });
       if (k < cols && (cols * 2) % k) row[k - 1].style.gridColumn = 'span ' + (cols * 2 - 2 * (k - 1));
       row = [];
