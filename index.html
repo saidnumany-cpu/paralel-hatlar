@@ -1808,6 +1808,9 @@ html:lang(tr) .tw.bbg .tw-obj .nm span::before{content:"SİPARİŞ No. " counter
 .tw.thf .tw-vert::before{content:"ROOM";font:400 9px/1 'Libre Baskerville',serif;letter-spacing:.22em;margin-left:.22em}
 html:lang(tr) .tw.thf .tw-vert::before{content:"ODA"}
 .tw.thf .tw-head+.tw-body,.tw.thf .tw-head+.tw-audio-wrap{margin-top:64px}
+.tw.thf .tw-aud-btn{color:#E7D0AD}
+.tw.thf .tw-aud-txt small{color:#10381F;white-space:normal;overflow:visible}
+.tw.thf .tw-audio:hover{background:#DCC29B}
 .tw.thf .tw-body{width:100%;box-sizing:border-box}
 .tw.thf .tw-sec{position:relative;margin:34px 16px 0;padding:22px 18px 26px;background:#E7D0AD;color:#10381F;border:2px solid #10381F;outline:1px solid #E7D0AD;outline-offset:3px;box-shadow:0 14px 26px -18px rgba(40,12,4,.8)}
 .tw.thf .tw-sec>h2{display:flex;flex-direction:column;align-items:center;gap:4px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto 4px;padding:9px 22px 8px;border:0;background:#10381F;color:#E7D0AD;font-family:'Anton',sans-serif;font-weight:400;font-size:24px;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;text-align:center}
@@ -4195,6 +4198,7 @@ const PROJECTS = [
     }
   }),
   Object.assign(placeholder('ph-347-thf', '#DE5C3F', '1963', F_('Anton', 400)), {
+    audio: 'hatlar/taslarin-hafizasi/muzik.mp3', audioTitle: 'The Chess-Clock Waltz', audioLen: '2:50',
     name: 'Taşların Hafızası', designer: 'Esma Tuba Öztürk', place: 'Lexington, Kentucky', titleImg: THF + 'baslik.svg?v=2',
     stamp: { shape: 'daire', color: '#10381F', face: F_('THF Deathe Maach', 400, 'normal', '100%', "'THF Deathe Maach','Anton'") },
     quote: '“İki zaman, aynı yüz, yarım kalmış bir oyun.”',
