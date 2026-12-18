@@ -1308,7 +1308,7 @@ html:lang(en) .tw.kyp .tw-obj .nm span::before{content:"QUEST " counter(kyp,deci
 .tw.kyp .tw-obj.wide .pgx>.tw-pic{aspect-ratio:auto!important;height:100%}
 @media (min-width:900px){.tw.kyp .tw-obj.wide .pgx>.tw-pic{aspect-ratio:2/1!important;height:auto}.tw.kyp .tw-obj.wide .tw-flat.n3{height:100%;box-sizing:border-box;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;align-items:center;padding:24px}.tw.kyp .tw-obj.wide.kart .tw-flat.n3{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);align-content:center;gap:14px 18px;padding:20px 60px}}
 
-/* ===== Mortis (PH-347-MF89): 1864 kasaba gazetesi, mum ışığı, konsey mührü, kan kırmızısı ===== */
+/* ===== Mortis (PH-347-MRT): 1864 kasaba gazetesi, mum ışığı, konsey mührü, kan kırmızısı ===== */
 .tw.mf89{background-color:#E9DCC4;background-image:radial-gradient(ellipse 90% 60% at 50% 0,rgba(255,214,150,.35),transparent 70%),radial-gradient(ellipse 150% 100% at 50% 50%,transparent 55%,rgba(43,33,28,.22));color:#2B211C}
 .tw.mf89 .tw-ticker{background:#2B211C;color:#E9DCC4;border:0;font-family:'Cinzel',serif;font-weight:700;letter-spacing:.2em}
 .tw.mf89 .tw-head{position:relative;margin:22px 14px 0;padding:22px 20px 40px;border:0;border-top:4px double #2B211C;border-bottom:4px double #2B211C;background:transparent;text-align:center;display:flex!important;flex-direction:column;align-items:center;overflow:visible}
@@ -1616,7 +1616,7 @@ html:lang(en) .tw.wos .tw-facts::before{content:"♠  SPELL BOOK  ♠"}
 .tw.wos .tw-body{width:100%;box-sizing:border-box}
 @media (min-width:900px){.tw.wos .tw-head{margin:40px 48px 0;padding:46px 60px 50px}.tw.wos .tw-title.tw-title-img img{width:min(100%,760px)}.tw.wos .tw-quote{font-size:24px}.tw.wos .tw-vert{right:48px}.tw.wos .tw-facts span{width:9em}}
 
-/* ===== The Obsidian Society (PH-347-RMKSLN): 1891 Londra, Division H arşiv odası, Viktorya dönemi basını ===== */
+/* ===== The Obsidian Society (PH-347-OBS): 1891 Londra, Division H arşiv odası, Viktorya dönemi basını ===== */
 .tw.obs{background-color:#F4EFE6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:#1A1615}
 .tw.obs .tw-ticker{background:#1A1615;color:#F4EFE6;border:0;font-family:'Bodoni Moda',serif;font-weight:700;font-size:12px;letter-spacing:.18em}
 .tw.obs .tw-head{position:relative;margin:22px 14px 0;padding:22px 18px 30px;border:0;border-top:4px double #1A1615;border-bottom:4px double #1A1615;text-align:center;align-items:center;gap:14px;overflow:visible}
@@ -1823,7 +1823,9 @@ html:lang(tr) .tw.bbg .tw-obj .nm span::before{content:"SİPARİŞ No. " counter
 <div class="app" id="app"></div>
 <script>
 /* QR'lar paralelhatlar.com/ph-347-<kod> biçimiyle de gelebilir: yolu # adresine çevir */
-(() => { const m = location.pathname.match(/^\/(ph-347-[a-z0-9-]+)\/?$/i); if (m && !location.hash) history.replaceState(null, '', '/#/' + m[1].toLowerCase() + location.search); })();
+/* eski kodlar (QR ya da paylaşılmış bağlantılar) yeni kodlara yönlenir */
+const CODE_ALIAS = { 'ph-347-mf89': 'ph-347-mrt', 'ph-347-rmksln': 'ph-347-obs' };
+(() => { const m = location.pathname.match(/^\/(ph-347-[a-z0-9-]+)\/?$/i); if (m && !location.hash) { const c = m[1].toLowerCase(); history.replaceState(null, '', '/#/' + (CODE_ALIAS[c] || c) + location.search); } })();
 /* =====================================================================
    DAMGA ÜRETİCİ — öğrenci yalnızca şekil ve renk seçer, damgayı sistem çizer.
    şekiller: daire altigen dikdortgen oval sekizgen
@@ -1940,10 +1942,13 @@ const ppSave = (s) => { try { localStorage.setItem(PP_KEY, JSON.stringify(s)); }
 function ppState() {
   let s = ppLoad();
   if (!s) { s = { no: 'PH' + String(100000 + Math.floor(Math.random() * 899999)), issued: ppToday(), stamps: {}, last: null }; ppSave(s); }
+  let moved = false;
+  for (const [o, n] of Object.entries(CODE_ALIAS)) { if (s.stamps[o]) { s.stamps[n] = s.stamps[n] || s.stamps[o]; delete s.stamps[o]; moved = true; } if (s.last === o) { s.last = n; moved = true; } }
+  if (moved) ppSave(s);
   return s;
 }
 const ppSess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
-const STAMP_DEFAULTS = { 'ph-347-nmr': 'dikdortgen', 'ph-347-hmz': 'altigen', 'ph-347-nrs': 'oval', 'ph-347-kaa': 'sekizgen', 'ph-347-opr': 'dikdortgen', 'ph-347-ygd': 'daire', 'ph-347-sbk': 'oval', 'ph-347-erl': 'altigen', 'ph-347-syk': 'daire', 'ph-347-kyp': 'sekizgen', 'ph-347-mf89': 'daire', 'ph-347-kzh': 'daire', 'ph-347-wos': 'daire', 'ph-347-rmksln': 'dikdortgen', 'ph-347-mys': 'oval', 'ph-347-bbg': 'daire' };
+const STAMP_DEFAULTS = { 'ph-347-nmr': 'dikdortgen', 'ph-347-hmz': 'altigen', 'ph-347-nrs': 'oval', 'ph-347-kaa': 'sekizgen', 'ph-347-opr': 'dikdortgen', 'ph-347-ygd': 'daire', 'ph-347-sbk': 'oval', 'ph-347-erl': 'altigen', 'ph-347-syk': 'daire', 'ph-347-kyp': 'sekizgen', 'ph-347-mrt': 'daire', 'ph-347-kzh': 'daire', 'ph-347-wos': 'daire', 'ph-347-obs': 'dikdortgen', 'ph-347-mys': 'oval', 'ph-347-bbg': 'daire' };
 // PH fligranı: logodaki P ve H harfleri (üst blok + alt italik), aralarından geçen ince hat
 const PH_MARK_A = '<g transform="translate(-10.98 0)"><path d="M30.4,5.38c-.59-2.97-2.71-5.31-7.21-5.38h-12.21v11.01h17.74C29,10.68,30.98,8.33,30.4,5.38ZM22.4,8.74h-5.14v-4.14h5.14c1.08.02,1.89.89,1.99,1.85C24.5,7.56,23.67,8.68,22.4,8.74Z"/></g><g transform="translate(4.77 -25.9)"><polygon points="17.15 36.91 17.15 25.9 23.74 25.9 23.74 33.68 32.67 33.68 32.67 25.9 39.23 25.9 39.23 36.91 17.15 36.91"/></g>';
 const PH_MARK_B = '<g transform="translate(-10.98 0)"><path d="M12.62,17.73c-.06.21-.17.43-.35.56-.16.11-.36.14-.56.15q-.38.03-.77.02v.29h6.59l1.74-7.63h-5.2L12.62,17.73Z"/></g><g transform="translate(4.77 -25.9)"><path d="M18.83,36.86q-.84,3.87-1.69,7.74h5.08q.82-3.87,1.65-7.74H18.83Z"/><path d="M33.58,36.86q-.84,3.87-1.69,7.74h5.08q.82-3.87,1.64-7.74H33.58Z"/></g>';
@@ -3659,7 +3664,7 @@ const PROJECTS = [
       }
     }
   }),
-  Object.assign(placeholder('ph-347-mf89', '#2B211C', '1864', F_('Bodoni 72', 600, 'normal', '100%', "'Bodoni 72','Bodoni Moda'")), {
+  Object.assign(placeholder('ph-347-mrt', '#2B211C', '1864', F_('Bodoni 72', 600, 'normal', '100%', "'Bodoni 72','Bodoni Moda'")), {
     audio: 'hatlar/mortis/muzik.mp3', audioTitle: 'Whispers of Mystic Falls', audioLen: '3:15',
     name: 'Mortis', designer: 'Melis Temiz', place: 'Mystic Falls', lang: 'en',
     stamp: { shape: 'daire', color: '#2B211C', face: F_('Cinzel', 700) },
@@ -3699,7 +3704,7 @@ const PROJECTS = [
       vertical: 'KONSEY KAYDI',
       ticker: '❦ MYSTIC FALLS GAZETTE · VOL. XII, No. 48 · MYSTERIOUS DISAPPEARANCES CONTINUE · THE ANNUAL FOUNDERS’ BALL · VERVAIN AVAILABLE · THE GRILL · OPEN DAILY · CEMETERY CLOSED AFTER SUNSET · ',
       kicker: ['MYSTIC FALLS · VIRGINIA', 'EKİM 1864'],
-      facts: [['DÖNEM', '1800’ler · 1864'], ['KURGU YERİ', 'Mystic Falls, Virginia'], ['SINIR KAPISI', 'The Grill kasa noktası'], ['ESİN KAYNAĞI', 'The Vampire Diaries — Kevin Williamson, Julie Plec, 2009–2017'], ['VİZE NO', 'PH–347–MF89']],
+      facts: [['DÖNEM', '1800’ler · 1864'], ['KURGU YERİ', 'Mystic Falls, Virginia'], ['SINIR KAPISI', 'The Grill kasa noktası'], ['ESİN KAYNAĞI', 'The Vampire Diaries — Kevin Williamson, Julie Plec, 2009–2017'], ['VİZE NO', 'PH–347–MRT']],
       arrival: ['MYSTIC FALLS · VIRGINIA', '1864', '> Güneş battıktan sonra mezarlık kapalıdır. Yanınızda mine çiçeği bulundurun_'],
       labels: { story: 'Kasabanın Sırrı', fonts: 'Matbaa', objects: 'Kasaba Arşivi', process: 'İz', lost: 'Kayıp Günlük' }
     },
@@ -3729,7 +3734,7 @@ const PROJECTS = [
       theme: {
         lostMark: ['✝', 'RECORD NO. 07'], vertical: 'COUNCIL RECORD',
         kicker: ['MYSTIC FALLS · VIRGINIA', 'OCTOBER 1864'],
-        facts: [['PERIOD', '1800s · 1864'], ['SETTING', 'Mystic Falls, Virginia'], ['BORDER GATE', 'The Grill, at the till'], ['INSPIRATION', 'The Vampire Diaries — Kevin Williamson, Julie Plec, 2009–2017'], ['VISA NO', 'PH–347–MF89']],
+        facts: [['PERIOD', '1800s · 1864'], ['SETTING', 'Mystic Falls, Virginia'], ['BORDER GATE', 'The Grill, at the till'], ['INSPIRATION', 'The Vampire Diaries — Kevin Williamson, Julie Plec, 2009–2017'], ['VISA NO', 'PH–347–MRT']],
         arrival: ['MYSTIC FALLS · VIRGINIA', '1864', '> The cemetery is closed after sunset. Keep vervain on you_'],
         labels: { story: 'The Town’s Secret', fonts: 'The Press', objects: 'Town Archive', process: 'Trail', lost: 'The Lost Diary' }
       }
@@ -3891,7 +3896,7 @@ const PROJECTS = [
       }
     }
   }),
-  Object.assign(placeholder('ph-347-rmksln', '#5A161C', '1891', F_('Bodoni Moda', 800)), {
+  Object.assign(placeholder('ph-347-obs', '#5A161C', '1891', F_('Bodoni Moda', 800)), {
     audio: 'hatlar/obsidian/muzik.mp3', audioTitle: 'St. Jude Rıhtımında Maskeli Balo', audioLen: '3:10',
     name: 'The Obsidian Society', designer: 'Irmak Aslan', place: 'Londra',
     stamp: { shape: 'dikdortgen', color: '#5A161C', face: F_('Bodoni Moda', 800) },
@@ -3940,7 +3945,7 @@ const PROJECTS = [
       vertical: 'OBSIDIAN',
       ticker: 'THE LONDON CHRONICLE · MYSTERIOUS DISAPPEARANCES · CHILD LOST! TEN SHILLINGS REWARD · £2 REWARD! MISSING CHILD WHITECHAPEL · RICH MEN TAKE OUR KIDS! · ',
       kicker: ['THE LONDON CHRONICLE', 'LONDRA, KASIM 1891'],
-      facts: [['DÖNEM', 'Kasım 1891'], ['KURGU YERİ', 'Londra (Whitechapel ve Southwark)'], ['SINIR KAPISI', 'Scotland Yard, Division H Arşiv Odası'], ['ESİN KAYNAĞI', 'Sherlock Holmes — Sir Arthur Conan Doyle, 1887'], ['VİZE NO', 'PH–347–RMKSLN']],
+      facts: [['DÖNEM', 'Kasım 1891'], ['KURGU YERİ', 'Londra (Whitechapel ve Southwark)'], ['SINIR KAPISI', 'Scotland Yard, Division H Arşiv Odası'], ['ESİN KAYNAĞI', 'Sherlock Holmes — Sir Arthur Conan Doyle, 1887'], ['VİZE NO', 'PH–347–OBS']],
       arrival: ['SCOTLAND YARD, DIVISION H', '1891', '> Arşiv odası açık. Dosya No. 142, 149, 88_'],
       labels: { story: 'Sisin Altında', fonts: 'Basın ve Mürekkep', objects: 'Delil Kayıtları', process: 'İz', lost: 'Masadaki Not' }
     },
@@ -3971,7 +3976,7 @@ const PROJECTS = [
       theme: {
         lostMark: ['✉', 'FOURTH FLOOR, ROOM TWO'],
         kicker: ['THE LONDON CHRONICLE', 'LONDON, NOVEMBER 1891'],
-        facts: [['PERIOD', 'November 1891'], ['SETTING', 'London (Whitechapel and Southwark)'], ['BORDER GATE', 'Scotland Yard, Division H Archive Room'], ['INSPIRATION', 'Sherlock Holmes — Sir Arthur Conan Doyle, 1887'], ['VISA NO', 'PH–347–RMKSLN']],
+        facts: [['PERIOD', 'November 1891'], ['SETTING', 'London (Whitechapel and Southwark)'], ['BORDER GATE', 'Scotland Yard, Division H Archive Room'], ['INSPIRATION', 'Sherlock Holmes — Sir Arthur Conan Doyle, 1887'], ['VISA NO', 'PH–347–OBS']],
         arrival: ['SCOTLAND YARD, DIVISION H', '1891', '> The archive room is open. Files No. 142, 149, 88_'],
         labels: { story: 'Under the Fog', fonts: 'Press and Ink', objects: 'Evidence Records', process: 'Trail', lost: 'The Note on the Table' }
       }
@@ -4349,7 +4354,8 @@ const app = document.getElementById('app');
 const desktop = window.matchMedia('(min-width: 900px)');
 function render(keepScroll) {
   app.querySelectorAll('audio').forEach((a) => a.pause());
-  const code = decodeURIComponent(location.hash.replace(/^#\/?/, '')).toLowerCase();
+  let code = decodeURIComponent(location.hash.replace(/^#\/?/, '')).toLowerCase();
+  if (CODE_ALIAS[code]) { code = CODE_ALIAS[code]; history.replaceState(null, '', '#/' + code); }
   const i = PROJECTS.findIndex((p) => p.code === code);
   if (i < 0 && /^ph-347-[a-z0-9-]+$/.test(code)) {
     location.replace('/404?hat=' + encodeURIComponent(code));
