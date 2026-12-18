@@ -1217,6 +1217,8 @@ html:lang(en) .tw.syk .tw-facts::before{content:"TREASURY\2002\2002 FILE NO. FI-
 .tw.syk .tw-obj.wide .tw-pic .face img,.tw.syk .tw-pages .tw-pic .face img{object-fit:contain}
 .tw.syk .tw-pages .tw-pic{background:#3B161A;box-shadow:inset 0 0 0 1px rgba(198,161,91,.6)}
 .tw.syk .tw-obj:not(.wide) .tw-pages .tw-pic{background:#E9D1C1;box-shadow:inset 0 0 0 1px rgba(198,161,91,.9),inset 0 0 0 6px #E9D1C1,inset 0 0 0 7px rgba(75,30,35,.35),0 16px 28px -16px rgba(0,0,0,.8)}
+.tw.syk .tw-obj:not(.wide) .tw-flat{aspect-ratio:4/3;background:#E9D1C1;border:0;box-shadow:inset 0 0 0 1px rgba(198,161,91,.9),inset 0 0 0 6px #E9D1C1,inset 0 0 0 7px rgba(75,30,35,.35);padding:18px}
+.tw.syk .tw-obj:not(.wide) .tw-flat-i small{color:#4B1E23}
 .tw.syk .tw-pic.empty{background:#3B161A;box-shadow:inset 0 0 0 1px rgba(198,161,91,.35)}
 .tw.syk .tw-pic.empty .face{font-size:0;display:flex;align-items:center;justify-content:center}
 .tw.syk .tw-pic.empty .face::before{display:none}
@@ -3445,7 +3447,8 @@ const PROJECTS = [
         pages: [['01-1', 'Torba Dosya'], ['01-2', 'Provenans'], ['01-3', 'Durum Raporu'], ['01-4', 'Denetim Emri'], ['01-5', 'Fatura'], ['01-6', 'Ön Soruşturma'], ['01-7', 'Sertifika']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
       { label: 'Şarap Şişesi ve Etiketleri', sub: 'Ön etiket 85 × 115 mm · arka etiket 60 × 105 mm · boyun etiketi 98 × 20 mm · cam şişe üzerine sticker etiket, dijital baskı', image: SYK + '02-sarap-foto.webp',
         pages: [['02-sarap-foto', 'Şişe'], ['02-arka-etiket', 'Arka Etiket']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
-      { label: 'Özel Ajan Kartı', sub: '85 × 54 mm · 300 gr kâğıt, PVC kaplama · dijital baskı', image: SYK + '03-kart-foto.webp', back: SYK + '03-kart-arka.webp' },
+      { label: 'Özel Ajan Kartı', sub: '85 × 54 mm · 300 gr kâğıt, PVC kaplama · dijital baskı', image: SYK + '03-kart-foto.webp',
+        flat: [{ src: SYK + '03-kart-arka.webp', label: 'Arka yüz' }] },
       { label: 'Tarif Defteri', sub: 'El yazısı iç sayfalar · eskitilmiş kapak', image: SYK + '04-defter-kapak.webp',
         pages: [['04-defter-kapak', 'Kapak'], ['04-defter-ic-1', 'Tarte Tatin'], ['04-defter-ic-2', 'Et Notları']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
       { label: 'Maison Thomas Tabelası', sub: '3B modelleme · 3D baskı', image: SYK + '05-tabela-foto.webp' },
@@ -3480,7 +3483,7 @@ const PROJECTS = [
           pages: [['01-1', 'File Folder'], ['01-2', 'Provenance'], ['01-3', 'Condition Report'], ['01-4', 'Audit Order'], ['01-5', 'Invoice'], ['01-6', 'Preliminary Report'], ['01-7', 'Certificate']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
         { label: 'Wine Bottle and Labels', sub: 'Front label 85 × 115 mm · back label 60 × 105 mm · neck label 98 × 20 mm · sticker labels on a glass bottle, digital print',
           pages: [['02-sarap-foto', 'Bottle'], ['02-arka-etiket', 'Back Label']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
-        { label: 'Special Agent Card', sub: '85 × 54 mm · 300 gsm paper, PVC laminated · digital print' },
+        { label: 'Special Agent Card', sub: '85 × 54 mm · 300 gsm paper, PVC laminated · digital print', flat: [{ label: 'Back' }] },
         { label: 'Recipe Book', sub: 'Handwritten inner pages · aged cover',
           pages: [['04-defter-kapak', 'Cover'], ['04-defter-ic-1', 'Tarte Tatin'], ['04-defter-ic-2', 'Notes on Meat']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
         { label: 'Maison Thomas Sign', sub: '3D modelling · 3D print' },
@@ -3648,11 +3651,14 @@ const PROJECTS = [
       'Üç kız, binanın neden kapatıldığını ve kaybolan iki öğrenciye ne olduğunu araştırırken içeride varlığını sürdüren kötü bir ruhla karşı karşıya gelir. Bir yandan geçmişin sırlarını çözmeye çalışırken diğer yandan bu karanlık varlıktan kaçmak ve binanın dışına canlı çıkmak için çabalarlar.'
     ],
     fontList: [
-      { name: 'Sylfaen', role: 'Ana başlık · okulun adı ve amblemi', sample: 'Kyra Zoore High School', img: KZH + 'font-sylfaen.svg' },
-      { name: 'Franklin Gothic Demi Cond', role: 'Alt başlıklar · tamamı büyük harf', sample: 'NOTICE TO ALL STUDENTS', img: KZH + 'font-franklin-demi.svg' },
-      { name: 'Franklin Gothic Medium Cond', role: 'Açıklama ve içerik yazıları', sample: 'Have you seen her?', img: KZH + 'font-franklin-medium.svg' }
+      { name: 'Sylfaen', role: 'Başlık', sample: 'Kyra Zoore High School', img: KZH + 'font-sylfaen.svg' },
+      { name: 'Franklin Gothic Demi Cond', role: 'Alt başlık ve gövde metni', sample: 'NOTICE TO ALL STUDENTS', img: KZH + 'font-franklin-demi.svg' },
+      { name: 'Franklin Gothic Medium Cond', role: 'Gövde metni', sample: 'Have you seen her?', img: KZH + 'font-franklin-medium.svg' },
+      { name: 'BimboPro Ballpoint', role: 'El yazısı ve imza', sample: 'Jilian Reid', img: KZH + 'font-bimbo.webp', imgH: 1.5 },
+      { name: 'Haettenschweiler', role: 'Tarihler', sample: '1979 - 80', img: KZH + 'font-haettenschweiler.webp' },
+      { name: 'Cascadia Mono Regular', role: 'Daktilo yazısı', sample: 'Postmaster: Return if found', img: KZH + 'font-cascadia.svg' }
     ],
-    fontWhy: 'Sylfaen, hikâyenin geçtiği dönemin tırnaklı yazı tipi kullanım standartlarına uyduğu ve aynı zamanda güncel ve estetik göründüğü için seçildi. Hikâye bir okulda geçtiği için Franklin Gothic Demi Cond ile Franklin Gothic Medium Cond, resmî belgelerde standartlaşma hissi versin diye birbirine yakın seçildi: Demi Cond alt başlıklarda tamamı büyük harfle, Medium Cond açıklama ve içerik yazılarında kullanıldı. Rozetlerdeki harfler ise özgün tipografi tasarımıdır.',
+    fontWhy: 'Sylfaen, hikâyenin geçtiği dönemde okullarda tırnaklı yazı tipi kullanımını desteklediği için kullanıldı. Franklin Gothic, hem bir webtoon hikâyesinin yumuşak hissini kaybettirmediği hem de fazla dikkat çekip resmî belge görünümünü bozmadığı için seçildi. BimboPro Ballpoint, 80’li yıllarda okul kartlarına atılan ıslak imza hissini çok iyi yakaladığı için; Cascadia Mono Regular ise daktilo çıktısına çok uygun olduğu için kullanıldı. Rozetlerdeki harfler özgün tipografi tasarımıdır.',
     objects: [
       { label: 'Rozet', sub: 'Özgün harf tasarımları · offset baskı · 58 mm', image: KZH + '01-rozet-mockup.webp',
         flat: [{ src: KZH + '01-rozet-acik.webp', label: 'Rozet harfleri' }] },
@@ -3691,8 +3697,8 @@ const PROJECTS = [
         'In 1973, after two students mysteriously disappear, the school’s east wing is suddenly closed without any explanation. Ten years pass. Giving in to their curiosity, three girls open the doors of the east wing, shut for years, and set out to explore it. But what they find goes far beyond an ordinary school building. Abandoned classrooms, unsettling traces and strange remains from the past bring them face to face with the building’s dark history.',
         'As the three girls look into why the building was closed and what happened to the two missing students, they come up against an evil spirit that still lives inside. While trying to unravel the secrets of the past, they also struggle to escape this dark presence and get out of the building alive.'
       ],
-      fontList: [{ role: 'Main title · the school’s name and emblem' }, { role: 'Subheadings · all capitals' }, { role: 'Descriptions and body text' }],
-      fontWhy: 'Sylfaen was chosen because it fits the period’s standards for serif type while also looking current and refined. Since the story takes place in a school, Franklin Gothic Demi Cond and Franklin Gothic Medium Cond were chosen to sit close to each other and give official documents a sense of standardisation: Demi Cond is used in all capitals for subheadings, Medium Cond for descriptions and body text. The letters on the badges are an original type design.',
+      fontList: [{ role: 'Headings' }, { role: 'Subheadings and body text' }, { role: 'Body text' }, { role: 'Handwriting and signatures' }, { role: 'Dates' }, { role: 'Typewriter text' }],
+      fontWhy: 'Sylfaen was used because schools of the story’s period favoured serif type. Franklin Gothic was chosen because it keeps the soft feel of a webtoon story while staying quiet enough not to spoil the look of an official document. BimboPro Ballpoint captures the wet-ink signature on an 80s school card very well, and Cascadia Mono Regular suits typewritten output. The letters on the badges are an original type design.',
       objects: [
         { label: 'Badge', sub: 'Original letter designs · offset print · 58 mm', flat: [{ label: 'Badge letters' }] },
         { label: 'Talisman', sub: 'Felt embroidery · Beru, Suzu, Moro, Atago' },
