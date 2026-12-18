@@ -1219,6 +1219,7 @@ html:lang(en) .tw.syk .tw-facts::before{content:"TREASURY\2002\2002 FILE NO. FI-
 .tw.syk .tw-obj:not(.wide) .tw-pages .tw-pic{background:#E9D1C1;box-shadow:inset 0 0 0 1px rgba(198,161,91,.9),inset 0 0 0 6px #E9D1C1,inset 0 0 0 7px rgba(75,30,35,.35),0 16px 28px -16px rgba(0,0,0,.8)}
 .tw.syk .tw-obj:not(.wide) .tw-flat{aspect-ratio:4/3;background:#E9D1C1;border:0;box-shadow:inset 0 0 0 1px rgba(198,161,91,.9),inset 0 0 0 6px #E9D1C1,inset 0 0 0 7px rgba(75,30,35,.35);padding:18px}
 .tw.syk .tw-obj:not(.wide) .tw-flat-i small{color:#4B1E23}
+.tw.syk .tw-ptabs .tw-flipb{flex-basis:auto}
 .tw.syk .tw-pic.empty{background:#3B161A;box-shadow:inset 0 0 0 1px rgba(198,161,91,.35)}
 .tw.syk .tw-pic.empty .face{font-size:0;display:flex;align-items:center;justify-content:center}
 .tw.syk .tw-pic.empty .face::before{display:none}
@@ -3448,7 +3449,7 @@ const PROJECTS = [
       { label: 'Şarap Şişesi ve Etiketleri', sub: 'Ön etiket 85 × 115 mm · arka etiket 60 × 105 mm · boyun etiketi 98 × 20 mm · cam şişe üzerine sticker etiket, dijital baskı', image: SYK + '02-sarap-foto.webp',
         pages: [['02-sarap-foto', 'Şişe'], ['02-arka-etiket', 'Arka Etiket']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
       { label: 'Özel Ajan Kartı', sub: '85 × 54 mm · 300 gr kâğıt, PVC kaplama · dijital baskı', image: SYK + '03-kart-foto.webp',
-        flat: [{ src: SYK + '03-kart-arka.webp', label: 'Arka yüz' }] },
+        flat: [{ src: SYK + '03-kart-on.webp', label: 'Ön yüz' }, { src: SYK + '03-kart-arka.webp', label: 'Arka yüz' }] },
       { label: 'Tarif Defteri', sub: 'El yazısı iç sayfalar · eskitilmiş kapak', image: SYK + '04-defter-kapak.webp',
         pages: [['04-defter-kapak', 'Kapak'], ['04-defter-ic-1', 'Tarte Tatin'], ['04-defter-ic-2', 'Et Notları']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
       { label: 'Maison Thomas Tabelası', sub: '3B modelleme · 3D baskı', image: SYK + '05-tabela-foto.webp' },
@@ -3483,7 +3484,7 @@ const PROJECTS = [
           pages: [['01-1', 'File Folder'], ['01-2', 'Provenance'], ['01-3', 'Condition Report'], ['01-4', 'Audit Order'], ['01-5', 'Invoice'], ['01-6', 'Preliminary Report'], ['01-7', 'Certificate']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
         { label: 'Wine Bottle and Labels', sub: 'Front label 85 × 115 mm · back label 60 × 105 mm · neck label 98 × 20 mm · sticker labels on a glass bottle, digital print',
           pages: [['02-sarap-foto', 'Bottle'], ['02-arka-etiket', 'Back Label']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
-        { label: 'Special Agent Card', sub: '85 × 54 mm · 300 gsm paper, PVC laminated · digital print', flat: [{ label: 'Back' }] },
+        { label: 'Special Agent Card', sub: '85 × 54 mm · 300 gsm paper, PVC laminated · digital print', flat: [{ label: 'Front' }, { label: 'Back' }] },
         { label: 'Recipe Book', sub: 'Handwritten inner pages · aged cover',
           pages: [['04-defter-kapak', 'Cover'], ['04-defter-ic-1', 'Tarte Tatin'], ['04-defter-ic-2', 'Notes on Meat']].map(([f, l]) => ({ src: SYK + f + '.webp', label: l })) },
         { label: 'Maison Thomas Sign', sub: '3D modelling · 3D print' },
