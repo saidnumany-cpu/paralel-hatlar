@@ -1228,6 +1228,7 @@ html:lang(en) .tw.syk .tw-pic.empty .face::after{content:"EVIDENCE PENDING"}
 @media (min-width:900px){.tw.syk .tw-head{margin:34px 48px 0;padding:70px 60px 60px}.tw.syk .tw-quote{font-size:26px}.tw.syk .tw-vert{right:40px;font-size:14px}.tw.syk .tw-title{font-size:clamp(110px,10vw,170px)}.tw.syk .tw-obj.wide .tw-pic{aspect-ratio:16/10}.tw.syk .tw-obj.fill .tw-pic{aspect-ratio:8/3}}
 
 /* ===== Kayıp (PH-347-KYP): eski parşömen, kare kıvrım köşeler, kayıp ilanları, kurumuş kırmızı ===== */
+@font-face{font-family:'EW Sylfaen';src:url(hatlar/east-wing/sylfaen-baslik.woff2) format('woff2');font-display:swap;unicode-range:U+0020,U+0041,U+0045,U+0047,U+0049,U+004E,U+0053,U+0054,U+0057}
 @font-face{font-family:'Kayip Demon';src:url(hatlar/kayip/demon.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Kayip Demon';src:url(hatlar/kayip/sayi.woff2) format('woff2');font-display:swap;unicode-range:U+0021-0040,U+2018-201E}
 .tw.kyp{background-color:#EBD4A9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .13 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 140% 90% at 50% 40%,transparent 55%,rgba(120,80,40,.28));color:#3A2A22}
@@ -3633,9 +3634,9 @@ const PROJECTS = [
       }
     }
   }),
-  Object.assign(placeholder('ph-347-kzh', '#363E3F', '1983', F_('Franklin Gothic Demi Cond', 800, 'normal', '75%', "'Franklin Gothic Demi Cond','Franklin Gothic Demi','Archivo'")), {
+  Object.assign(placeholder('ph-347-kzh', '#363E3F', '1983', F_('EW Sylfaen', 400, 'normal', '100%', "'EW Sylfaen','Sylfaen','Caladea'")), {
     name: 'EAST WING', designer: 'Neslihan Buzbuz', place: 'Heisenberg', titleImg: KZH + 'baslik.svg',
-    stamp: { shape: 'daire', color: '#363E3F', face: F_('Franklin Gothic Demi Cond', 800, 'normal', '75%', "'Franklin Gothic Demi Cond','Franklin Gothic Demi','Archivo'") },
+    stamp: { shape: 'daire', color: '#363E3F', face: F_('EW Sylfaen', 400, 'normal', '100%', "'EW Sylfaen','Sylfaen','Caladea'"), wk: 1.25 },
     quote: '“Terk edilmiş koridorlarda başlayan bu keşif, bir hayatta kalma mücadelesine dönmek üzereydi.”',
     story: [
       '1973 yılında iki öğrencinin gizemli bir şekilde kaybolmasının ardından, okulun doğu binası hiçbir açıklama yapılmadan aniden kapatılır. Aradan on yıl geçer. Meraklarına yenik düşen üç genç kız, yıllardır kapalı olan doğu binasının kapılarını aralayarak içeride keşfe çıkar. Ancak karşılaştıkları şeyler, basit bir okul binasının çok ötesindedir. Terk edilmiş sınıflar, ürkütücü izler ve geçmişten kalan tuhaf kalıntılar, onları binanın karanlık geçmişiyle yüzleştirir.',
