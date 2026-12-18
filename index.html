@@ -2821,7 +2821,7 @@ const EXHIBITION = {
   university: 'İstanbul Medeniyet Üniversitesi',
   faculty: 'Sanat, Tasarım ve Mimarlık Fakültesi',
   department: 'Görsel İletişim Tasarımı Bölümü',
-  course: 'Yazı ve Tipografi Dersi Öğrencileri',
+  course: 'Yazı ve Tipografi Dersi',
   code: 'GİT 347',
   term: '2026–2027 Güz Dönemi',
   curator: 'Öğr. Gör. Dr. Serra Kızıltaş',
@@ -2836,7 +2836,7 @@ let LANG = (() => { try { const v = localStorage.getItem('ph-lang'); if (v === '
 document.documentElement.lang = LANG;
 const tt = (tr, en) => (LANG === 'en' && en != null ? en : tr);
 const EXHIBITION_EN = { university: 'Istanbul Medeniyet University', faculty: 'Faculty of Art, Design and Architecture', department: 'Department of Visual Communication Design',
-  course: 'Typography and Lettering Course Students', term: 'Fall 2026–27', curator: 'Lect. Dr. Serra Kızıltaş',
+  course: 'Typography and Lettering Course', term: 'Fall 2026–27', curator: 'Lect. Dr. Serra Kızıltaş',
   venue: '23 December 2026 · İMÜ Gallery, Göztepe North Campus', slogan: 'Real type from worlds that never were.',
   never: 'These tickets were never torn. And these stories were never lived.', exists: 'None of it happened, yet all of it exists, because it was written.' };
 const EX = (k) => tt(EXHIBITION[k], EXHIBITION_EN[k]);
