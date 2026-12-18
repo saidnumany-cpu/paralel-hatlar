@@ -16,5 +16,18 @@
       "source": "/:code(ph-347-[A-Za-z0-9-]+)",
       "destination": "/"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "paralel-hatlar.vercel.app"
+        }
+      ],
+      "destination": "https://paralelhatlar.live/:path*",
+      "permanent": true
+    }
   ]
 }
