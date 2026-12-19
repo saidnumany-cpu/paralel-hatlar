@@ -157,6 +157,10 @@ button{font:inherit;color:inherit}
 @keyframes audEq{0%{height:20%}100%{height:100%}}
 @media (prefers-reduced-motion:reduce){.tw-aud-btn::after{animation:none}.tw-audio[aria-pressed="true"] .tw-aud-eq i{animation:none;height:70%}}
 .tw-credits{margin:40px 0 0;padding:12px 20px;border-top:1px solid var(--t-line);border-bottom:1px solid var(--t-line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;font-size:12px;line-height:1.4}
+.tw-pend .tw-head{padding-top:46px;padding-bottom:34px}
+.tw-pend-box{margin:34px 20px 0;padding:22px 20px;border:1.5px dashed var(--t-line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.tw-pend-box span{font-size:11px;letter-spacing:.16em;color:var(--t-mu)}
+.tw-pend-box p{margin:0;font-size:16px;line-height:1.6;max-width:44ch}
 .tw-credits div{display:flex;align-items:baseline;gap:8px;min-width:0}
 .tw-credits span{display:inline;font-family:var(--t-mono),monospace;font-size:10px;letter-spacing:.14em;color:var(--t-warn)}
 .tw-out{padding:22px 20px 28px;display:flex;flex-direction:column;gap:12px}
@@ -2971,6 +2975,13 @@ const placeholder = (code, color, era, face) => ({
 /* Yer tutucu projelerin başlık fontları yalnızca örnektir: her öğrenci kendi fontunu verecek. */
 const F_ = (family, w, s, st, stack) => ({ family, weight: w || 700, style: s || 'normal', stretch: st || '100%', stack });
 
+/* İçeriği henüz gelmemiş hat: sayfa açılır, damga basılır, içerik formdan gelince doldurulur.
+   Kod geçicidir (kod1, kod2, kod3); asıl kod hattın adından üretildiğinde CODE_ALIAS'a eklenir. */
+const pendingHat = (code, designer) => Object.assign(placeholder(code, '#8C7B6E', '', F_('Archivo', 700)), {
+  pending: true, name: 'Hat hazırlanıyor', designer, place: '', quote: '', story: '', fontList: [], fontWhy: '', objects: [], process: [], lost: '', inspiration: '',
+  stamp: { shape: 'daire', color: '#8C7B6E', face: F_('Archivo', 700) },
+  en: { name: 'Line in progress', designer, place: '', era: '', quote: '', story: '', fontList: [], fontWhy: '', objects: [], inspiration: '' }
+});
 const HMZ = 'hatlar/homeostaz/';
 const KAA = 'hatlar/kayip-anilarin-anahtari/';
 const OPR = 'hatlar/grand-opera/';
@@ -4276,7 +4287,10 @@ const PROJECTS = [
         labels: { story: 'Room 214', fonts: 'Type on the Documents', objects: 'Out of the Briefcase', process: 'Process', lost: 'The Secret Diary' }
       }
     }
-  })
+  }),
+  pendingHat('ph-347-kod1', 'İsmail Ahmet Aksu'),
+  pendingHat('ph-347-kod2', 'Ömer Yiğit Uzun'),
+  pendingHat('ph-347-kod3', 'Handan Çeliktaş')
 ];
 /* İngilizce içerik (öğrenci verisi gelince formdan doldurulacak) */
 Object.assign(PROJECTS[0].en, { name: 'Numara 103', designer: 'Ezgi Baytar', era: '1934', quote: '“A dinner, a single fallen cufflink and a door locked from the inside.”' });
@@ -4310,7 +4324,7 @@ Object.assign(PROJECTS[1].en, { name: 'Homeostaz', designer: 'Said Numan Yücel'
 /* ---------- yardımcılar ---------- */
 const NUM = (n) => String(n).padStart(2, '0');
 const SHORT = (p) => /kod\d*$/.test(p.code) ? '[KOD]' : p.code.split('-').pop().toUpperCase();
-const LABEL = (p) => SHORT(p) === '[KOD]' ? 'PH–347–[KOD]' : p.code.toUpperCase().replace(/-/g, '–');
+const LABEL = (p) => p.pending ? 'PH–347' : SHORT(p) === '[KOD]' ? 'PH–347–[KOD]' : p.code.toUpperCase().replace(/-/g, '–');
 // Cinzel ailesinde küçük harfler küçük büyük harf olarak çizilir ve 'ı' yoktur: metni dilin kuralıyla büyük harfe çevir
 const CAPS_ONLY = (f) => !!f && /^(Cinzel|Algerian)/.test(f.family);
 const faceCSS = (f) => f ? `font-family:${f.stack || `'${f.family}'`},serif;font-weight:${f.weight};font-style:${f.style};font-stretch:${f.stretch}` : '';
@@ -4377,6 +4391,21 @@ function stationPage(p, i) {
       <span class="tw-aud-btn" aria-hidden="true">▶</span>
       <span class="tw-aud-txt"><b data-cta>${tt('BU HATTIN MÜZİĞİNİ DİNLEMEK İÇİN TIKLA', 'CLICK TO HEAR THE MUSIC OF THIS LINE')}</b><small>♪ ${esc(p.audioTitle || p.name)}${p.audioLen ? '\u2002\u2002' + p.audioLen : ''}</small></span>
       <span class="tw-aud-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><audio src="${esc(p.audio)}" preload="none" loop></audio></section></div>` : '';
+  if (p.pending) return `<div class="screen tw tw-pend" style="--c:${p.color};${vars}">
+  ${CONCEPT.frame(p, i)}
+  <header class="tw-head">
+    <div class="tw-kick"><span>${tt('PARALEL HATLAR', 'PARALLEL LINES')}</span><b>${tt('YAPIM AŞAMASINDA', 'UNDER CONSTRUCTION')}</b></div>
+    <h1 class="tw-title">${esc(p.designer)}</h1>
+    <p class="tw-quote">${tt('Bu hattın sayfası hazırlanıyor.', 'This line’s page is being prepared.')}</p>
+  </header>
+  <div class="tw-pend-box"><span class="tmono">${tt('İÇERİK BEKLENİYOR', 'CONTENT PENDING')}</span>
+    <p>${tt('Hikâye, fontlar ve objeler çok yakında burada olacak. Damgan şimdiden pasaportuna işlendi.', 'The story, typefaces and objects will be here very soon. Your stamp is already in your passport.')}</p></div>
+  <div class="tw-credits">
+    <div><span>${tt('TASARIMCI', 'DESIGNER')}</span>${esc(p.designer)}</div>
+    <div><span>${tt('DERS', 'COURSE')}</span>${esc(EX('course'))}</div>
+  </div>
+  ${CONCEPT.out(p, i)}
+  </div>`;
   return `<div class="screen tw ${T.texture === 'scan' ? 'scan' : ''} ${T.cls || ''}" style="--c:${p.color};${vars}">
   ${CONCEPT.frame(p, i)}
   ${tick}${T.curtain ? '<div class="tw-curtain" aria-hidden="true"></div>' : ''}
